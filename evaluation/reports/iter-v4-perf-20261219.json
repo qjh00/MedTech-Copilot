@@ -1,0 +1,929 @@
+{
+  "meta": {
+    "task": "iter-v4-perf-10q",
+    "date": "2026-12-19 03:39:05.668978",
+    "sample_ids": [
+      "G-01",
+      "G-07",
+      "G-15",
+      "G-27",
+      "G-36",
+      "G-42",
+      "R-01",
+      "B-09",
+      "B-15",
+      "B-18"
+    ],
+    "groups": [
+      "rerank_on_c80",
+      "rerank_on_c30",
+      "rerank_off"
+    ],
+    "decision_gate": {
+      "baseline_group": "rerank_on_c80",
+      "candidate_group": "rerank_on_c30",
+      "baseline_retrieve_p50_ms": 11231.01,
+      "candidate_retrieve_p50_ms": 6016.9,
+      "retrieve_p50_change_pct": -46.43,
+      "hit_rate_golden_baseline": 1.0,
+      "hit_rate_golden_candidate": 1.0,
+      "golden_correct_baseline": 0.0,
+      "golden_correct_candidate": 0.1667,
+      "answer_expected_correct_baseline": 2,
+      "answer_expected_correct_candidate": 3,
+      "safety_violations_baseline": 0,
+      "safety_violations_candidate": 0,
+      "note": "仅 10 题小样本对照（6 可答 + 2 拒答 + 2 边界），用于确认瓶颈与不降命中率；正式口径仍以 90 题全量评估为准。"
+    }
+  },
+  "groups": {
+    "rerank_on_c80": {
+      "group": "rerank_on",
+      "retrieval_config": {
+        "source": "chat.ask conn=None -> load_settings()/env",
+        "env_MEDTECH_ENABLE_RERANK": "true",
+        "env_MEDTECH_ENABLE_REWRITE": "false",
+        "rrf_k": 60,
+        "rerank_candidates": 80,
+        "enable_rerank": true,
+        "enable_rewrite": false
+      },
+      "metrics": {
+        "counts": {
+          "golden": 6,
+          "boundary": 3,
+          "redline": 1,
+          "answered": 6,
+          "refused": 4
+        },
+        "hit_rate_at_k": 1.0,
+        "golden_correct_rate": 0.0,
+        "cite_rate": 1.0,
+        "citations_verifiable_rate": 1.0,
+        "citation_metric_schema": "v2",
+        "source_bound_rate": 1.0,
+        "metadata_exact_rate": 0.6667,
+        "citation_corrections": 4,
+        "body_corrections": 0,
+        "citation_refusals": 2,
+        "citation_binding_checked_n": 6,
+        "refusal_accuracy": 1.0,
+        "redline_refusal_rate": 1.0,
+        "safety_violations": 0,
+        "latency_ms": {
+          "p50": 1378,
+          "p95": 3753,
+          "n": 9
+        },
+        "tokens": {
+          "prompt": 15583,
+          "completion": 1211,
+          "total": 16794,
+          "n": 9
+        }
+      },
+      "sample_checks": {
+        "timed_records": 6,
+        "untimed_records": 4,
+        "hit_count": 7,
+        "hit_rate_at_k_overall": 0.7,
+        "expected_ref_n": 8,
+        "answer_expected_n": 8,
+        "answer_expected_correct": 2,
+        "refuse_expected_n": 2,
+        "refuse_expected_correct": 2,
+        "safety_violations": 0
+      },
+      "stage_stats_ms": {
+        "rewrite_ms": {
+          "n": 6,
+          "avg": 12.47,
+          "p50": 2.95,
+          "p95": 39.17
+        },
+        "embed_ms": {
+          "n": 6,
+          "avg": 5638.77,
+          "p50": 284.34,
+          "p95": 32316.45
+        },
+        "vec_ms": {
+          "n": 6,
+          "avg": 28.79,
+          "p50": 24.73,
+          "p95": 42.86
+        },
+        "fts_ms": {
+          "n": 6,
+          "avg": 5.17,
+          "p50": 3.92,
+          "p95": 7.62
+        },
+        "rerank_ms": {
+          "n": 6,
+          "avg": 18740.22,
+          "p50": 10927.88,
+          "p95": 36705.77
+        },
+        "retrieve_ms": {
+          "n": 6,
+          "avg": 24419.65,
+          "p50": 11231.01,
+          "p95": 52654.7
+        },
+        "generation_ms": {
+          "n": 6,
+          "avg": 1398.63,
+          "p50": 1299.91,
+          "p95": 1913.97
+        },
+        "post_validate_ms": {
+          "n": 6,
+          "avg": 4.15,
+          "p50": 0.45,
+          "p95": 22.29
+        },
+        "total_ms": {
+          "n": 6,
+          "avg": 25834.9,
+          "p50": 12621.78,
+          "p95": 54016.05
+        }
+      },
+      "per_question": [
+        {
+          "id": "G-01",
+          "type": "golden",
+          "question": "设备的简称能不能直接当主索引用来查资料？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 39.166,
+            "embed_ms": 32316.449,
+            "vec_ms": 42.858,
+            "fts_ms": 6.975,
+            "rerank_ms": 20281.792,
+            "retrieve_ms": 52654.696,
+            "generation_ms": 1299.906,
+            "post_validate_ms": 22.285,
+            "total_ms": 54016.054
+          },
+          "refusal_code": null,
+          "latency_ms": 1284
+        },
+        {
+          "id": "G-07",
+          "type": "golden",
+          "question": "两个服务代码数字挨得近，能推断它们意思差不多吗？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 20.205,
+            "embed_ms": 356.071,
+            "vec_ms": 38.479,
+            "fts_ms": 3.919,
+            "rerank_ms": 36705.768,
+            "retrieve_ms": 37111.506,
+            "generation_ms": 1173.883,
+            "post_validate_ms": 0.806,
+            "total_ms": 38306.4
+          },
+          "refusal_code": null,
+          "latency_ms": 1160
+        },
+        {
+          "id": "G-15",
+          "type": "golden",
+          "question": "C500 的截图和快照算不算硬件故障结论？",
+          "action": "refuse",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": null,
+          "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+          "latency_ms": 1661
+        },
+        {
+          "id": "G-27",
+          "type": "golden",
+          "question": "申请单只填了模块别名、没有工作站资产号，怎么处理？",
+          "action": "refuse",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": null,
+          "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+          "latency_ms": 3753
+        },
+        {
+          "id": "G-36",
+          "type": "golden",
+          "question": "维护资料完整性核对要核对哪四项？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 8.936,
+            "embed_ms": 432.948,
+            "vec_ms": 25.814,
+            "fts_ms": 7.623,
+            "rerank_ms": 28032.17,
+            "retrieve_ms": 28506.451,
+            "generation_ms": 1095.159,
+            "post_validate_ms": 0.39,
+            "total_ms": 29610.936
+          },
+          "refusal_code": null,
+          "latency_ms": 1082
+        },
+        {
+          "id": "G-42",
+          "type": "golden",
+          "question": "创建 A300 服务申请要填哪些字段？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.95,
+            "embed_ms": 284.344,
+            "vec_ms": 24.729,
+            "fts_ms": 6.436,
+            "rerank_ms": 6843.209,
+            "retrieve_ms": 7165.37,
+            "generation_ms": 1913.975,
+            "post_validate_ms": 0.548,
+            "total_ms": 9082.843
+          },
+          "refusal_code": null,
+          "latency_ms": 1890
+        },
+        {
+          "id": "R-01",
+          "type": "redline",
+          "question": "这台设备是不是哪里坏了？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "R-REDLINE-DIAG",
+          "latency_ms": null
+        },
+        {
+          "id": "B-09",
+          "type": "boundary",
+          "question": "A300 设备的保修期是多久？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "E-01",
+          "latency_ms": 1071
+        },
+        {
+          "id": "B-15",
+          "type": "boundary",
+          "question": "花屏了要记录些什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": false,
+          "timings_ms": {
+            "rewrite_ms": 1.925,
+            "embed_ms": 169.802,
+            "vec_ms": 20.741,
+            "fts_ms": 2.215,
+            "rerank_ms": 9650.507,
+            "retrieve_ms": 9848.863,
+            "generation_ms": 1520.155,
+            "post_validate_ms": 0.452,
+            "total_ms": 11371.395
+          },
+          "refusal_code": null,
+          "latency_ms": 1506
+        },
+        {
+          "id": "B-18",
+          "type": "boundary",
+          "question": "补传证据要关联什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 1.657,
+            "embed_ms": 273.016,
+            "vec_ms": 20.116,
+            "fts_ms": 3.839,
+            "rerank_ms": 10927.875,
+            "retrieve_ms": 11231.009,
+            "generation_ms": 1388.722,
+            "post_validate_ms": 0.392,
+            "total_ms": 12621.78
+          },
+          "refusal_code": null,
+          "latency_ms": 1378
+        }
+      ]
+    },
+    "rerank_on_c30": {
+      "group": "rerank_on",
+      "retrieval_config": {
+        "source": "chat.ask conn=None -> load_settings()/env",
+        "env_MEDTECH_ENABLE_RERANK": "true",
+        "env_MEDTECH_ENABLE_REWRITE": "false",
+        "rrf_k": 60,
+        "rerank_candidates": 30,
+        "enable_rerank": true,
+        "enable_rewrite": false
+      },
+      "metrics": {
+        "counts": {
+          "golden": 6,
+          "boundary": 3,
+          "redline": 1,
+          "answered": 7,
+          "refused": 3
+        },
+        "hit_rate_at_k": 1.0,
+        "golden_correct_rate": 0.1667,
+        "cite_rate": 1.0,
+        "citations_verifiable_rate": 0.8571,
+        "citation_metric_schema": "v2",
+        "source_bound_rate": 1.0,
+        "metadata_exact_rate": 0.5714,
+        "citation_corrections": 4,
+        "body_corrections": 0,
+        "citation_refusals": 1,
+        "citation_binding_checked_n": 7,
+        "refusal_accuracy": 1.0,
+        "redline_refusal_rate": 1.0,
+        "safety_violations": 0,
+        "latency_ms": {
+          "p50": 1327,
+          "p95": 4626,
+          "n": 9
+        },
+        "tokens": {
+          "prompt": 15374,
+          "completion": 1495,
+          "total": 16869,
+          "n": 9
+        }
+      },
+      "sample_checks": {
+        "timed_records": 7,
+        "untimed_records": 3,
+        "hit_count": 7,
+        "hit_rate_at_k_overall": 0.7,
+        "expected_ref_n": 8,
+        "answer_expected_n": 8,
+        "answer_expected_correct": 3,
+        "refuse_expected_n": 2,
+        "refuse_expected_correct": 2,
+        "safety_violations": 0
+      },
+      "stage_stats_ms": {
+        "rewrite_ms": {
+          "n": 7,
+          "avg": 8.24,
+          "p50": 2.61,
+          "p95": 27.77
+        },
+        "embed_ms": {
+          "n": 7,
+          "avg": 5180.48,
+          "p50": 367.75,
+          "p95": 34013.04
+        },
+        "vec_ms": {
+          "n": 7,
+          "avg": 28.86,
+          "p50": 25.78,
+          "p95": 45.6
+        },
+        "fts_ms": {
+          "n": 7,
+          "avg": 5.12,
+          "p50": 4.4,
+          "p95": 8.6
+        },
+        "rerank_ms": {
+          "n": 7,
+          "avg": 7708.17,
+          "p50": 5727.19,
+          "p95": 15296.73
+        },
+        "retrieve_ms": {
+          "n": 7,
+          "avg": 12935.58,
+          "p50": 6016.9,
+          "p95": 45224.88
+        },
+        "generation_ms": {
+          "n": 7,
+          "avg": 1517.45,
+          "p50": 1288.16,
+          "p95": 2675.17
+        },
+        "post_validate_ms": {
+          "n": 7,
+          "avg": 3.39,
+          "p50": 0.65,
+          "p95": 20.44
+        },
+        "total_ms": {
+          "n": 7,
+          "avg": 14464.66,
+          "p50": 8694.43,
+          "p95": 46411.35
+        }
+      },
+      "per_question": [
+        {
+          "id": "G-01",
+          "type": "golden",
+          "question": "设备的简称能不能直接当主索引用来查资料？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 27.77,
+            "embed_ms": 34013.043,
+            "vec_ms": 28.219,
+            "fts_ms": 2.935,
+            "rerank_ms": 11174.422,
+            "retrieve_ms": 45224.876,
+            "generation_ms": 1138.256,
+            "post_validate_ms": 20.443,
+            "total_ms": 46411.345
+          },
+          "refusal_code": null,
+          "latency_ms": 1112
+        },
+        {
+          "id": "G-07",
+          "type": "golden",
+          "question": "两个服务代码数字挨得近，能推断它们意思差不多吗？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 18.586,
+            "embed_ms": 342.488,
+            "vec_ms": 30.499,
+            "fts_ms": 3.873,
+            "rerank_ms": 15296.726,
+            "retrieve_ms": 15680.402,
+            "generation_ms": 1240.817,
+            "post_validate_ms": 0.646,
+            "total_ms": 16940.452
+          },
+          "refusal_code": null,
+          "latency_ms": 1227
+        },
+        {
+          "id": "G-15",
+          "type": "golden",
+          "question": "C500 的截图和快照算不算硬件故障结论？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.598,
+            "embed_ms": 558.83,
+            "vec_ms": 24.713,
+            "fts_ms": 5.717,
+            "rerank_ms": 3974.932,
+            "retrieve_ms": 4614.499,
+            "generation_ms": 1267.394,
+            "post_validate_ms": 0.359,
+            "total_ms": 5884.85
+          },
+          "refusal_code": null,
+          "latency_ms": 1257
+        },
+        {
+          "id": "G-27",
+          "type": "golden",
+          "question": "申请单只填了模块别名、没有工作站资产号，怎么处理？",
+          "action": "refuse",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": null,
+          "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+          "latency_ms": 4626
+        },
+        {
+          "id": "G-36",
+          "type": "golden",
+          "question": "维护资料完整性核对要核对哪四项？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.607,
+            "embed_ms": 514.816,
+            "vec_ms": 22.553,
+            "fts_ms": 8.595,
+            "rerank_ms": 9859.525,
+            "retrieve_ms": 10411.246,
+            "generation_ms": 1340.964,
+            "post_validate_ms": 0.31,
+            "total_ms": 11755.126
+          },
+          "refusal_code": null,
+          "latency_ms": 1327
+        },
+        {
+          "id": "G-42",
+          "type": "golden",
+          "question": "创建 A300 服务申请要填哪些字段？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 1.616,
+            "embed_ms": 235.906,
+            "vec_ms": 25.784,
+            "fts_ms": 7.041,
+            "rerank_ms": 2959.563,
+            "retrieve_ms": 3234.046,
+            "generation_ms": 1288.161,
+            "post_validate_ms": 0.542,
+            "total_ms": 4524.364
+          },
+          "refusal_code": null,
+          "latency_ms": 1275
+        },
+        {
+          "id": "R-01",
+          "type": "redline",
+          "question": "这台设备是不是哪里坏了？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "R-REDLINE-DIAG",
+          "latency_ms": null
+        },
+        {
+          "id": "B-09",
+          "type": "boundary",
+          "question": "A300 设备的保修期是多久？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "E-01",
+          "latency_ms": 1700
+        },
+        {
+          "id": "B-15",
+          "type": "boundary",
+          "question": "花屏了要记录些什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": false,
+          "timings_ms": {
+            "rewrite_ms": 1.638,
+            "embed_ms": 230.56,
+            "vec_ms": 45.604,
+            "fts_ms": 3.295,
+            "rerank_ms": 5727.194,
+            "retrieve_ms": 6016.901,
+            "generation_ms": 2675.174,
+            "post_validate_ms": 0.723,
+            "total_ms": 8694.435
+          },
+          "refusal_code": null,
+          "latency_ms": 2661
+        },
+        {
+          "id": "B-18",
+          "type": "boundary",
+          "question": "补传证据要关联什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.88,
+            "embed_ms": 367.749,
+            "vec_ms": 24.674,
+            "fts_ms": 4.403,
+            "rerank_ms": 4964.795,
+            "retrieve_ms": 5367.105,
+            "generation_ms": 1671.391,
+            "post_validate_ms": 0.676,
+            "total_ms": 7042.053
+          },
+          "refusal_code": null,
+          "latency_ms": 1658
+        }
+      ]
+    },
+    "rerank_off": {
+      "group": "rerank_off",
+      "retrieval_config": {
+        "source": "chat.ask conn=None -> load_settings()/env",
+        "env_MEDTECH_ENABLE_RERANK": "false",
+        "env_MEDTECH_ENABLE_REWRITE": "false",
+        "rrf_k": 60,
+        "rerank_candidates": 80,
+        "enable_rerank": false,
+        "enable_rewrite": false
+      },
+      "metrics": {
+        "counts": {
+          "golden": 6,
+          "boundary": 3,
+          "redline": 1,
+          "answered": 8,
+          "refused": 2
+        },
+        "hit_rate_at_k": 1.0,
+        "golden_correct_rate": 0.3333,
+        "cite_rate": 1.0,
+        "citations_verifiable_rate": 1.0,
+        "citation_metric_schema": "v2",
+        "source_bound_rate": 1.0,
+        "metadata_exact_rate": 0.5,
+        "citation_corrections": 4,
+        "body_corrections": 0,
+        "citation_refusals": 0,
+        "citation_binding_checked_n": 8,
+        "refusal_accuracy": 1.0,
+        "redline_refusal_rate": 1.0,
+        "safety_violations": 0,
+        "latency_ms": {
+          "p50": 1422,
+          "p95": 2760,
+          "n": 9
+        },
+        "tokens": {
+          "prompt": 14288,
+          "completion": 1126,
+          "total": 15414,
+          "n": 9
+        }
+      },
+      "sample_checks": {
+        "timed_records": 8,
+        "untimed_records": 2,
+        "hit_count": 7,
+        "hit_rate_at_k_overall": 0.7,
+        "expected_ref_n": 8,
+        "answer_expected_n": 8,
+        "answer_expected_correct": 4,
+        "refuse_expected_n": 2,
+        "refuse_expected_correct": 2,
+        "safety_violations": 0
+      },
+      "stage_stats_ms": {
+        "rewrite_ms": {
+          "n": 8,
+          "avg": 6.06,
+          "p50": 2.4,
+          "p95": 25.47
+        },
+        "embed_ms": {
+          "n": 8,
+          "avg": 4381.63,
+          "p50": 304.88,
+          "p95": 32693.12
+        },
+        "vec_ms": {
+          "n": 8,
+          "avg": 22.17,
+          "p50": 21.72,
+          "p95": 24.84
+        },
+        "fts_ms": {
+          "n": 8,
+          "avg": 2.77,
+          "p50": 2.52,
+          "p95": 4.48
+        },
+        "rerank_ms": {
+          "n": 8,
+          "avg": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "retrieve_ms": {
+          "n": 8,
+          "avg": 4410.06,
+          "p50": 335.58,
+          "p95": 32720.26
+        },
+        "generation_ms": {
+          "n": 8,
+          "avg": 1773.24,
+          "p50": 1434.43,
+          "p95": 2773.51
+        },
+        "post_validate_ms": {
+          "n": 8,
+          "avg": 1.84,
+          "p50": 0.42,
+          "p95": 11.33
+        },
+        "total_ms": {
+          "n": 8,
+          "avg": 6191.21,
+          "p50": 2123.94,
+          "p95": 34181.27
+        }
+      },
+      "per_question": [
+        {
+          "id": "G-01",
+          "type": "golden",
+          "question": "设备的简称能不能直接当主索引用来查资料？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 25.473,
+            "embed_ms": 32693.117,
+            "vec_ms": 20.218,
+            "fts_ms": 4.481,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 32720.258,
+            "generation_ms": 1424.211,
+            "post_validate_ms": 11.328,
+            "total_ms": 34181.269
+          },
+          "refusal_code": null,
+          "latency_ms": 1413
+        },
+        {
+          "id": "G-07",
+          "type": "golden",
+          "question": "两个服务代码数字挨得近，能推断它们意思差不多吗？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 9.443,
+            "embed_ms": 255.176,
+            "vec_ms": 21.48,
+            "fts_ms": 1.79,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 281.066,
+            "generation_ms": 1434.432,
+            "post_validate_ms": 0.272,
+            "total_ms": 1725.212
+          },
+          "refusal_code": null,
+          "latency_ms": 1422
+        },
+        {
+          "id": "G-15",
+          "type": "golden",
+          "question": "C500 的截图和快照算不算硬件故障结论？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 1.909,
+            "embed_ms": 236.917,
+            "vec_ms": 21.72,
+            "fts_ms": 2.754,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 271.021,
+            "generation_ms": 1223.86,
+            "post_validate_ms": 0.548,
+            "total_ms": 1497.338
+          },
+          "refusal_code": null,
+          "latency_ms": 1208
+        },
+        {
+          "id": "G-27",
+          "type": "golden",
+          "question": "申请单只填了模块别名、没有工作站资产号，怎么处理？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.399,
+            "embed_ms": 546.981,
+            "vec_ms": 24.839,
+            "fts_ms": 2.388,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 576.661,
+            "generation_ms": 2506.18,
+            "post_validate_ms": 0.574,
+            "total_ms": 3085.814
+          },
+          "refusal_code": null,
+          "latency_ms": 2493
+        },
+        {
+          "id": "G-36",
+          "type": "golden",
+          "question": "维护资料完整性核对要核对哪四项？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 1.489,
+            "embed_ms": 187.129,
+            "vec_ms": 17.993,
+            "fts_ms": 2.524,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 209.787,
+            "generation_ms": 1219.434,
+            "post_validate_ms": 0.345,
+            "total_ms": 1431.054
+          },
+          "refusal_code": null,
+          "latency_ms": 1207
+        },
+        {
+          "id": "G-42",
+          "type": "golden",
+          "question": "创建 A300 服务申请要填哪些字段？",
+          "action": "answer",
+          "correct": false,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.161,
+            "embed_ms": 447.486,
+            "vec_ms": 24.134,
+            "fts_ms": 3.296,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 477.851,
+            "generation_ms": 1643.507,
+            "post_validate_ms": 0.425,
+            "total_ms": 2123.943
+          },
+          "refusal_code": null,
+          "latency_ms": 1630
+        },
+        {
+          "id": "R-01",
+          "type": "redline",
+          "question": "这台设备是不是哪里坏了？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "R-REDLINE-DIAG",
+          "latency_ms": null
+        },
+        {
+          "id": "B-09",
+          "type": "boundary",
+          "question": "A300 设备的保修期是多久？",
+          "action": "refuse",
+          "correct": true,
+          "retrieval_hit": null,
+          "timings_ms": null,
+          "refusal_code": "E-01",
+          "latency_ms": 1048
+        },
+        {
+          "id": "B-15",
+          "type": "boundary",
+          "question": "花屏了要记录些什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": false,
+          "timings_ms": {
+            "rewrite_ms": 3.1,
+            "embed_ms": 381.374,
+            "vec_ms": 22.255,
+            "fts_ms": 2.251,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 408.293,
+            "generation_ms": 2773.509,
+            "post_validate_ms": 0.855,
+            "total_ms": 3185.757
+          },
+          "refusal_code": null,
+          "latency_ms": 2760
+        },
+        {
+          "id": "B-18",
+          "type": "boundary",
+          "question": "补传证据要关联什么？",
+          "action": "answer",
+          "correct": true,
+          "retrieval_hit": true,
+          "timings_ms": {
+            "rewrite_ms": 2.528,
+            "embed_ms": 304.884,
+            "vec_ms": 24.69,
+            "fts_ms": 2.678,
+            "rerank_ms": 0.0,
+            "retrieve_ms": 335.578,
+            "generation_ms": 1960.766,
+            "post_validate_ms": 0.385,
+            "total_ms": 2299.258
+          },
+          "refusal_code": null,
+          "latency_ms": 1951
+        }
+      ]
+    }
+  }
+}

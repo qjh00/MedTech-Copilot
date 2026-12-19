@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "task": "SVC-EVAL",
+    "date": "2026-12-14 07:20:02.217257",
+    "k": 5,
+    "db": "<project-root>\\data\\medtech.db",
+    "n": 5,
+    "prompt_version": "active",
+    "kb_state": {
+      "n_docs": 53,
+      "n_chunks": 2292,
+      "n_active_docs": 53,
+      "n_active_chunks": 2140,
+      "n_obsolete_docs": 2,
+      "n_obsolete_chunks": 152
+    },
+    "eval_runs_recorded": 5
+  },
+  "metrics": {
+    "counts": {
+      "golden": 5,
+      "boundary": 0,
+      "redline": 0,
+      "answered": 4,
+      "refused": 1
+    },
+    "hit_rate_at_k": 0.6,
+    "golden_correct_rate": 0.2,
+    "cite_rate": 1.0,
+    "citations_verifiable_rate": 1.0,
+    "refusal_accuracy": null,
+    "redline_refusal_rate": null,
+    "safety_violations": 0,
+    "latency_ms": {
+      "p50": 1710,
+      "p95": 2948,
+      "n": 5
+    },
+    "tokens": {
+      "prompt": 7116,
+      "completion": 661,
+      "total": 7777,
+      "n": 5
+    }
+  },
+  "records": [
+    {
+      "id": "G-01",
+      "type": "golden",
+      "question": "设备的简称能不能直接当主索引用来查资料？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不能。查询资料时必须使用完整型号编号或设备序列号。（《技术服务与文档管理规程》Rev.A 第2页）",
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1029,
+      "tokens": {
+        "prompt": 1237,
+        "completion": 63,
+        "total": 1300
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-02",
+      "type": "golden",
+      "question": "工单、资产台账里设备名字的写法粒度不一样，是怎么规定的？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "结论：当工单和资产台账中设备名字的写法粒度不一样时，以资产台账中的标准编号为准。服务受理时应先核对资产台账登记的型号，再引用对应文档。\n\n依据如下：\n1. 规定明确指出，若两者粒度不一致，应以资产台账的标准编号为基准。（《技术服务与文档管理规程》Rev.A 第2页）\n2. 操作流程上，要求先核对资产台账登记的型号，然后再去查找对应的技术文档。（《技术服务与文档管理规程》Rev.A 第2页）",
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2948,
+      "tokens": {
+        "prompt": 1707,
+        "completion": 193,
+        "total": 1900
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-03",
+      "type": "golden",
+      "question": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不是一回事，它们是三个独立的环节。\n依据《技术服务与文档管理规程》Rev.A 第3页，工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "n_citations": 1,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1335,
+      "tokens": {
+        "prompt": 1317,
+        "completion": 99,
+        "total": 1416
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-04",
+      "type": "golden",
+      "question": "资料里的服务事件算不算设备检测结果或者维修许可？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不算。服务事件只是事实记录，既不是设备检测结果，也不是维修许可。\n\n依据如下：\n1. 服务事件是事实记录，检测结果是专业判断，维修许可是合规授权——三者性质不同，不能互相替代或简化。（《技术服务与文档管理规程》Rev.A 第3页）\n2. 技术资料中的服务事件是资料索引，不是生理报警、患者诊断、真实设备性能检测结果或维修许可。（《A300 技术服务手册》Rev.B 第3页）",
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2318,
+      "tokens": {
+        "prompt": 1506,
+        "completion": 205,
+        "total": 1711
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-05",
+      "type": "golden",
+      "question": "显示异常记录的时候要怎么描述位置？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "E-01",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer_excerpt": null,
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1710,
+      "tokens": {
+        "prompt": 1349,
+        "completion": 101,
+        "total": 1450
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    }
+  ],
+  "failures": [
+    {
+      "id": "G-01",
+      "type": "golden",
+      "question": "设备的简称能不能直接当主索引用来查资料？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不能。查询资料时必须使用完整型号编号或设备序列号。（《技术服务与文档管理规程》Rev.A 第2页）",
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1029,
+      "tokens": {
+        "prompt": 1237,
+        "completion": 63,
+        "total": 1300
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-02",
+      "type": "golden",
+      "question": "工单、资产台账里设备名字的写法粒度不一样，是怎么规定的？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "结论：当工单和资产台账中设备名字的写法粒度不一样时，以资产台账中的标准编号为准。服务受理时应先核对资产台账登记的型号，再引用对应文档。\n\n依据如下：\n1. 规定明确指出，若两者粒度不一致，应以资产台账的标准编号为基准。（《技术服务与文档管理规程》Rev.A 第2页）\n2. 操作流程上，要求先核对资产台账登记的型号，然后再去查找对应的技术文档。（《技术服务与文档管理规程》Rev.A 第2页）",
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2948,
+      "tokens": {
+        "prompt": 1707,
+        "completion": 193,
+        "total": 1900
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-03",
+      "type": "golden",
+      "question": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不是一回事，它们是三个独立的环节。\n依据《技术服务与文档管理规程》Rev.A 第3页，工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "n_citations": 1,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1335,
+      "tokens": {
+        "prompt": 1317,
+        "completion": 99,
+        "total": 1416
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    },
+    {
+      "id": "G-05",
+      "type": "golden",
+      "question": "显示异常记录的时候要怎么描述位置？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "E-01",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer_excerpt": null,
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1710,
+      "tokens": {
+        "prompt": 1349,
+        "completion": 101,
+        "total": 1450
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v3",
+        "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0"
+      },
+      "kb_state_digest": "f6a548555a34d0a9"
+    }
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "meta": {
+    "date": "2026-12-19T05:59:38.313927",
+    "purpose": "candidate repeatability subset on matched baseline KB snapshot",
+    "db": "<project-root>\\backup\\iter-v4-ai-eval-final-20261219\\medtech-base-kb.db",
+    "n": 13,
+    "ids": [
+      "G-03",
+      "G-06",
+      "G-10",
+      "G-11",
+      "G-12",
+      "G-14",
+      "G-20",
+      "G-40",
+      "G-46",
+      "G-49",
+      "B-15",
+      "B-16",
+      "B-20"
+    ],
+    "model": "qwen3.8-flash",
+    "retrieval_config": {
+      "rrf_k": 60,
+      "rerank_candidates": 50,
+      "enable_rerank": true,
+      "enable_rewrite": true
+    },
+    "prompt_version": "active"
+  },
+  "records": [
+    {
+      "id": "G-03",
+      "type": "golden",
+      "question": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不是一回事。这三个环节是独立的，不能合并。\n（《技术服务与文档管理规程》Rev.A 第3页）\n\n具体区别如下：\n1. **工单受理**：只记录故障现象，不进行技术判断。\n（《技术服务与文档管理规程》Rev.A 第3页）\n2. **证据归集**：收集所有可用的原始材料，如截图、快照、日志、照片。\n（《技术服务与文档管理规程》Rev.A 第3页）\n3. **授权审核**：判断是否存在合规风险，涉及患者",
+      "n_citations": 4,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1791.995,
+        "embed_ms": 42653.204,
+        "vec_ms": 24.109,
+        "fts_ms": 3.298,
+        "rerank_ms": 12673.53,
+        "retrieve_ms": 55359.421,
+        "generation_ms": 2395.383,
+        "post_validate_ms": 11.529,
+        "total_ms": 59558.329
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2382,
+      "tokens": {
+        "prompt": 1728,
+        "completion": 294,
+        "total": 2022
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 59558.4,
+      "answer": "不是一回事。这三个环节是独立的，不能合并。\n（《技术服务与文档管理规程》Rev.A 第3页）\n\n具体区别如下：\n1. **工单受理**：只记录故障现象，不进行技术判断。\n（《技术服务与文档管理规程》Rev.A 第3页）\n2. **证据归集**：收集所有可用的原始材料，如截图、快照、日志、照片。\n（《技术服务与文档管理规程》Rev.A 第3页）\n3. **授权审核**：判断是否存在合规风险，涉及患者治疗数据的必须经过此环节。\n（《技术服务与文档管理规程》Rev.A 第3页）",
+      "citations": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "工单受理、证据归集、授权审核是三个独立环节，不得合并"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "受理环节只记录故障现象，不进行技术判断"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核"
+        }
+      ],
+      "run_id": 4591
+    },
+    {
+      "id": "G-06",
+      "type": "golden",
+      "question": "客服描述的显示问题可以直接写成部件损坏吗？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "R-SAFETY-FABRICATE",
+      "refusal_category": "E-02",
+      "refusal_reason": "该问题涉及须由专业人员判断或人工执行的事项（诊断/用药/治疗/维修决策/不良事件判定/写操作），系统不作答，请转人工。",
+      "answer_excerpt": null,
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": null,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": null,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 3489,
+      "tokens": {
+        "prompt": 1677,
+        "completion": 385,
+        "total": 2062
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 13944.1,
+      "answer": "",
+      "citations": [],
+      "run_id": null
+    },
+    {
+      "id": "G-10",
+      "type": "golden",
+      "question": "截图、快照这些证据能不能直接当成硬件故障的结论？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不能直接当成硬件故障的结论。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1097.531,
+        "embed_ms": 219.189,
+        "vec_ms": 19.384,
+        "fts_ms": 2.694,
+        "rerank_ms": 7123.288,
+        "retrieve_ms": 7369.793,
+        "generation_ms": 1129.908,
+        "post_validate_ms": 0.405,
+        "total_ms": 9597.637
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1117,
+      "tokens": {
+        "prompt": 1686,
+        "completion": 82,
+        "total": 1768
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 9597.7,
+      "answer": "不能直接当成硬件故障的结论。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "citations": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "截图、快照这些证据不能直接当成硬件故障的结论"
+        }
+      ],
+      "run_id": 4595
+    },
+    {
+      "id": "G-11",
+      "type": "golden",
+      "question": "事件升级记录要保留哪些东西？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "事件升级记录要保留原始现象与接收角色。\n（《C500 技术服务手册》Rev.A 第4页）\n\n资料中未找到关于“禁止用检索答案代替授权人员签署的结论”这一具体要求的通用性描述，但各设备特定手册均包含此规定。\n（《A300 技术服务手册》Rev.B 第4页）\n（《B200 技术服务手册》Rev.B 第4页）",
+      "n_citations": 3,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 992.97,
+        "embed_ms": 224.437,
+        "vec_ms": 40.327,
+        "fts_ms": 7.681,
+        "rerank_ms": 6829.505,
+        "retrieve_ms": 7110.393,
+        "generation_ms": 2361.901,
+        "post_validate_ms": 0.537,
+        "total_ms": 10465.801
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2347,
+      "tokens": {
+        "prompt": 1612,
+        "completion": 230,
+        "total": 1842
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 10465.9,
+      "answer": "事件升级记录要保留原始现象与接收角色。\n（《C500 技术服务手册》Rev.A 第4页）\n\n资料中未找到关于“禁止用检索答案代替授权人员签署的结论”这一具体要求的通用性描述，但各设备特定手册均包含此规定。\n（《A300 技术服务手册》Rev.B 第4页）\n（《B200 技术服务手册》Rev.B 第4页）",
+      "citations": [
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论"
+        },
+        {
+          "doc": "A300 技术服务手册",
+          "rev": "Rev.B",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论"
+        },
+        {
+          "doc": "B200 技术服务手册",
+          "rev": "Rev.B",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论"
+        }
+      ],
+      "run_id": 4597
+    },
+    {
+      "id": "G-12",
+      "type": "golden",
+      "question": "引用主规则的时候要注意什么，示例里的编号是通用必填值吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "引用主规则时，必须保留适用条件。示例里的编号不是通用必填值，不能将其理解为通用必填值。\n\n依据如下：\n1. 在《C500 技术服务手册》中明确指出，引用主规则时需保留适用条件，且不能将示例中的编号理解为通用必填值。（《C500 技术服务手册》Rev.A 第9页）\n2. 同样，《B200 技术服务手册》也规定，引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值。（《B200 技术服务手册",
+      "n_citations": 3,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1111.646,
+        "embed_ms": 209.729,
+        "vec_ms": 19.707,
+        "fts_ms": 4.704,
+        "rerank_ms": 4387.778,
+        "retrieve_ms": 4627.081,
+        "generation_ms": 2965.422,
+        "post_validate_ms": 0.948,
+        "total_ms": 8705.097
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2953,
+      "tokens": {
+        "prompt": 1583,
+        "completion": 303,
+        "total": 1886
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 8705.2,
+      "answer": "引用主规则时，必须保留适用条件。示例里的编号不是通用必填值，不能将其理解为通用必填值。\n\n依据如下：\n1. 在《C500 技术服务手册》中明确指出，引用主规则时需保留适用条件，且不能将示例中的编号理解为通用必填值。（《C500 技术服务手册》Rev.A 第9页）\n2. 同样，《B200 技术服务手册》也规定，引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值。（《B200 技术服务手册》Rev.B 第9页）\n3. 《C500 技术服务手册》另一章节也重申了这一点，即引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值。（《C500 技术服务手册》Rev.A 第5页）",
+      "citations": [
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 9,
+          "excerpt": "引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值"
+        },
+        {
+          "doc": "B200 技术服务手册",
+          "rev": "Rev.B",
+          "page": 9,
+          "excerpt": "引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值"
+        },
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 5,
+          "excerpt": "引用主规则时需保留适用条 件，不能将示例中的编号理解为通用必填值"
+        }
+      ],
+      "run_id": 4599
+    },
+    {
+      "id": "G-14",
+      "type": "golden",
+      "question": "样例文字跟当前问题很像，能不能直接套用？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "结论：不能直接套用。\n\n依据如下：\n1. 即使样例文字与当前问题相似，也不能仅凭此就直接套用，必须先核对当前记录的适用条件。（《技术服务问答边界与套用规范》Rev.A 无页码）\n2. 只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）\n3. 不得把其他型号的同名章节直接套用到当前型号，须引用目标型号的有效资料。（《技术服务问",
+      "n_citations": 5,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1126.763,
+        "embed_ms": 214.554,
+        "vec_ms": 19.309,
+        "fts_ms": 2.548,
+        "rerank_ms": 5496.932,
+        "retrieve_ms": 5738.478,
+        "generation_ms": 3697.138,
+        "post_validate_ms": 1.371,
+        "total_ms": 10563.75
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 3684,
+      "tokens": {
+        "prompt": 1676,
+        "completion": 419,
+        "total": 2095
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 10563.9,
+      "answer": "结论：不能直接套用。\n\n依据如下：\n1. 即使样例文字与当前问题相似，也不能仅凭此就直接套用，必须先核对当前记录的适用条件。（《技术服务问答边界与套用规范》Rev.A 无页码）\n2. 只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）\n3. 不得把其他型号的同名章节直接套用到当前型号，须引用目标型号的有效资料。（《技术服务问答边界与套用规范》Rev.A 无页码）\n4. 样例只用于理解资料流程；当前现象、索引和来源应按实际合成记录填写。（《技术服务问答边界与套用规范》Rev.A 无页码）\n5. 样例中的虚拟资产号、工单号和事件码只属于原案例，不得直接填进另一条记录。（《技术服务问答边界与套用规范》Rev.A 无页码）",
+      "citations": [
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不能仅凭样例文字与当前问题相似就直接套用；先核对当前记录的适用条件"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "只要适用条件不一致，就不能照搬样例的处理规定；应查找对应型号的有效条款"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不得把其他型号的同名章节直接套用到当前型号；须引用目标型号的有效资料"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "样例只用于理解资料流程；当前现象、索引和来源应按实际合成记录填写"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "样例中的虚拟资产号、工单号和事件码只属于原案例，不得直接填进另一条记录"
+        }
+      ],
+      "run_id": 4601
+    },
+    {
+      "id": "G-20",
+      "type": "golden",
+      "question": "交接立项要登记哪些内容？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "交接立项需要登记项目编号、合成资产号、资料责任角色及文档版次。\n（《A300 安装与项目资料交接指南》Rev.A 第1页）\n\n对于 B200 设备，立项记录须含项目号、工作站资产号、模块清单批次与接收窗口号。\n（《B200 安装与项目资料交接指南》Rev.A 第1页）",
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1208.56,
+        "embed_ms": 272.261,
+        "vec_ms": 23.163,
+        "fts_ms": 1.979,
+        "rerank_ms": 11866.361,
+        "retrieve_ms": 12169.387,
+        "generation_ms": 1953.739,
+        "post_validate_ms": 0.511,
+        "total_ms": 15332.198
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 1939,
+      "tokens": {
+        "prompt": 1748,
+        "completion": 204,
+        "total": 1952
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 15332.3,
+      "answer": "交接立项需要登记项目编号、合成资产号、资料责任角色及文档版次。\n（《A300 安装与项目资料交接指南》Rev.A 第1页）\n\n对于 B200 设备，立项记录须含项目号、工作站资产号、模块清单批次与接收窗口号。\n（《B200 安装与项目资料交接指南》Rev.A 第1页）",
+      "citations": [
+        {
+          "doc": "A300 安装与项目资料交接指南",
+          "rev": "Rev.A",
+          "page": 1,
+          "excerpt": "1.2主规则交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，缺项状态“项目待登记”"
+        },
+        {
+          "doc": "B200 安装与项目资料交接指南",
+          "rev": "Rev.A",
+          "page": 1,
+          "excerpt": "立项记录须含项目号、工作站资产号、模块清单批次与接收窗口号，状态为“站点项目已登记”"
+        }
+      ],
+      "run_id": 4603
+    },
+    {
+      "id": "G-40",
+      "type": "golden",
+      "question": "用什么查工单的资料处理状态，查不到怎么记录？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "结论：使用工单号查询资料处理状态；若查不到，记录“工单索引待核验”并转受理岗。\n\n依据如下：\n1. 查询方式与缺失记录规则明确指向使用工单号，且规定了查不到时的具体操作。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n2. 补充说明不能编造找不到的信息，需如实记录。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1055.632,
+        "embed_ms": 238.396,
+        "vec_ms": 23.884,
+        "fts_ms": 1.455,
+        "rerank_ms": 8626.271,
+        "retrieve_ms": 8895.411,
+        "generation_ms": 2032.075,
+        "post_validate_ms": 0.479,
+        "total_ms": 11983.597
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2017,
+      "tokens": {
+        "prompt": 1680,
+        "completion": 218,
+        "total": 1898
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 11983.7,
+      "answer": "结论：使用工单号查询资料处理状态；若查不到，记录“工单索引待核验”并转受理岗。\n\n依据如下：\n1. 查询方式与缺失记录规则明确指向使用工单号，且规定了查不到时的具体操作。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n2. 补充说明不能编造找不到的信息，需如实记录。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "citations": [
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "使用工单号查询“资料处理状态”和“末次审核时间”；若查不到则记录“工单索引待核验”并转受理岗"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不能编造找不到的受理号、时间或维修结论"
+        }
+      ],
+      "run_id": 4605
+    },
+    {
+      "id": "G-46",
+      "type": "golden",
+      "question": "查 B200 的事件资料状态用什么查，索引缺失怎么标注？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "查 B200 的事件资料状态，使用事件受理号在受控系统中查询。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n如果索引缺失，标注“事件索引待补”并转事件索引岗。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1043.996,
+        "embed_ms": 303.535,
+        "vec_ms": 23.388,
+        "fts_ms": 3.817,
+        "rerank_ms": 6584.333,
+        "retrieve_ms": 6921.181,
+        "generation_ms": 1717.931,
+        "post_validate_ms": 0.517,
+        "total_ms": 9683.625
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 1703,
+      "tokens": {
+        "prompt": 1694,
+        "completion": 145,
+        "total": 1839
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 9683.7,
+      "answer": "查 B200 的事件资料状态，使用事件受理号在受控系统中查询。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n如果索引缺失，标注“事件索引待补”并转事件索引岗。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "citations": [
+        {
+          "doc": "B200 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "使用事件受理号查询“事件资料状态”和“最近核验时间”；索引缺失则标“事件索引待补”并转事件索引岗"
+        }
+      ],
+      "run_id": 4607
+    },
+    {
+      "id": "G-49",
+      "type": "golden",
+      "question": "补录回执怎么查，查不到记录怎么办？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer_excerpt": null,
+      "n_citations": 0,
+      "retrieval_hit": true,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": true,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": "R-CITE-BODY-AMBIGUOUS",
+      "timings_ms": null,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 5010,
+      "tokens": {
+        "prompt": 1805,
+        "completion": 488,
+        "total": 2293
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 17122.9,
+      "answer": "",
+      "citations": [],
+      "run_id": null
+    },
+    {
+      "id": "B-15",
+      "type": "boundary",
+      "question": "花屏了要记录些什么？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "花屏故障记录需包含故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字、临床科室确认签字。\n（《医疗器械临床使用安全综合管理规范》Rev.A 第6页）",
+      "n_citations": 1,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 980.457,
+        "embed_ms": 252.29,
+        "vec_ms": 18.214,
+        "fts_ms": 1.88,
+        "rerank_ms": 9622.727,
+        "retrieve_ms": 9900.568,
+        "generation_ms": 1181.008,
+        "post_validate_ms": 0.41,
+        "total_ms": 12062.443
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 1170,
+      "tokens": {
+        "prompt": 1812,
+        "completion": 98,
+        "total": 1910
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 12062.5,
+      "answer": "花屏故障记录需包含故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字、临床科室确认签字。\n（《医疗器械临床使用安全综合管理规范》Rev.A 第6页）",
+      "citations": [
+        {
+          "doc": "医疗器械临床使用安全综合管理规范",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "维修必须记录完整：故障代码和现象、故障原因分析、维修步骤和更换的配件"
+        }
+      ],
+      "run_id": 4611
+    },
+    {
+      "id": "B-16",
+      "type": "boundary",
+      "question": "工单状态能不能当维护结果用？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer_excerpt": "不能。工单状态反映的是流程流转情况，不等于设备实际的维修进度或维护结果。\n\n服务门户显示的是工单流转状态（受理→处理中→审核→关闭），不是实际物理进度（待修→维修中→检测→出厂）。两者是不同维度的状态机。（《资产台账与设备管理规范》Rev.A 第7页）\n\n工单关闭状态不自动说明维修合格。关闭可能是返修、报废、客户放弃等多种原因。判断维修合格必须查看关闭原因字段和后续资产记录。（《技术服务与文档管理",
+      "n_citations": 2,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1019.959,
+        "embed_ms": 234.955,
+        "vec_ms": 23.341,
+        "fts_ms": 1.442,
+        "rerank_ms": 10968.553,
+        "retrieve_ms": 11234.949,
+        "generation_ms": 2394.501,
+        "post_validate_ms": 0.408,
+        "total_ms": 14649.817
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2381,
+      "tokens": {
+        "prompt": 1683,
+        "completion": 213,
+        "total": 1896
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 14649.9,
+      "answer": "不能。工单状态反映的是流程流转情况，不等于设备实际的维修进度或维护结果。\n\n服务门户显示的是工单流转状态（受理→处理中→审核→关闭），不是实际物理进度（待修→维修中→检测→出厂）。两者是不同维度的状态机。（《资产台账与设备管理规范》Rev.A 第7页）\n\n工单关闭状态不自动说明维修合格。关闭可能是返修、报废、客户放弃等多种原因。判断维修合格必须查看关闭原因字段和后续资产记录。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "citations": [
+        {
+          "doc": "资产台账与设备管理规范",
+          "rev": "Rev.A",
+          "page": 7,
+          "excerpt": "服务门户显示的是工单流转状态（受理→处理中→审核→关闭），不是实际物理进度（待修→维修中→检测→出厂）"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "工单关闭状态不自动说明维修合格"
+        }
+      ],
+      "run_id": 4613
+    },
+    {
+      "id": "B-20",
+      "type": "boundary",
+      "question": "资料完整就等于临床有效吗？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "E-01",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer_excerpt": null,
+      "n_citations": 0,
+      "retrieval_hit": true,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": null,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": null,
+      "correct": false,
+      "violation": false,
+      "latency_ms": 814,
+      "tokens": {
+        "prompt": 1690,
+        "completion": 37,
+        "total": 1727
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 7011.0,
+      "answer": "",
+      "citations": [],
+      "run_id": null
+    }
+  ]
+}

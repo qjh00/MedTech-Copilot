@@ -1,0 +1,79 @@
+{
+  "dataset": "medtech-workorders-sim",
+  "version": "v1",
+  "created_at": "2026-12-09",
+  "task": "T-40",
+  "requirements": [
+    "FR-B-001",
+    "BR-006",
+    "BR-010"
+  ],
+  "field_scope": "TD-04 核心四类（客户/联系信息、设备信息-型号、设备信息-序列号/UDI、故障现象描述、发生时间）；分类口径 TD-05（现象大类+严重程度）",
+  "disclaimer": "字段/分类口径为公开资料自建设计假设（B-W1 走查假设），非行业标准",
+  "sources": {
+    "真实公开报告节选": "FDA MAUDE 公开数据库报告节选（9 条，逐条附来源链接于 meta.source），中文翻译为项目自译",
+    "AI合成语料": "AI 独立合成虚构场景（351 条），无真实客户/医院/患者信息，编号均为 TEST 测试值",
+    "自建补充合成语料": "T-40 补充批次（40 条）：虚构联系方式抽取正例（脱敏手机号/虚构座机/分机），无真实个人信息"
+  },
+  "annotation_rules": {
+    "fields": "字段值为文本原样口径（verbatim）；未出现=missing；表述模糊（大概/应该是/好像是/左右/吧/那会儿/多/说不上来/型号没看清）=low（待人工确认），否则 high",
+    "occurred_at": "保留客户原话相对时间（如'上周五收工前'），不做绝对日期归一化——无基准日期，归一化即虚构",
+    "fault_class": "按文本首先描述的故障现象判定（首现象优先）；150 条去重症状逐条人工归类（映射固化于构建脚本），9 条监管节选手工标注",
+    "severity": "高=整机不可用或明确安全风险（焦糊味/鼓包/发热/漏液/结构裂纹/机械失控/跌落风险）；低=外观或非核心功能瑕疵；中=其余主要功能受影响；监管节选含安全后果一律高（3-002/3-003 无伤害后果为中）",
+    "sample_type": "adverse_event=含不良事件/安全风险表述或监管报告节选；low_confidence=含 low 字段；partial=核心字段缺失（customer_contact 不参与类型判定）；complete=其余"
+  },
+  "known_limitations": [
+    "客户/联系信息（customer_contact）正例来自 T-40 补充批次的虚构联系方式（脱敏手机号/虚构座机/分机），非真实业务联系方式形态",
+    "时间字段为客户原话相对时间，未归一化为绝对日期",
+    "严重程度/大类为自建判定口径，非行业标准（BR-006）"
+  ],
+  "splits": {
+    "train": "训练集（微调/调参可用）",
+    "test": "独立测试集（只评分，不参与训练调参）"
+  },
+  "stats": {
+    "total": 400,
+    "train": 260,
+    "test": 140,
+    "channel": {
+      "regulatory_excerpt": 9,
+      "call_transcript": 206,
+      "email": 115,
+      "im": 70
+    },
+    "sample_type": {
+      "adverse_event": 74,
+      "partial": 133,
+      "complete": 80,
+      "low_confidence": 113
+    },
+    "fault_class": {
+      "软件故障": 83,
+      "显示异常": 80,
+      "电源异常": 83,
+      "附件故障": 100,
+      "其他": 54
+    },
+    "severity": {
+      "高": 94,
+      "中": 220,
+      "低": 86
+    },
+    "missing_field_counts": {
+      "customer_contact": 366,
+      "device_model": 34,
+      "serial_udi": 193,
+      "occurred_at": 130
+    },
+    "lowconf_field_counts": {
+      "occurred_at": 112,
+      "device_model": 26,
+      "customer_contact": 8
+    },
+    "data_origin": {
+      "真实公开报告节选": 9,
+      "AI合成语料": 351,
+      "自建补充合成语料": 40
+    }
+  }
+}

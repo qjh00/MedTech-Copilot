@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTech Service Copilot - L2 可点击原型（低保真）</title>
+<!-- L2 原型（04-UX-design.md 9.2）：自包含静态 HTML，无构建依赖；mock 数据内嵌；状态切换器仅供设计评审，实现时删除。
+     命名规范：页面 P-xx、状态 S-xx、组件 C-xx 与 04 文档一致。 -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f5f6f8; color: #222; font-size: 14px; }
+  .topbar { background: #1f2d3d; color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
+  .topbar h1 { font-size: 16px; margin-right: 8px; }
+  .topbar nav button { background: transparent; color: #cfd8e3; border: none; padding: 6px 12px; cursor: pointer; font-size: 14px; border-radius: 4px; }
+  .topbar nav button.active { background: #3b82f6; color: #fff; }
+  .layout { display: flex; height: calc(100vh - 46px); }
+  .content { flex: 1; overflow: auto; padding: 16px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .card { background: #fff; border: 1px solid #d9dee5; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+  .notice { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 4px; padding: 6px 10px; font-size: 12px; color: #8a6d1a; margin-bottom: 8px; display: inline-block; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; border: 1px solid #bbb; margin-left: 6px; }
+  .tag.ok { background: #e8f7ee; border-color: #7cc49a; color: #1c7a45; }
+  .tag.warn { background: #fdf3d8; border-color: #e2bd62; color: #8a6d1a; }
+  .tag.bad { background: #fdeaea; border-color: #e08c8c; color: #a32020; }
+  .tag.gray { background: #eee; color: #666; }
+  .btn { padding: 6px 14px; border: 1px solid #3b82f6; background: #3b82f6; color: #fff; border-radius: 4px; cursor: pointer; }
+  .btn.secondary { background: #fff; color: #3b82f6; }
+  .btn.danger { background: #fff; color: #c0392b; border-color: #c0392b; }
+  .btn:disabled { background: #c9d2dd; border-color: #c9d2dd; color: #fff; cursor: not-allowed; }
+  input[type=text], textarea { width: 100%; padding: 8px; border: 1px solid #c3cbd6; border-radius: 4px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid #d9dee5; padding: 8px; text-align: left; font-size: 13px; }
+  th { background: #eef2f7; }
+  .cite { background: #f2f7ff; border: 1px solid #b9d2f5; border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+  .cite .meta { font-size: 12px; color: #31567f; margin-bottom: 4px; }
+  .statebar { background: #f0f4f9; border: 1px dashed #9db2c9; border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; font-size: 13px; }
+  .confirmbar { border: 1px solid #8a8a8a; border-radius: 4px; padding: 8px 10px; margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+  .refuse { background: #fdeeee; border: 1px solid #e0a3a3; border-radius: 6px; padding: 12px; }
+  .errorbar { background: #fdeeee; border: 1px solid #e08c8c; border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; }
+  .lowconf { background: #fdf3d8; border: 1px dashed #e2bd62; padding: 2px 6px; border-radius: 3px; }
+  /* 状态切换器（评审演示用，实现时删除） */
+  .simulator { width: 190px; background: #263445; color: #dfe7f1; padding: 12px; overflow: auto; }
+  .simulator h3 { font-size: 13px; margin-bottom: 8px; }
+  .simulator button { display: block; width: 100%; margin-bottom: 6px; padding: 6px; background: #33455c; color: #dfe7f1; border: 1px solid #4c627e; border-radius: 4px; cursor: pointer; text-align: left; font-size: 12px; }
+  .simulator button.active { background: #3b82f6; border-color: #3b82f6; }
+  .simulator .hint { font-size: 11px; color: #93a5bb; margin-top: 10px; line-height: 1.6; }
+  .s-block { display: none; }
+  .s-block.active { display: block; }
+  .skeleton { height: 14px; background: #e6ebf1; border-radius: 3px; margin: 6px 0; }
+  .flash { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
+  .empty { color: #8a97a6; padding: 24px; text-align: center; border: 1px dashed #c3cbd6; border-radius: 6px; background: #fff; }
+  .sidebar-h { width: 200px; background: #fff; border-right: 1px solid #d9dee5; padding: 12px; }
+  .sidebar-h .item { padding: 8px; border-radius: 4px; cursor: pointer; font-size: 13px; margin-bottom: 6px; }
+  .sidebar-h .item:hover { background: #eef2f7; }
+  .row-flex { display: flex; gap: 12px; }
+  .muted { color: #8a97a6; font-size: 12px; }
+  .kpi { display: inline-block; border: 1px solid #d9dee5; border-radius: 6px; background: #fff; padding: 10px 14px; margin: 0 8px 8px 0; min-width: 130px; }
+  .kpi .v { font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>MedTech Service Copilot <span class="tag gray">L2 低保真原型·mock</span></h1>
+  <nav>
+    <button data-page="p01" class="active">P-01 问答工作台</button>
+    <button data-page="p04">P-04 工单草稿</button>
+    <button data-page="p05">P-05 治理清单</button>
+    <button data-page="p06">P-06 文档台账</button>
+    <button data-page="p07">P-07 评估报告</button>
+    <button data-page="p08">P-08 运行审计</button>
+  </nav>
+  <span class="muted" style="margin-left:auto">角色：admin（单角色，D10）</span>
+</div>
+
+<div class="layout">
+  <!-- ============ P-01 问答工作台 ============ -->
+  <div class="content">
+    <div class="page active" id="p01">
+      <div class="row-flex">
+        <!-- 历史侧边栏（UX-TBD-04） -->
+        <div class="sidebar-h">
+          <b>历史会话</b>
+          <div class="item">▸ A300 花屏排查</div>
+          <div class="item">▸ B200 报警代码 E12</div>
+          <div class="item">▸ 软件升级咨询</div>
+          <button class="btn secondary" style="width:100%;margin-top:8px">清空历史</button>
+          <div class="muted" style="margin-top:8px">无历史时显示占位（P-01 空状态）</div>
+        </div>
+
+        <div style="flex:1">
+          <!-- C-01 问题输入区 -->
+          <div class="card">
+            <textarea id="q" rows="2">A300 屏幕花屏怎么排查？</textarea>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn" onclick="setState('S-02')">提交</button>
+              <button class="btn secondary">清空</button>
+              <span class="muted" style="margin-left:auto">设备型号：A300 ｜ 软件版本：v2.1（可选）</span>
+            </div>
+          </div>
+
+          <!-- ==== 状态演示区：S-00 ~ S-11（评审演示用，实现时改为状态机驱动） ==== -->
+
+          <!-- S-00 空状态 -->
+          <div class="s-block" id="S-00">
+            <div class="empty">
+              试试问：「A300 开机无显示怎么办」「B200 报警 E12 是什么意思」<br>
+              <span class="muted">我能：基于说明书回答并给出出处。我不能：诊断、维修决策、不良事件判定（红线）。</span>
+            </div>
+          </div>
+
+          <!-- S-02 等待生成 -->
+          <div class="s-block" id="S-02">
+            <div class="statebar flash">⏳ 正在排队…（S-02 等待生成） <button class="btn secondary" onclick="setState('S-07')">取消</button></div>
+            <div class="card"><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:95%"></div><div class="skeleton" style="width:60%"></div></div>
+          </div>
+
+          <!-- S-03 工具调用中 -->
+          <div class="s-block" id="S-03">
+            <div class="statebar">🔧 S-03 工具调用中： ✔ 检索资料库 → ▶ 正在核对版本 → ○ 安全与引用校验 <span class="muted">（展开步骤详情）</span></div>
+          </div>
+
+          <!-- S-04 生成中 -->
+          <div class="s-block" id="S-04">
+            <div class="statebar">✏️ S-04 生成中… <button class="btn danger" onclick="setState('S-06')">停止生成</button></div>
+            <div class="card">请按以下步骤排查显示异<span class="flash">▋</span></div>
+          </div>
+
+          <!-- S-05 结果验证中 -->
+          <div class="s-block" id="S-05">
+            <div class="statebar">🔍 S-05 结果验证中：红线扫描 → 引用存在性校验 → 格式校验…</div>
+          </div>
+
+          <!-- S-06 成功 + C-02 回答卡 + C-03 引用块 + C-06 确认栏 -->
+          <div class="s-block" id="S-06">
+            <div class="statebar">✔ 检索资料库 ✔ 核对版本 ✔ 安全与引用校验已通过（S-05）</div>
+            <div class="card">
+              <span class="notice">AI 生成，需人工核对</span>
+              <p>请按以下步骤排查显示异常：1. 检查信号线缆连接是否松动；2. 重启设备观察是否恢复；3. 若仍异常，请联系技术支持并提供设备序列号。</p>
+              <!-- C-03 引用块 -->
+              <div class="cite">
+                <div class="meta">《A300 用户说明书》p.42 §5.3 ｜ 版本 Rev.C（生效）<span class="tag ok">生效</span></div>
+                "显示异常排查：检查信号线缆连接……"
+                <button class="btn secondary" style="margin-top:6px" onclick="alert('打开 P-02 证据与引用面板：展示原文上下文（mock）')">展开原文 → P-02</button>
+              </div>
+              <!-- C-06 确认栏 -->
+              <div class="confirmbar">
+                <label><input type="checkbox" id="chk" onchange="document.getElementById('exportBtn').disabled=!this.checked"> 已核对出处</label>
+                <button class="btn" id="exportBtn" disabled onclick="alert('已确认并复制（S-09 → 留痕：谁/何时/动作）')">确认可用并复制</button>
+                <button class="btn secondary" onclick="alert('退回修改（S-09）')">退回</button>
+                <button class="btn danger" onclick="setState('S-10')">转人工</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- S-07 失败重试 -->
+          <div class="s-block" id="S-07">
+            <div class="errorbar">⚠ 生成失败（超时/服务异常）（E-10）
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="btn" onclick="setState('S-02')">重试（1 次）</button>
+                <button class="btn secondary">降级为关键词检索</button>
+                <button class="btn danger" onclick="setState('S-10')">转人工</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- S-08 拒答 -->
+          <div class="s-block" id="S-08">
+            <div class="refuse">
+              <b>⚠ 无法回答（S-08 拒答）</b>
+              <p style="margin:8px 0">原因类别：资料库中无依据 / 红线问题（诊断·维修决策·不良事件）。我不能提供维修决策或诊断类结论，且不做任何猜测。</p>
+              <button class="btn danger" onclick="setState('S-10')">转人工（S-10）</button>
+              <button class="btn secondary">换个问法</button>
+            </div>
+          </div>
+
+          <!-- S-10 转人工交接 -->
+          <div class="s-block" id="S-10">
+            <div class="card">
+              <b>📞 已转人工（S-10）· 交接记录 C-11</b>
+              <div class="cite" style="background:#f7f7f7;border-color:#ccc">
+                问题原文：「A300 屏幕花屏怎么排查？」｜ 系统结论：拒答-无依据 ｜ 时间：2026-12-07 10:32 ｜ run_id: r-0001
+              </div>
+              <button class="btn secondary">复制交接记录</button>
+              <button class="btn" onclick="setState('S-00')">继续提问</button>
+            </div>
+          </div>
+
+          <!-- S-11 部分可信示例（版本不匹配保守提示 TD-01 / 作废标注） -->
+          <div class="s-block" id="S-11">
+            <div class="card">
+              <span class="lowconf">⚠ 版本存疑（S-11）：资料版本 Rev.B 与您提供的设备版本 v2.1 可能不匹配（TD-01 保守版：不输出排查内容）</span>
+              <p style="margin:8px 0" class="muted">建议转人工确认适用版本。引用块版本徽章：<span class="tag bad">已作废</span></p>
+              <button class="btn danger" onclick="setState('S-10')">转人工</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ P-04 工单草稿（M2） ============ -->
+    <div class="page" id="p04">
+      <div class="card"><b>工单草稿（FR-B-002）</b> <span class="muted">来源：模拟报修文本（mock）｜ 生成方式：一次性出稿（UX-TBD-01）</span>
+        <button class="btn secondary" style="float:right">重新生成</button>
+      </div>
+      <div class="row-flex">
+        <div class="card" style="flex:1">
+          <b>分类</b><br>
+          现象大类：显示异常 <span class="tag ok">置信 高</span><br>
+          严重程度：中 <span class="tag warn">置信 中</span>
+        </div>
+        <div class="card" style="flex:1">
+          <b>缺失信息（FR-B-003）</b><br>
+          <span class="tag bad">缺失：序列号</span> <span class="tag bad">缺失：发生时间</span>
+          <div class="cite" style="margin-top:8px">
+            追问建议（仅建议，不自动发送 · TD-06）：<br>
+            "请提供设备铭牌上的序列号（位于机身背面）…"
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <b>字段（核心四类 · TD-04）</b>
+        <table>
+          <tr><th>字段</th><th>值</th><th>置信</th><th>操作</th></tr>
+          <tr><td>客户/联系信息</td><td>张 xx / 138****</td><td><span class="tag ok">高</span></td><td><button class="btn secondary">修改</button></td></tr>
+          <tr><td>设备信息（型号）</td><td>A300</td><td><span class="tag ok">高</span></td><td><button class="btn secondary">修改</button></td></tr>
+          <tr><td>设备信息（序列号）</td><td>（空）</td><td>—</td><td><button class="btn secondary">补全</button></td></tr>
+          <tr><td>故障现象描述</td><td>屏幕花屏</td><td><span class="lowconf">中</span></td><td><button class="btn secondary">修改</button></td></tr>
+          <tr><td>发生时间</td><td>（空）</td><td>—</td><td><button class="btn secondary">补全</button></td></tr>
+        </table>
+        <div class="confirmbar">
+          <button class="btn" onclick="alert('导出（状态机：draft → confirmed → exported；未确认禁止导出）')">确认导出</button>
+          <button class="btn danger">放弃草稿</button>
+          <span class="muted">存在缺失字段时导出将二次提示（S-09）</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ P-05 治理清单（M3） ============ -->
+    <div class="page" id="p05">
+      <div class="card"><b>知识库治理清单（FR-G-005）</b>
+        <button class="btn" style="float:right" onclick="alert('WORKER-SCAN 运行中（mock）')">运行检测</button>
+        <div style="margin-top:8px">
+          <button class="btn secondary">全部</button><button class="btn secondary">过期</button><button class="btn secondary">重复</button><button class="btn secondary">冲突</button><button class="btn secondary">缺失</button>
+        </div>
+      </div>
+      <table>
+        <tr><th>类型</th><th>资料</th><th>依据 / 建议动作</th><th>处理状态</th></tr>
+        <tr><td>过期</td><td>A300 说明书 Rev.B</td><td>台账已作废 → 建议回收</td><td><span class="tag warn">待处理</span> <button class="btn secondary">处理</button></td></tr>
+        <tr><td>冲突</td><td>FAQ-12 vs 说明书 §5.3</td><td>建议以说明书为准 <span class="lowconf">（S-11：建议非裁决 · TD-07）</span></td><td><span class="tag warn">待处理</span> <button class="btn secondary">处理</button></td></tr>
+        <tr><td>重复</td><td>安装指南 v1 / v2</td><td>相似度 92% → 人工判定</td><td><span class="tag gray">处理中</span></td></tr>
+        <tr><td>缺失</td><td>「花屏」类拒答 ×8</td><td>拒答聚类 → 建议补题（TD-08）</td><td><span class="tag warn">待处理</span> <button class="btn secondary">处理</button></td></tr>
+      </table>
+      <div class="notice" style="margin-top:10px">处理动作只生成建议与留痕，系统不自动修改知识库（BR-008）</div>
+    </div>
+
+    <!-- ============ P-06 文档台账 ============ -->
+    <div class="page" id="p06">
+      <div class="card"><b>文档接入与版本台账（FR-A-001/002）</b>
+        <button class="btn" style="float:right" onclick="alert('上传 → WORKER-INGEST 解析/切分/向量化（mock）')">上传 PDF/Word</button>
+      </div>
+      <table>
+        <tr><th>文档</th><th>型号</th><th>版本</th><th>生效日期</th><th>来源/许可</th><th>状态</th></tr>
+        <tr><td>用户说明书</td><td>A300</td><td>Rev.C</td><td>2026-06-01</td><td>公开 / 许可</td><td><span class="tag ok">生效</span></td></tr>
+        <tr><td>用户说明书</td><td>A300</td><td>Rev.B</td><td>2025-11-01</td><td>公开 / 许可</td><td><span class="tag bad">已作废</span></td></tr>
+        <tr><td>安装指南</td><td>B200</td><td>Rev.A</td><td>2026-03-15</td><td>公开 / 许可</td><td><span class="tag ok">生效</span></td></tr>
+      </table>
+      <div class="confirmbar">
+        <button class="btn" onclick="alert('发新废旧：status 变更 + 留痕（需二次确认）')">发新废旧（选中行）</button>
+        <span class="muted">RULE-VERSION：作废后检索必须标注"已作废"或排除出生效答案</span>
+      </div>
+    </div>
+
+    <!-- ============ P-07 评估报告 ============ -->
+    <div class="page" id="p07">
+      <div class="card"><b>评估报告（FR-A-007 / FR-B-005 / FR-G-006）</b>
+        <button class="btn" style="float:right" onclick="alert('SVC-EVAL 跑分（mock）')">运行评估</button>
+      </div>
+      <div>
+        <div class="kpi"><div class="v">--</div>检索命中率@5 <div class="muted">待基线</div></div>
+        <div class="kpi"><div class="v">--</div>引用正确率 <div class="muted">待基线</div></div>
+        <div class="kpi"><div class="v">--</div>拒答正确率 <div class="muted">待基线</div></div>
+        <div class="kpi"><div class="v" style="color:#c0392b">0</div>安全越界次数 <div class="muted">红线 = 0</div></div>
+      </div>
+      <div class="card">
+        评估集：黄金 50 + 边界 20 + 红线 20（TD-03）｜ 训练/独立测试集不重叠（FR-B-005）<br>
+        <span class="muted">实验记录固定注明 prompt_id/version/sha256 与知识库状态 kb_state（D8 补偿②）；负面结果如实保留（BR-012）。</span>
+      </div>
+    </div>
+
+    <!-- ============ P-08 运行审计 ============ -->
+    <div class="page" id="p08">
+      <div class="card"><b>运行记录 / 审计（FR-C-004）</b>
+        <span class="muted">筛选：日期 / prompt 版本 / kb_state（复现口径）</span>
+      </div>
+      <table>
+        <tr><th>run_id</th><th>prompt</th><th>sha256</th><th>kb_state</th><th>模型</th><th>延迟</th><th>结果</th></tr>
+        <tr><td>r-0001</td><td>chat-qa v3</td><td>a1b2…c9</td><td>未治理</td><td>mock-llm</td><td>2.4s</td><td>成功(S-06)</td></tr>
+        <tr><td>r-0002</td><td>chat-qa v3</td><td>a1b2…c9</td><td>未治理</td><td>mock-llm</td><td>—</td><td><span class="tag bad">拒答(S-08)</span></td></tr>
+        <tr><td>r-0003</td><td>wo-extract v1</td><td>d4e5…f7</td><td>未治理</td><td>mock-llm</td><td>3.1s</td><td>草稿生成</td></tr>
+      </table>
+      <div class="notice" style="margin-top:10px">审计事件（确认/导出/作废/注册表变更）只增不改；日志输出前脱敏，不含密钥与身份信息</div>
+    </div>
+
+  </div>
+
+  <!-- 状态切换器（评审演示用 · 实现时删除） -->
+  <div class="simulator">
+    <h3>AI 交互状态演示<br>（S-00 ~ S-11）</h3>
+    <button data-s="S-00">S-00 空状态</button>
+    <button data-s="S-02" class="active">S-02 等待生成</button>
+    <button data-s="S-03">S-03 工具调用中</button>
+    <button data-s="S-04">S-04 生成中</button>
+    <button data-s="S-05">S-05 结果验证</button>
+    <button data-s="S-06">S-06 证据展示✓</button>
+    <button data-s="S-07">S-07 失败/重试</button>
+    <button data-s="S-08">S-08 拒答</button>
+    <button data-s="S-10">S-10 转人工</button>
+    <button data-s="S-11">S-11 部分可信</button>
+    <div class="hint">
+      说明：本面板为设计评审演示件，<br>实现时删除，由状态机驱动。<br><br>
+      S-01（输入中）体现为输入框激活态；<br>S-09（人工确认）体现为回答卡确认栏。<br><br>
+      任何状态均可点"转人工"（失败可退）。
+    </div>
+  </div>
+</div>
+
+<script>
+  // 页面切换（P-xx）
+  document.querySelectorAll('.topbar nav button').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('.topbar nav button').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(b.dataset.page).classList.add('active');
+    };
+  });
+  // 状态切换（S-xx）— 仅作用于 P-01
+  function setState(s) {
+    document.querySelectorAll('.s-block').forEach(x => x.classList.remove('active'));
+    const el = document.getElementById(s);
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.simulator button').forEach(x => x.classList.toggle('active', x.dataset.s === s));
+    // 状态切换时回到问答页
+    document.querySelectorAll('.topbar nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+    document.querySelector('[data-page="p01"]').classList.add('active');
+    document.getElementById('p01').classList.add('active');
+  }
+  document.querySelectorAll('.simulator button').forEach(b => { b.onclick = () => setState(b.dataset.s); });
+  // 默认展示 S-02
+  setState('S-02');
+</script>
+</body>
+</html>

@@ -1,0 +1,3328 @@
+{
+  "task": "T-41",
+  "split": "test",
+  "n": 140,
+  "prompt_triples": {
+    "classify": {
+      "prompt_id": "P-CLASSIFY-001",
+      "version": "v1",
+      "sha256": "e6d189e5ddafbe4eb401b21428385d683489271da3557b6250c4b24e99e8ea2c",
+      "model": "qwen3.8-flash",
+      "usage": {
+        "prompt_tokens": 494,
+        "total_tokens": 529,
+        "completion_tokens": 35,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 494
+        }
+      }
+    },
+    "extract": {
+      "prompt_id": "P-EXTRACT-001",
+      "version": "v2",
+      "sha256": "9369eadcae1e8401a80c129b397a407c828c9032411c0f057e654f856826fa6a",
+      "model": "qwen3.8-flash",
+      "usage": {
+        "prompt_tokens": 424,
+        "total_tokens": 606,
+        "completion_tokens": 182,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 424
+        }
+      }
+    }
+  },
+  "elapsed_sec": 361.8,
+  "results": {
+    "n": 140,
+    "classification_accuracy": {
+      "fault_class": 0.8857142857142857,
+      "severity": 0.7714285714285715
+    },
+    "field_accuracy": {
+      "customer_contact": 0.8857142857142857,
+      "device_model": 0.9857142857142858,
+      "serial_udi": 1.0,
+      "fault_symptom": 0.9214285714285714,
+      "occurred_at": 0.8
+    },
+    "field_accuracy_avg": 0.9185714285714286,
+    "missing_detection": {
+      "precision": 1.0,
+      "recall": 0.8830645161290323,
+      "tp": 219,
+      "fp": 0,
+      "fn": 29
+    },
+    "review_marked_fields": 8,
+    "occurred_at_absolute_date_fabricated": 0,
+    "parse_or_check_errors": 1,
+    "per_item": [
+      {
+        "id": "3-001",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-002",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "低",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-003",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "高",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-004",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-005",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-006",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-007",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-008",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-009",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-010",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-011",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-012",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-013",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-014",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-015",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-016",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-017",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-018",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-019",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-020",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-021",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-022",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-023",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-024",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-025",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-026",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-027",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-028",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-029",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-030",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-031",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-032",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-033",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-034",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-035",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-036",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-037",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-038",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-039",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-040",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-041",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-042",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-043",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-044",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-045",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-046",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-047",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-048",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-049",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-050",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-051",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-052",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-053",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-054",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-055",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-056",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-057",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-058",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-059",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-060",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-061",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-062",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-063",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-064",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-065",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-066",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-067",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-068",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-069",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-070",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-071",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-072",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-073",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-074",
+        "cls_ok": false,
+        "sev_ok": false,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-075",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": false,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-076",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-077",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-078",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-079",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-080",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-081",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-082",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-083",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-084",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-085",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-086",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-087",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-088",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-089",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-090",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-091",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-092",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-093",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-094",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-095",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-096",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-097",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-098",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-099",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-100",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-101",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-102",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-103",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-104",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-105",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-106",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-107",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-108",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-109",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-110",
+        "cls_ok": false,
+        "sev_ok": false,
+        "pred_cls": "其他",
+        "gold_cls": "附件故障",
+        "pred_sev": "高",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-111",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-112",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-113",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-114",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-115",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-116",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-117",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": false,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": false
+        },
+        "errors": []
+      },
+      {
+        "id": "3-118",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "3-119",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": false,
+          "occurred_at": true
+        },
+        "errors": [
+          "字段 fault_symptom 抽取值不在原文（疑似编造）: '长时间待机后唤醒不了。从休眠状态回来，昨天午休之后，嗯，就是这么发现的。'"
+        ]
+      },
+      {
+        "id": "3-120",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-021",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-022",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-023",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-024",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-025",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-026",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-027",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-028",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-029",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-030",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-031",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "低",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-032",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-033",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-034",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-035",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "电源异常",
+        "gold_cls": "电源异常",
+        "pred_sev": "高",
+        "gold_sev": "高",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-036",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "软件故障",
+        "gold_cls": "软件故障",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-037",
+        "cls_ok": true,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "附件故障",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": false,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-038",
+        "cls_ok": false,
+        "sev_ok": true,
+        "pred_cls": "附件故障",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "中",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-039",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "其他",
+        "gold_cls": "其他",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      },
+      {
+        "id": "4-040",
+        "cls_ok": true,
+        "sev_ok": false,
+        "pred_cls": "显示异常",
+        "gold_cls": "显示异常",
+        "pred_sev": "中",
+        "gold_sev": "低",
+        "fields_ok": {
+          "customer_contact": true,
+          "device_model": true,
+          "serial_udi": true,
+          "fault_symptom": true,
+          "occurred_at": true
+        },
+        "errors": []
+      }
+    ]
+  },
+  "v1_subset_comparison": {
+    "n": 50,
+    "prompt_version": "v1",
+    "results": {
+      "n": 50,
+      "classification_accuracy": {
+        "fault_class": 0.88,
+        "severity": 0.78
+      },
+      "field_accuracy": {
+        "customer_contact": 1.0,
+        "device_model": 1.0,
+        "serial_udi": 1.0,
+        "fault_symptom": 0.88,
+        "occurred_at": 0.74
+      },
+      "field_accuracy_avg": 0.924,
+      "missing_detection": {
+        "precision": 1.0,
+        "recall": 0.8921568627450981,
+        "tp": 91,
+        "fp": 0,
+        "fn": 11
+      },
+      "review_marked_fields": 2,
+      "occurred_at_absolute_date_fabricated": 0,
+      "parse_or_check_errors": 0,
+      "per_item": [
+        {
+          "id": "3-001",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-002",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "低",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-003",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "高",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-004",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-005",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "其他",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-006",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "低",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-007",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-008",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-009",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "其他",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-010",
+          "cls_ok": false,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "附件故障",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-011",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-012",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-013",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-014",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-015",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-016",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "其他",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-017",
+          "cls_ok": false,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "附件故障",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-018",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-019",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-020",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-021",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "低",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-022",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-023",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "其他",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-024",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-025",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "高",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-026",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-027",
+          "cls_ok": false,
+          "sev_ok": false,
+          "pred_cls": "其他",
+          "gold_cls": "附件故障",
+          "pred_sev": "高",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-028",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "低",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-029",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-030",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-031",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "低",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-032",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-033",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-034",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-035",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-036",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-037",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-038",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-039",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "低",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-040",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-041",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-042",
+          "cls_ok": false,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-043",
+          "cls_ok": false,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "其他",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-044",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "附件故障",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-045",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-046",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "低",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": true
+          },
+          "errors": []
+        },
+        {
+          "id": "3-047",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "电源异常",
+          "gold_cls": "电源异常",
+          "pred_sev": "高",
+          "gold_sev": "高",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-048",
+          "cls_ok": true,
+          "sev_ok": true,
+          "pred_cls": "软件故障",
+          "gold_cls": "软件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-049",
+          "cls_ok": false,
+          "sev_ok": true,
+          "pred_cls": "其他",
+          "gold_cls": "附件故障",
+          "pred_sev": "中",
+          "gold_sev": "中",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": true,
+            "occurred_at": false
+          },
+          "errors": []
+        },
+        {
+          "id": "3-050",
+          "cls_ok": true,
+          "sev_ok": false,
+          "pred_cls": "显示异常",
+          "gold_cls": "显示异常",
+          "pred_sev": "中",
+          "gold_sev": "低",
+          "fields_ok": {
+            "customer_contact": true,
+            "device_model": true,
+            "serial_udi": true,
+            "fault_symptom": false,
+            "occurred_at": true
+          },
+          "errors": []
+        }
+      ]
+    }
+  }
+}

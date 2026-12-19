@@ -1,0 +1,59 @@
+# ===== 密钥与本地敏感配置 =====
+.env
+.env.*
+!.env.example
+
+# ===== Python 虚拟环境与缓存 =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== Node.js 依赖与前端构建产物 =====
+node_modules/
+web/dist/
+web/.vite/
+.vite/
+
+# ===== 本地数据库与运行数据 =====
+/data/medtech.db
+/data/medtech.db-*
+/data/*.db
+/data/*.db-journal
+/data/*.db-wal
+/data/*.db-shm
+/data/_ft_report.json
+backend/data/push_logs/
+
+# ===== 本地备份与临时产物 =====
+backup/
+scripts/_tmp_*.py
+tests/_artifacts/
+
+# ===== 模型权重与训练大文件 =====
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.tar
+*.tar.gz
+*.zip
+
+# ===== 日志与临时文件 =====
+*.log
+*.tmp
+*.bak
+
+# ===== IDE / 工具 / 操作系统临时文件 =====
+.trae/
+.idea/
+.vscode/
+.screenshots/
+.DS_Store
+Thumbs.db

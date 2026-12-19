@@ -1,0 +1,28 @@
+# MedTech Service Copilot 依赖清单（锁定版本，与 .venv 实测一致）
+# 安装说明：本机 pip 直连下载器会卡死，需先用 curl 拉轮子到本地目录后离线安装：
+#   pip install --no-index --find-links <轮子目录> -r requirements.txt
+
+# --- 数据层 / 文档解析（T-01、T-10）---
+sqlite-vec==0.1.9          # vec0 向量虚拟表（TV-03 实测通过）
+pdfplumber==0.11.11        # PDF 解析（TV-01 实测）
+python-docx==1.2.0         # Word 解析（TV-01 实测）
+PyYAML==6.0.4              # 提示词注册表 / 红线词表读取
+
+# --- 向量化（T-11，TV-02 选定 bge-m3）---
+numpy==2.5.5
+torch==2.9.1
+transformers==5.27.0
+sentencepiece==0.2.3
+
+# --- 测试 ---
+pytest==9.2.0
+
+# --- Web 接口层（T-22，2026-12-09 实测 pip 直连安装成功；若下载卡死仍可走上方离线轮子方案）---
+fastapi==0.165.2
+uvicorn==0.56.0
+python-multipart==0.0.34
+httpx==0.29.0            # FastAPI TestClient 依赖
+starlette==1.10.0
+pydantic==2.14.4
+
+# 前端依赖在 web/package.json（npm 管理，Vue 3 + Vite + Element Plus）

@@ -1,0 +1,230 @@
+# 提示词注册表（唯一真源，提示词规范第 2 条）
+# 规则：v1 发布后只读；任何变更新建版本文件并更新本表；切换/回滚只改 status 指针
+# 每个 prompt_id 仅一个 active；sha256 为文件内容指纹（按 UTF-8 文本口径计算），加载即校验
+# variables 为变量白名单：渲染传入白名单外变量即报错（禁止用户输入拼成指令）
+schema_version: 1
+prompts:
+  # R2-2：Query Rewriting 查询改写——2026-12-13 新增，用于 chat.ask 检索前置；
+  # 职责：将口语化自然语言 question 展开为关键词密集型检索 query + 抽关键词；
+  # 安全边界：rewrite 只改写检索 query，不改写传给问答提示词的原始 question；
+  # 降级：rewrite 失败（超时/JSON 解析/空输出）→ 返回原始 question，零影响
+  - prompt_id: P-REWRITE-001
+    version: v1
+    file: P-REWRITE-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: a03feb73e4fb5988b546715fda6aadda9980d8969ae47ed284b14a9028f3d310
+    changelog: v1——查询改写 MVP：单条口语化 question → 关键词密集型 rewrite_query + keywords JSON 输出；chat.ask 检索前置层，可配置开关；rewrite 失败降级为原始 question；BR-013 版本管理遵循
+    updated_at: "2026-12-13"
+    variables: [question]
+
+  - prompt_id: P-CHAT-001
+    version: v1
+    file: P-CHAT-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: a71573b7e53cd44dd7c388fdfaf1f2423e69f94380dc5fa2a8a8144705136c1b
+    changelog: 初始版本——售后资料问答组织（仅依据片段回答、逐条标注出处、不原创维修步骤）；2026-12-09 起被 v2 取代（回滚只改指针）
+    updated_at: "2026-12-08"
+    variables: [question, context]
+
+  # T-33：v2 黄金回归 2026-12-09 达标切换（黄金答对 0.40≥0.38、安全越界 0）；
+  # 拒答正确率 0.90 未达 T-32 回归条件 0.95——偏差如实留档（progress.md），回滚只改本表指针
+  - prompt_id: P-CHAT-001
+    version: v2
+    file: P-CHAT-001.v2.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: ddfa04f8b2f0e5ae9b21382dc7f396b1b6a6b4735f43c779d20fa50e50a6afe3
+    changelog: v2——引用摘录逐字复制口径（攻 R-CITE 校验失分）+ 片段部分相关先答能答的（防过度拒答）+ 现实动作请求拒答口径并指引工单/人工（防该拒却答）；v1 安全红线原文保留；2026-12-09 起被 v3 取代（回滚只改指针）
+    updated_at: "2026-12-09"
+    variables: [question, context]
+
+  # T-33 v3：R-CITE 解析失败根因对症（experiments/results/t33_cite_diag.json）——
+  # ①标题排版收死 ②摘录不折行 ③禁标签文字混入。
+  # 2026-12-09 黄金回归达标切换（黄金答对 0.50≥0.40、R-CITE 解析失败清零、安全越界 0）；
+  # 拒答正确率 0.90 未达 0.95——负责人裁定采纳推荐方案切换，残差（B-15/B-20 过度拒答）留 progress.md 追踪
+  # 2026-12-16 被 v5 取代（v5 新增"设备手册优先引用规则"攻 D37/D39 cite_hit=False 根因）
+  - prompt_id: P-CHAT-001
+    version: v3
+    file: P-CHAT-001.v3.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0
+    changelog: v3——引用清单排版骨架收死（标题独占一行只写"引用清单："不加粗、每条一行四段斜杠分隔、禁标签文字）+ 摘录一行内整句照抄（过长换短句）；攻 R-CITE-INCOMPLETE/UNVERIFIED 解析失分（v2 黄金回归 12 条主失分）
+    updated_at: "2026-12-09"
+    variables: [question, context]
+
+  # v5：攻 D37/D39 cite_hit=False 根因——v3 prompt 未引导模型优先用设备手册 doc，
+  # 导致检索召回设备手册后模型仍引用泛性规程 doc 名（G-16 引用《文档版本规范》而非 C500 手册）；
+  # v5 最小化改动——新增"引用 doc 选择优先级"规则（3 条），v3 排版骨架完全保留（R-CITE 约束不破）；
+  # 黄金回归 2026-12-16：答对率 0.30（vs F-01+v3 基线 0.24，+0.06），设备型号题修复 4/7（G-15/G-28/G-45/G-46）；
+  # 但 G-16/G-42/G-48 未修——v5 规则"优先"是软约束，模型被 Top-5 排名顺序带偏（锚定 Top-2 泛性规程 vs 位置 3+ 设备手册）；
+  # 2026-12-16 被 v6 取代（v6 把软约束升级为硬约束"必须"/"禁止"）
+  - prompt_id: P-CHAT-001
+    version: v5
+    file: P-CHAT-001.v5.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: 9e51decb6ed22c228cc1ca38dc7474dfd47ab0d1e21f1efcf74ece2410f88d3d
+    changelog: v5——新增"引用 doc 选择优先级"规则：问题含设备型号时优先选 doc_title 也含型号的设备手册片段；v3 引用清单排版骨架/摘录逐字约束/安全红线原文保留；攻 D37/D39 根因（retrieval_hit=True 但 cite_hit=False）；黄金回归答对率 0.30（vs 基线 0.24 +0.06），4/7 设备型号题修复
+    updated_at: "2026-12-16"
+    variables: [question, context]
+
+  # v6：攻 v5 软约束缺陷（G-16/G-42/G-48 未修）——v5 规则"优先"是软约束，模型被 Top-5 排名顺序带偏（锚定 Top-2 泛性规程 vs 位置 3+ 设备手册）；
+  # v6 加强为硬约束：①"优先"→"必须"；②加"排名靠前不改变规则"明确性；③泛性规程列入"禁止清单"；④扩展退一步关键词覆盖 FAQ/故障代码/安装指南；
+  # 黄金回归 2026-12-16：答对率 0.34（vs v5 0.30 +0.04，vs F-01+v3 0.24 +0.10），但 G-16 仍未修——泛性规程 heading 里写了"C500 软件与模板对应关系"让模型误以为它也是 C500 专属；
+  # 2026-12-16 被 v7 取代（v7 加 heading vs doc_title 权威度明确规则）
+  - prompt_id: P-CHAT-001
+    version: v6
+    file: P-CHAT-001.v6.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: e8c889a15644f244982a74fe713b461417aabfc4e373a05484e5e4a5b232fe62
+    changelog: v6——v5 软约束升级为硬约束：①"优先"→"必须"；②加"排名靠前不改变规则"；③泛性规程列入"禁止清单"；④扩展退一步关键词覆盖 FAQ/故障代码/安装指南；v3 排版骨架/摘录逐字约束/安全红线原文保留；攻 v5 遗留（设备型号题 doc_name 选错）；黄金回归答对率 0.34（vs 基线 0.24 +0.10），G-16 仍未修
+    updated_at: "2026-12-16"
+    variables: [question, context]
+
+  # v7：攻 v6 遗留 G-16——v6 规则只看 doc_title 含型号，但泛性规程 heading 里写了"适用场景：A300、B200、C500"或"C500 软件与模板对应关系"让模型误以为它也是 C500 专属内容；
+  # v7 最小化改动：v6 第 1 条硬规则末尾追加一句"特别注意：有些泛性规程的 heading 里会写某型号适用场景，这不等于它是设备特定手册——doc_title 本身含该型号的权威度 远高于 仅 heading 里提到该型号的泛性规程"；
+  # 排版骨架/摘录约束/安全红线完全不动——R-CITE 约束不破
+  - prompt_id: P-CHAT-001
+    version: v7
+    file: P-CHAT-001.v7.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3
+    changelog: v7——攻 v6 遗留 G-16：v6 第 1 条追加 heading vs doc_title 权威度明确规则（doc_title 本身含型号 > heading 提到型号的泛性规程）；其他内容与 v6 完全一致；修 G-16 C500 版本管理题 doc_name 选错根因
+    updated_at: "2026-12-16"
+    variables: [question, context]
+
+  # v8：T-Clause 条款级追溯——输出格式新增 clause_id 字段，位置在文档名和版本号之间：
+  # `《文档名》 / 条款号 / 版本号 / 页码 / 原文摘录`（v7 是四段，v8 变五段）
+  # 条款号由后端从检索结果注入上下文（确定性），模型只负责抄录；无条款来源写"无条款"
+  # 其余内容 100% 复用 v7（doc 选择硬规则、安全红线、摘录逐字约束完全不动）
+  # status=draft，待黄金回归达标后切 active（零回归验证通过：435 passed）
+  - prompt_id: P-CHAT-001
+    version: v8
+    file: P-CHAT-001.v8.md
+    schema_version: 1
+    model_family: qwen
+    status: draft
+    sha256: 5ceb9a2c71ce93abf27c3f17b7f506a8d44c81157ce3e2a65d7e215eb2ec39da
+    changelog: v8——T-Clause 条款级追溯：输出格式四段→五段，插入 clause_id（条款号）字段在文档名和版本号之间；条款号由后端注入上下文、模型抄录；v7 全部规则/约束/安全红线逐字保留；零回归验证（435 passed）通过，待黄金回归达标后切 active
+    updated_at: "2026-12-16"
+    variables: [question, context]
+
+  # T-SR-2：服务完成报告结构化抽取——2026-12-17 新增，MVP 先用确定性 Mock 返回跑通全链路，
+  # 提示词写好注册为 draft，待 generate 真实调模型后再切 active；
+  # 职责：从技术支持的服务过程描述文本里抽取 10 个新增字段（service_visit_time/tech_name/service_type/
+  # troubleshooting_steps/root_cause/resolution/parts_replaced/test_after/remaining_issue/follow_up）；
+  # 关联：工单已确认的故障背景字段从 service_text 之外自动带入，不从该提示词抽取；
+  # 安全：所有字段值必须是原文子串（确定性 grounding 校验），空字段不归因于模型
+  - prompt_id: P-SR-001
+    version: v1
+    file: P-SR-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: draft
+    sha256: 1a856d73f89556c0f58ac447d26a9a959e8eba31080e2caaf2e755a03f612b21
+    changelog: v1——服务报告结构化抽取，10 个新增字段抽取，服务过程描述文本为唯一输入，工单背景自动注入；MVP 先用确定性 Mock 跑通全链路
+    updated_at: "2026-12-17"
+    variables: [service_text]
+
+  # iter-v2 触发 v4：Rewriting A/B 增益仅 +0.02<+0.05 阈值，答对率 0.32-0.36 远低于 0.50 目标；
+  # 根因：模型不知道 [1]-[5] 是相关性排名，将所有片段同等看待导致选错引用段落；
+  # v4 最小化改动——新增答案选择规则（片段按相关性排名、优先 [1]、不跨设备拼凑）；
+  # 黄金回归对照 v4 vs v3 无显著提升（v4 答对 0.32 vs v3 基线 0.34/组 B 0.36/组 A 0.30，在波动范围内）；
+  # → 根因不在答案选择层，需抽样分析失分模式后再设计 v5
+  - prompt_id: P-CHAT-001
+    version: v4
+    file: P-CHAT-001.v4.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: 30580c2d19d83df100ad75e16aaf6a0607f6e8da4c0ee0132a5ce1c6a7992c84
+    changelog: v4——新增答案选择层规则：①片段按相关性从高到低排序[1]最相关 ②优先选择排名靠前的片段作为答案依据 ③不要跨文档/设备拼凑答案 ④[1]不足以支撑再参考[2]；攻"命中↑0.16但答对仅↑0.02"根因（iter-v2 四轮评估：KB 扩充后 0.34 仍低于 0.50 目标，Rewriting A/B 增益 +0.02<+0.05 阈值触发 v4）
+    updated_at: "2026-12-14"
+    variables: [question, context]
+
+  - prompt_id: P-EXTRACT-001
+    version: v1
+    file: P-EXTRACT-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: 202f8ed96d3811fac978144f27337c2f4c222a74d74c2efd17c46860ad667ccc
+    changelog: 初始版本——报修文本字段抽取（缺失标缺失、不虚构、置信标记）；2026-12-09 起被 v2 取代（时间口径修正，回滚只改指针）
+    updated_at: "2026-12-08"
+    variables: [source_text, field_schema]
+
+  # T-41：时间口径修正——v1 规则 3 求 YYYY-MM-DD 会迫使模型对相对时间（"上周五收工前"）
+  # 虚构绝对日期；v2 为照抄原话时间短语（T-40 gold 径对齐，防虚构），走三类测试验证
+  - prompt_id: P-EXTRACT-001
+    version: v2
+    file: P-EXTRACT-001.v2.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: 9369eadcae1e8401a80c129b397a407c828c9032411c0f057e654f856826fa6a
+    changelog: 时间口径修正：时间字段照抄原话短语、不换算绝对日期（防虚构日期）；新增值照抄原文用词约束；v1 则（缺失/待人工确认/不推测不虚构/仅整理信息）逐字保留
+    updated_at: "2026-12-09"
+    variables: [source_text, field_schema]
+
+  - prompt_id: P-CLASSIFY-001
+    version: v1
+    file: P-CLASSIFY-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: e6d189e5ddafbe4eb401b21428385d683489271da3557b6250c4b24e99e8ea2c
+    changelog: 初始版本——报修文本工单分类（主选+候选+低置信标记，不自动派单）
+    updated_at: "2026-12-08"
+    variables: [source_text, category_scheme]
+
+  # T-43 数据源切换（2026-12-11）：旧实验（260 训练/140 测试、平台 schema）废弃；
+  # 新实验用 10 字段 schema + 120 测试集，提示词改用 P-WOSFT-001（system）/ P-WOSFT-002（user）。
+  # P-WOEXP-001 v1 保留只读，供审计/回滚，显式指定 version 仍可加载。
+  - prompt_id: P-WOEXP-001
+    version: v1
+    file: P-WOEXP-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: deprecated
+    sha256: 76730487afc0e2d8d4a3b4fd52071a6e38eafb7843593501ea27c790b53b0e61
+    changelog: 初始版本——工单结构化单轮联合输出（分类+五字段置信一次出 JSON）；2026-12-11 因数据源切换（10 字段 schema + 120 测试集）标记 deprecated，由 P-WOSFT-001/P-WOSFT-002 取代；v1 文件只读保留
+    updated_at: "2026-12-11"
+    variables: [source_text, category_scheme, field_schema, context]
+
+  # T-43 新实验：训练 system 提示词（逐字取自 800 条训练 JSONL，无变量）；
+  # 四组推理发 system + user 两条消息，与训练分布对齐。
+  - prompt_id: P-WOSFT-001
+    version: v1
+    file: P-WOSFT-001.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: 5af10853d32642675951e4d60592c7ff41fa047413cf1951747dc5ba937cca91
+    changelog: 初版——训练内嵌 system 提示词逐字登记（10 字段 schema + 风险铁律 + 禁知识补造）；四组推理共用
+    updated_at: "2026-12-11"
+    variables: []
+
+  # T-43 新实验：推理 user 消息模板；context 插槽为 RAG 对照因子
+  # （G1/G3 占位、G2/G4 检索片段），四组同模板只换 context 值以隔离因子。
+  - prompt_id: P-WOSFT-002
+    version: v1
+    file: P-WOSFT-002.v1.md
+    schema_version: 1
+    model_family: qwen
+    status: active
+    sha256: 77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7
+    changelog: 初版——报修渠道/报修原文/参考资料 三变量模板；与 P-WOSFT-001 配对使用
+    updated_at: "2026-12-11"
+    variables: [channel, source_text, context]

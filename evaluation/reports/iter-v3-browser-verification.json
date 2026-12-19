@@ -1,0 +1,69 @@
+{
+  "schema_version": "iter-v3-browser-evidence-v1",
+  "date": "2026-12-17",
+  "url": "http://127.0.0.1:18081/",
+  "database": "backup/iter-v3-browser/browser.db",
+  "model_calls": 0,
+  "result": "passed",
+  "cases": [
+    {
+      "draft_id": 1,
+      "initial": "风险信号=明确风险表述，证据=设备冒烟，命中词=冒烟；复选框未选中，确认按钮 disabled",
+      "action": "勾选风险核对；点击确认；在二次确认弹窗点击“确认无误”",
+      "observed": "POST /api/workorders/confirm status=200；S-09 已人工确认；显示“已完成人工风险核对（不等于判定无风险）”；导出按钮可用",
+      "passed": true
+    },
+    {
+      "draft_id": 2,
+      "observed": "显示“风险判断不完整：备用模型或字段缺失，确认前必须人工检查”；复选框未选中；确认按钮 disabled",
+      "passed": true
+    },
+    {
+      "draft_id": 3,
+      "observed": "完整且无需强制勾选状态：无风险核对复选框；确认按钮可用",
+      "passed": true
+    },
+    {
+      "draft_id": 4,
+      "initial": "S-09 已人工确认；显示缺少专项风险核对记录；导出按钮 disabled",
+      "action": "勾选“补充核对并导出”，点击导出 JSON",
+      "observed": "页面变为已导出，生成 WO-20261217-D-0001，显示已完成人工风险核对；导出和状态更新成功",
+      "passed": true
+    },
+    {
+      "draft_id": 5,
+      "initial": "由 ID4 复制出的临时 confirmed fixture，无补核对审计；仅用于取消勾选测试",
+      "action": "勾选后再次点击同一复选框取消，不点击导出",
+      "observed": "勾选时导出按钮 enabled；取消后 checked=false、导出按钮 disabled，页面未出现“已导出”，未发出导出请求",
+      "passed": true
+    }
+  ],
+  "console_messages": [],
+  "database_checks": {
+    "draft_4_status": "exported",
+    "original_confirmed_at": "2026-12-17 03:00:00",
+    "original_final_json_business_snapshot_unchanged": true,
+    "final_json_did_not_gain_risk_ack": true,
+    "supplement_action": "wo_risk_ack_supplement",
+    "supplement_source": "pre_export_supplement",
+    "supplement_acknowledged": true,
+    "original_confirmed_at_in_supplement": "2026-12-17 03:00:00"
+  },
+  "post_review_recheck": {
+    "date": "2026-12-17",
+    "database": "backup/iter-v3-browser/browser-postreview.db",
+    "url": "http://127.0.0.1:18082/",
+    "result": "passed",
+    "cases": [
+      {"draft_id": 6, "source": "copied incomplete draft ID2", "action": "勾选并确认，二次弹窗确认", "observed": "POST confirm 200；已人工确认、显示已核对、导出可用"},
+      {"draft_id": 7, "source": "copied historical confirmed ID4", "action": "勾选补充核对并导出", "observed": "POST export 200；已导出、显示已核对、下载按钮出现"}
+    ],
+    "console_messages": [],
+    "note": "Verified after strict boolean and risk-completeness fixes; server stopped. No model calls."
+  },
+  "limitations": [
+    "仅在固定临时库验证，未调用真实模型；草稿2和3只验证展示与按钮状态，未提交确认。",
+    "操作记录来自真实浏览器 DOM、网络请求和事后 SQLite 核对；未保存截图文件。",
+    "未验证真实外部推送或下载文件内容；这些不属于本轮新增范围。"
+  ]
+}

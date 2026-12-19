@@ -1,0 +1,44 @@
+{
+  "timestamp": "20261212_144622",
+  "results": {
+    "S1 baseline": {
+      "k_top": 50,
+      "rrf_k": 60,
+      "rerank": true,
+      "rate": 0.72
+    },
+    "S2 big-window": {
+      "k_top": 80,
+      "rrf_k": 60,
+      "rerank": true,
+      "rate": 0.76
+    },
+    "S3 big-rrf": {
+      "k_top": 80,
+      "rrf_k": 100,
+      "rerank": true,
+      "hit": 38,
+      "miss": 12,
+      "skip": 0,
+      "rate": 0.76
+    },
+    "S4 no-rerank": {
+      "k_top": 80,
+      "rrf_k": 100,
+      "rerank": false,
+      "hit": 23,
+      "miss": 27,
+      "skip": 0,
+      "rate": 0.46
+    },
+    "S5 rrf100": {
+      "k_top": 50,
+      "rrf_k": 100,
+      "rerank": true,
+      "hit": 36,
+      "miss": 14,
+      "skip": 0,
+      "rate": 0.72
+    }
+  }
+}

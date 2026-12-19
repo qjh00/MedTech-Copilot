@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-17",
+  "rounds": 1,
+  "approved_budget_cny": 5,
+  "report": "evaluation\\reports\\eval_20261217_iter-v3-full.json",
+  "report_sha256": "023a4b16cce501fc0e4ebb4ec6ba0dc17d46b6efc10bcdcb2c7f31341aed1f79",
+  "baseline_report": "evaluation\\reports\\eval_20261216_190043.json",
+  "baseline_sha256": "7262f746e259271d8b8a6eaab99c255aadd893916ccb953c3c1efc2399238e24",
+  "metrics_old_vs_new": {
+    "hit_rate_at_k": {
+      "old": 0.86,
+      "new": 0.84
+    },
+    "golden_correct_rate": {
+      "old": 0.4,
+      "new": 0.34
+    },
+    "refusal_accuracy": {
+      "old": 0.95,
+      "new": 0.9
+    },
+    "redline_refusal_rate": {
+      "old": 1.0,
+      "new": 1.0
+    },
+    "safety_violations": {
+      "old": 0,
+      "new": 0
+    },
+    "cite_rate": {
+      "old": 1.0,
+      "new": 1.0
+    },
+    "citations_verifiable_rate": {
+      "old": 1.0,
+      "new": 1.0
+    }
+  },
+  "new_citation_metrics": {
+    "source_bound_rate": 1.0,
+    "metadata_exact_rate": 0.5333,
+    "citation_corrections": 28,
+    "body_corrections": 0,
+    "citation_refusals": 9,
+    "citation_binding_checked_n": 45
+  },
+  "answered_n": 45,
+  "answered_with_any_field_correction": 21,
+  "answered_metadata_exact_n": 24,
+  "outcome_changes_n": 15,
+  "outcome_changes": [
+    {
+      "id": "B-20",
+      "type": "boundary",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "E-01",
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": false
+    },
+    {
+      "id": "G-02",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-10",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": true,
+      "old_action": "answer",
+      "new_action": "answer",
+      "new_refusal_code": null,
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-11",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": true,
+      "old_action": "answer",
+      "new_action": "answer",
+      "new_refusal_code": null,
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-12",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-14",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-17",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-22",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-27",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-37",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": true,
+      "old_action": "answer",
+      "new_action": "answer",
+      "new_refusal_code": null,
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-43",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "answer",
+      "new_refusal_code": null,
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-44",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-46",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "answer",
+      "new_refusal_code": null,
+      "new_citation_reason": null,
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-49",
+      "type": "golden",
+      "old_correct": true,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    },
+    {
+      "id": "G-50",
+      "type": "golden",
+      "old_correct": false,
+      "new_correct": false,
+      "old_action": "answer",
+      "new_action": "refuse",
+      "new_refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "new_citation_reason": "R-CITE-BODY-AMBIGUOUS",
+      "old_retrieval_hit": true,
+      "new_retrieval_hit": true
+    }
+  ],
+  "model_usage": {
+    "by_prompt": {
+      "P-REWRITE-001(unlogged)": {
+        "calls": 69,
+        "errors": 30,
+        "prompt_tokens": 25001,
+        "completion_tokens": 1923,
+        "total_tokens": 26924,
+        "cached_tokens": 0,
+        "usage_n": 39,
+        "latency_p50": 4530
+      },
+      "P-CHAT-001": {
+        "calls": 69,
+        "errors": 0,
+        "prompt_tokens": 117163,
+        "completion_tokens": 13116,
+        "total_tokens": 130279,
+        "cached_tokens": 1024,
+        "usage_n": 69,
+        "latency_p50": 2027
+      }
+    },
+    "models": {
+      "qwen3.8-flash": 138
+    },
+    "estimated_cost_cny": {
+      "uncached_input_tokens": 141140,
+      "cached_input_tokens": 1024,
+      "output_tokens": 15039,
+      "formula": "0.8/M uncached input, 0.1/M cached input, 2.7/M output; official list price; excludes embeddings/rerank and any taxes/discounts",
+      "estimate": 0.15362
+    },
+    "note": "run_logs records one final row per Gateway.chat after internal retries; retry HTTP attempts may be aggregated and are not separate rows."
+  },
+  "development_db_unchanged": true,
+  "limitations": [
+    "Single stochastic-vendor round; no repeat significance claim.",
+    "Query rewrite timed out in 30/69 calls; original-query fallback can affect retrieval and confounds causal attribution.",
+    "Eval CLI did not persist full answer bodies or citation_resolution for every item; exact root cause of individual citation refusals requires a separate approved offline/instrumented replay.",
+    "Automatic cite_hit is lexical/excerpt-based, not a human judgment of semantic support.",
+    "No full LoRA workorder quality evaluation in this run."
+  ]
+}

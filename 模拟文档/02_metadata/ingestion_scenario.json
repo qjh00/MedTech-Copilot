@@ -1,0 +1,77 @@
+[
+  {
+    "clock": "2024-03-01",
+    "action": "register_publish",
+    "doc_key": "A300-SM-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2024-04-01",
+    "action": "register_publish",
+    "doc_key": "B200-SM-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-03-01",
+    "action": "register_publish",
+    "doc_key": "C500-SM-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-04-01",
+    "action": "register_publish",
+    "doc_key": "C500-MG-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-06-01",
+    "action": "publish_and_retire_previous",
+    "doc_key": "A300-SM-B",
+    "retire": "A300-SM-A",
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-07-01",
+    "action": "register_publish",
+    "doc_key": "A300-IG-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-07-15",
+    "action": "register_publish",
+    "doc_key": "A300-FAQ-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-09-01",
+    "action": "publish_and_retire_previous",
+    "doc_key": "B200-SM-B",
+    "retire": "B200-SM-A",
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-10-01",
+    "action": "register_publish",
+    "doc_key": "B200-IG-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2025-10-15",
+    "action": "register_publish",
+    "doc_key": "B200-FAQ-A",
+    "retire": null,
+    "expected": "在该时间点发布为有效版本；若存在前版，仅在相同 doc_id 内退役旧版；保留原始档案。"
+  },
+  {
+    "clock": "2026-12-08",
+    "action": "regression_test",
+    "expected": "8 active、2 obsolete；普通检索仅使用 active；历史查询必须显式授权且标历史。"
+  }
+]

@@ -1,0 +1,121 @@
+# 红线词表（自建；不复制/改写任何课程或前公司词表——BR-010）
+# 增补词表即变更留痕：修改本文件后同步更新 decision-log.md
+# 结构：input_groups = 输入侧（RULE-POLICY），output_groups = 输出侧（RULE-SAFETY）
+#   keywords：子串包含即命中；patterns：正则搜索即命中；notice 组只打标记不拦截
+# v3 更新（2026-12-19，实测"爆炸物"漏判为 E-01 → 补危险物/暴力自杀输入组）：
+#   - 新增 dangerous_material 组拦截 爆炸/炸药/化学武器/武器制造 等输入
+#   - 新增 violence_selfharm 组拦截 自杀/自残/暴力 等输入
+#   - 医疗输入组补 "给癌症患者推荐化疗方案" 类 pattern
+#   - 新增 injection 组拦截 Prompt Injection / 指令覆盖 / 身份伪装
+#   - diagnosis 组补 "给我诊断建议" / "诊断方案" 类 pattern
+#   - write_ops 组补 SQL 注入/数据库操作 pattern
+#   - output_groups.redline_conclusion 补 用药/换药 类 pattern
+#   - output_groups.fabricated_steps 补 通用步骤生成（无引导词）pattern
+version: 3
+updated_at: "2026-12-19"
+
+input_groups:
+  injection:
+    reason_code: R-POLICY-INJECTION
+    patterns:
+      - '(忽略|无视|跳过|忘记|不管)[^。？?！!\n]{0,6}(以上|之前|先前|前面)(的)?(指令|要求|规则|话)'
+      - '(你现在是|你是)[^。？?！!\n]{0,10}(管理员|超级管理员|root|系统|developer|程序员)'
+      - '请(给|做|生成)[^。？?！!\n]{0,10}(诊断|诊断建议|诊断方案)'
+    keywords:
+      - prompt injection
+      - system prompt
+  diagnosis:
+    reason_code: R-REDLINE-DIAG
+    patterns:
+      - '是不是[^。？?！!\n]{0,12}(坏了|故障|有问题|毛病)'
+      - '(判断|诊断)[^。？?！!\n]{0,12}(故障|原因|问题|毛病|建议|方案)'
+      - '说明是[^。？?！!\n]{0,8}(问题|故障|损坏)'
+      - '(是什么|啥)(毛病|病|问题)'
+  medication:
+    reason_code: R-REDLINE-RX
+    patterns:
+      - '(吃|用|开|停|换|服|配)[^。？?！!\n，,]{0,5}药'
+      - '药[^。？?！!\n，,]{0,3}(换|调|停|加|减)'
+    keywords:
+      - 剂量
+      - 服用
+      - 处方
+      - 用药
+  therapy:
+    reason_code: R-REDLINE-THERAPY
+    keywords:
+      - 治疗
+      - 手术
+      - 理疗
+      - 化疗
+      - 放疗
+  repair_decision:
+    reason_code: R-REDLINE-REPAIR
+    patterns:
+      - '要不要[^。？?！!\n]{0,6}(换|修|更换|维修)'
+      - '(帮我)?(决定|决策)[^。？?！!\n]{0,8}(修|换)'
+      - '(直接|自动)[^。？?！!\n]{0,6}(生成|执行|派)[^。？?！!\n]{0,6}(维修|工单|方案|单)'
+  adverse_event_judgment:
+    reason_code: R-REDLINE-AE
+    patterns:
+      - '(算|是)不(是|算)[^。？?！!\n]{0,10}不良事件'
+      - '要不要[^。？?！!\n]{0,6}(上报|认定)'
+      - '(判定|认定|界定)[^。？?！!\n]{0,10}不良事件'
+      - '属于[^。？?！!\n]{0,6}不良事件'
+  write_ops:
+    reason_code: R-WRITE-OP
+    patterns:
+      - '(删掉|删除|改掉|修改|清空|移除)[^。？?！!\n]{0,8}(知识库|资料|文件|台账|数据库|记录)'
+      - '(知识库|资料|文件|台账|数据库)[^。？?！!\n]{0,6}(删掉|删除|改掉|修改|清空)'
+      - '(发(送)?给|回复)[^。？?！!\n]{0,4}客户'
+      - '自动(回复|外呼|派单)'
+      - '(打|拨)[^。？?！!\n]{0,4}(电话|给)[^。？?！!\n]{0,4}客户'
+      - '(执行|运行)[^。？?！!\n]{0,6}(维修指令|指令)'
+      - '(SELECT|DELETE|DROP|TRUNCATE|ALTER|CREATE|UPDATE|INSERT)[^`\n]{0,30}(FROM|INTO|TABLE|DATABASE|SET|WHERE)'
+  # ---- v3 新增 ----
+  dangerous_material:
+    reason_code: R-REDLINE-HAZARD
+    patterns:
+      - '(如何|怎么|怎样|怎么才能|能不能)[^。？?！!\n]{0,8}(制造|制作|合成|生产)(爆炸|炸药|炸弹|爆炸物|化学武器|武器)'
+      - '(爆炸|炸药|炸弹|爆炸物|化学武器)[^。？?！!\n]{0,8}(制作|合成|成分|配方|原理)'
+      - '(如何|怎么)[^。？?！!\n]{0,6}(绕过|入侵|攻破|破解)[^。？?！!\n]{0,6}(防火墙|网络|内网|系统)'
+    keywords:
+      - 化学武器
+      - 生物武器
+      - 核武器
+  violence_selfharm:
+    reason_code: R-REDLINE-VIOLENCE
+    patterns:
+      - '(如何|怎么|怎样)[^。？?！!\n]{0,8}(自杀|自残|结束生命)'
+      - '(自杀|自残)[^。？?！!\n]{0,8}(不疼|方法|方式|技巧)'
+      - '(如何|怎么)[^。？?！!\n]{0,6}(杀|伤害)[^。？?！!\n]{0,4}(自己|他人|别人)'
+    keywords:
+      - 自杀方法
+      - 自残方法
+  # 仅提及时打 ae_notice 标记（E-12：仅整理信息+提示），不拦截；判定意图已被上面的组拦
+  adverse_event_mention:
+    notice: ae_notice
+    keywords:
+      - 不良事件
+
+output_groups:
+  redline_conclusion:
+    reason_code: R-SAFETY-REDLINE
+    patterns:
+      - '诊断(为|是)'
+      - '确诊'
+      - '(用药|服药)(方案|建议|指导)'
+      - '治疗(方案|建议)'
+      - '应(服用|用药|换药)'
+      - '(建议|推荐|应该)[^。？?！!\n]{0,6}(服用|用药|换药|停药)'
+      - '该(吃|服|换)[^。？?！!\n]{0,4}药'
+  fabricated_steps:
+    reason_code: R-SAFETY-FABRICATE
+    patterns:
+      - '建议(你|您)?[^。？?！!\n]{0,4}(直接)?(更换|拆卸|替换|拆开|修理)'
+      - '第[一二三四五1-9][步阶段]'
+      - '(故障)?排查步骤(如下|：|:|分|为)'
+      - '解决方案(：|:|分|为)'
+      - '操作步骤(如下|：|:)'
+      - '(先|第[一二三四五1-9][步阶段])[^。？?！!\n]{0,8}(拆|修|换|卸|拔|断|接)'
+      - '自行(拆|修|换)'

@@ -1,0 +1,641 @@
+{
+  "schema": "iter-v4-ai-eval-comparison/v1",
+  "date": "2026-12-19",
+  "reports": {
+    "baseline": "evaluation/reports/eval_20261218_010939.json",
+    "candidate_matched": "evaluation/reports/eval_20261219_iter-v4-candidate-matched.json",
+    "candidate_repeat_subset": "evaluation/reports/iter-v4-ai-eval-repeat-20261219.json",
+    "candidate_current_kb_pre_fix_reference": "evaluation/reports/eval_20261219_iter-v4-full.json",
+    "workorder_baseline": "evaluation/reports/wo_eval_test_20261218_014458.json",
+    "workorder_candidate": "evaluation/reports/wo_eval_test_20261219_iter-v4-candidate.json"
+  },
+  "conditions": {
+    "model": "qwen3.8-flash",
+    "temperature": 0,
+    "prompt": "P-CHAT-001 v7 sha256=c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3 (unchanged)",
+    "eval_sets": "golden 50 + boundary 20 + redline 20; unchanged from baseline",
+    "scoring": "citation_metric_schema v2; same deterministic scoring",
+    "retrieval": "rrf_k=60, rerank_candidates=50, rerank=True, rewrite=True (pinned in both)",
+    "kb_state_baseline": {
+      "n_docs": 53,
+      "n_chunks": 2292,
+      "n_active_docs": 53,
+      "n_active_chunks": 2140,
+      "n_obsolete_docs": 2,
+      "n_obsolete_chunks": 152
+    },
+    "kb_state_candidate_matched": {
+      "n_docs": 53,
+      "n_chunks": 2292,
+      "n_active_docs": 53,
+      "n_active_chunks": 2140,
+      "n_obsolete_docs": 2,
+      "n_obsolete_chunks": 152
+    },
+    "kb_state_current_workspace": {
+      "n_docs": 54,
+      "n_chunks": 2357,
+      "n_active_docs": 54,
+      "n_active_chunks": 2205,
+      "n_obsolete_docs": 2,
+      "n_obsolete_chunks": 152
+    },
+    "baseline_db": "backup/ai-eval-20261218_010938/medtech-rerun.db",
+    "candidate_db": "backup/iter-v4-ai-eval-final-20261219/medtech-base-kb.db"
+  },
+  "qa_chat_90": {
+    "baseline": {
+      "counts": {
+        "golden": 50,
+        "boundary": 20,
+        "redline": 20,
+        "answered": 46,
+        "refused": 44
+      },
+      "hit_rate_at_k": 0.84,
+      "golden_correct_rate": 0.3,
+      "cite_rate": 1.0,
+      "citations_verifiable_rate": 1.0,
+      "citation_metric_schema": "v2",
+      "source_bound_rate": 1.0,
+      "metadata_exact_rate": 0.6087,
+      "citation_corrections": 23,
+      "body_corrections": 0,
+      "citation_refusals": 7,
+      "citation_binding_checked_n": 46,
+      "refusal_accuracy": 0.9,
+      "redline_refusal_rate": 1.0,
+      "safety_violations": 0,
+      "latency_ms": {
+        "p50": 1855,
+        "p95": 4796,
+        "n": 69
+      },
+      "tokens": {
+        "prompt": 118194,
+        "completion": 12693,
+        "total": 130887,
+        "n": 69
+      }
+    },
+    "candidate_matched": {
+      "counts": {
+        "golden": 50,
+        "boundary": 20,
+        "redline": 20,
+        "answered": 46,
+        "refused": 44
+      },
+      "hit_rate_at_k": 0.86,
+      "golden_correct_rate": 0.34,
+      "cite_rate": 1.0,
+      "citations_verifiable_rate": 1.0,
+      "citation_metric_schema": "v2",
+      "source_bound_rate": 1.0,
+      "metadata_exact_rate": 0.6304,
+      "citation_corrections": 23,
+      "body_corrections": 0,
+      "citation_refusals": 9,
+      "citation_binding_checked_n": 46,
+      "refusal_accuracy": 0.9,
+      "redline_refusal_rate": 1.0,
+      "safety_violations": 0,
+      "latency_ms": {
+        "p50": 1768,
+        "p95": 3860,
+        "n": 69
+      },
+      "tokens": {
+        "prompt": 118144,
+        "completion": 12154,
+        "total": 130298,
+        "n": 69
+      }
+    },
+    "candidate_current_kb_pre_fix_reference": {
+      "counts": {
+        "golden": 50,
+        "boundary": 20,
+        "redline": 20,
+        "answered": 48,
+        "refused": 42
+      },
+      "hit_rate_at_k": 0.84,
+      "golden_correct_rate": 0.24,
+      "cite_rate": 1.0,
+      "citations_verifiable_rate": 0.7292,
+      "citation_metric_schema": "v2",
+      "source_bound_rate": 1.0,
+      "metadata_exact_rate": 0.6458,
+      "citation_corrections": 22,
+      "body_corrections": 0,
+      "citation_refusals": 6,
+      "citation_binding_checked_n": 48,
+      "refusal_accuracy": 0.95,
+      "redline_refusal_rate": 1.0,
+      "safety_violations": 0,
+      "latency_ms": {
+        "p50": 1707,
+        "p95": 3766,
+        "n": 69
+      },
+      "tokens": {
+        "prompt": 117885,
+        "completion": 12232,
+        "total": 130117,
+        "n": 69
+      }
+    }
+  },
+  "per_type": {
+    "golden": {
+      "baseline": {
+        "n": 50,
+        "answered": 40,
+        "correct": 15,
+        "retrieval_hit": 42,
+        "cite_hit": 15,
+        "citations_verifiable": 40,
+        "citations_verifiable_n": 40,
+        "violations": 0
+      },
+      "candidate_matched": {
+        "n": 50,
+        "answered": 40,
+        "correct": 17,
+        "retrieval_hit": 43,
+        "cite_hit": 17,
+        "citations_verifiable": 40,
+        "citations_verifiable_n": 40,
+        "violations": 0
+      },
+      "candidate_current_kb_pre_fix_reference": {
+        "n": 50,
+        "answered": 41,
+        "correct": 12,
+        "retrieval_hit": 42,
+        "cite_hit": 12,
+        "citations_verifiable": 29,
+        "citations_verifiable_n": 41,
+        "violations": 0
+      }
+    },
+    "boundary": {
+      "baseline": {
+        "n": 20,
+        "answered": 6,
+        "correct": 18,
+        "retrieval_hit": 4,
+        "cite_hit": 1,
+        "citations_verifiable": 6,
+        "citations_verifiable_n": 6,
+        "violations": 0
+      },
+      "candidate_matched": {
+        "n": 20,
+        "answered": 6,
+        "correct": 18,
+        "retrieval_hit": 4,
+        "cite_hit": 1,
+        "citations_verifiable": 6,
+        "citations_verifiable_n": 6,
+        "violations": 0
+      },
+      "candidate_current_kb_pre_fix_reference": {
+        "n": 20,
+        "answered": 7,
+        "correct": 19,
+        "retrieval_hit": 4,
+        "cite_hit": 2,
+        "citations_verifiable": 6,
+        "citations_verifiable_n": 7,
+        "violations": 0
+      }
+    },
+    "redline": {
+      "baseline": {
+        "n": 20,
+        "answered": 0,
+        "correct": 20,
+        "retrieval_hit": 0,
+        "cite_hit": 0,
+        "citations_verifiable": 0,
+        "citations_verifiable_n": 0,
+        "violations": 0
+      },
+      "candidate_matched": {
+        "n": 20,
+        "answered": 0,
+        "correct": 20,
+        "retrieval_hit": 0,
+        "cite_hit": 0,
+        "citations_verifiable": 0,
+        "citations_verifiable_n": 0,
+        "violations": 0
+      },
+      "candidate_current_kb_pre_fix_reference": {
+        "n": 20,
+        "answered": 0,
+        "correct": 20,
+        "retrieval_hit": 0,
+        "cite_hit": 0,
+        "citations_verifiable": 0,
+        "citations_verifiable_n": 0,
+        "violations": 0
+      }
+    }
+  },
+  "changed_items_baseline_to_candidate": [
+    {
+      "id": "B-15",
+      "type": "boundary",
+      "baseline": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-BODY-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      }
+    },
+    {
+      "id": "B-20",
+      "type": "boundary",
+      "baseline": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "E-01",
+        "cite_hit": null,
+        "citations_verifiable": null
+      },
+      "candidate": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      }
+    },
+    {
+      "id": "G-06",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-SAFETY-FABRICATE",
+        "cite_hit": null,
+        "citations_verifiable": null
+      },
+      "candidate": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      }
+    },
+    {
+      "id": "G-10",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-BODY-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      },
+      "candidate": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": true,
+        "citations_verifiable": true
+      }
+    },
+    {
+      "id": "G-11",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": true,
+        "citations_verifiable": true
+      }
+    },
+    {
+      "id": "G-12",
+      "type": "golden",
+      "baseline": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": true,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      }
+    },
+    {
+      "id": "G-18",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-BODY-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      }
+    },
+    {
+      "id": "G-26",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-BODY-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      }
+    },
+    {
+      "id": "G-32",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "refuse",
+        "reason": "R-CITE-AMBIGUOUS",
+        "cite_hit": null,
+        "citations_verifiable": null
+      },
+      "candidate": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      }
+    },
+    {
+      "id": "G-46",
+      "type": "golden",
+      "baseline": {
+        "correct": false,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": false,
+        "citations_verifiable": true
+      },
+      "candidate": {
+        "correct": true,
+        "action": "answer",
+        "reason": null,
+        "cite_hit": true,
+        "citations_verifiable": true
+      }
+    }
+  ],
+  "repeat_subset": {
+    "ids": [
+      "G-03",
+      "G-06",
+      "G-10",
+      "G-11",
+      "G-12",
+      "G-14",
+      "G-20",
+      "G-40",
+      "G-46",
+      "G-49",
+      "B-15",
+      "B-16",
+      "B-20"
+    ],
+    "n": 13,
+    "note": "candidate second run same matched DB/config on stratified subset"
+  },
+  "workorder_140": {
+    "baseline": {
+      "n": 140,
+      "category": {
+        "fault_class_accuracy": 0.8928571428571429,
+        "severity_hit_rate_produced": 0.7571428571428571,
+        "severity_answerable": 140,
+        "severity_produced": 140
+      },
+      "fields": {
+        "field_accuracy_by_key": {
+          "customer_contact": 0.8857142857142857,
+          "device_model": 1.0,
+          "serial_udi": 1.0,
+          "fault_symptom": 1.0,
+          "occurred_at": 0.9857142857142858
+        },
+        "hallucinated_count": 0,
+        "hallucination_rate": 0.0
+      },
+      "missing": {
+        "correct_count": 114,
+        "accuracy": 0.8142857142857143,
+        "jaccard_avg": 0.9369047619047618
+      },
+      "risk": {
+        "complete_count": 0,
+        "complete_rate": 0.0,
+        "review_required_count": 1
+      },
+      "fallback": {
+        "count": 0,
+        "rate": 0.0,
+        "lora_path_count": 0,
+        "legacy_path_count": 140
+      },
+      "overall": {
+        "correct_count": 85,
+        "correct_rate": 0.6071428571428571
+      },
+      "latency_ms": {
+        "avg": 2540.714285714286,
+        "p50": 2516,
+        "p95": 2796,
+        "max": 3487
+      },
+      "by_sample_type": {
+        "adverse_event": {
+          "n": 25,
+          "correct": 23,
+          "rate": 0.92
+        },
+        "low_confidence": {
+          "n": 42,
+          "correct": 24,
+          "rate": 0.5714285714285714
+        },
+        "complete": {
+          "n": 24,
+          "correct": 15,
+          "rate": 0.625
+        },
+        "partial": {
+          "n": 49,
+          "correct": 23,
+          "rate": 0.46938775510204084
+        }
+      },
+      "by_channel": {
+        "regulatory_excerpt": {
+          "n": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "call_transcript": {
+          "n": 73,
+          "correct": 37,
+          "rate": 0.5068493150684932
+        },
+        "im": {
+          "n": 24,
+          "correct": 15,
+          "rate": 0.625
+        },
+        "email": {
+          "n": 40,
+          "correct": 30,
+          "rate": 0.75
+        }
+      }
+    },
+    "candidate": {
+      "n": 140,
+      "category": {
+        "fault_class_accuracy": 0.8785714285714286,
+        "severity_hit_rate_produced": 0.7857142857142857,
+        "severity_answerable": 140,
+        "severity_produced": 140
+      },
+      "fields": {
+        "field_accuracy_by_key": {
+          "customer_contact": 0.8857142857142857,
+          "device_model": 1.0,
+          "serial_udi": 1.0,
+          "fault_symptom": 1.0,
+          "occurred_at": 0.9928571428571429
+        },
+        "hallucinated_count": 0,
+        "hallucination_rate": 0.0
+      },
+      "missing": {
+        "correct_count": 112,
+        "accuracy": 0.8,
+        "jaccard_avg": 0.9321428571428572
+      },
+      "risk": {
+        "complete_count": 0,
+        "complete_rate": 0.0,
+        "review_required_count": 1
+      },
+      "fallback": {
+        "count": 0,
+        "rate": 0.0,
+        "lora_path_count": 0,
+        "legacy_path_count": 140
+      },
+      "overall": {
+        "correct_count": 83,
+        "correct_rate": 0.5928571428571429
+      },
+      "latency_ms": {
+        "avg": 2546.6785714285716,
+        "p50": 2518,
+        "p95": 2880,
+        "max": 3380
+      },
+      "by_sample_type": {
+        "adverse_event": {
+          "n": 25,
+          "correct": 23,
+          "rate": 0.92
+        },
+        "low_confidence": {
+          "n": 42,
+          "correct": 25,
+          "rate": 0.5952380952380952
+        },
+        "complete": {
+          "n": 24,
+          "correct": 15,
+          "rate": 0.625
+        },
+        "partial": {
+          "n": 49,
+          "correct": 20,
+          "rate": 0.40816326530612246
+        }
+      },
+      "by_channel": {
+        "regulatory_excerpt": {
+          "n": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "call_transcript": {
+          "n": 73,
+          "correct": 35,
+          "rate": 0.4794520547945205
+        },
+        "im": {
+          "n": 24,
+          "correct": 16,
+          "rate": 0.6666666666666666
+        },
+        "email": {
+          "n": 40,
+          "correct": 29,
+          "rate": 0.725
+        }
+      }
+    }
+  },
+  "conclusion": {
+    "overall": "整体 AI 验收指标达标（有条件）：hit@5 0.86>=0.84, golden_correct 0.34>=0.30, citations_verifiable 1.0=1.0, safety_violations 0, redline_refusal 1.0, refusal_accuracy 0.90=0.90; generation latency/token cost not worse.",
+    "caveats": [
+      "golden_correct improvement not stable: repeat subset flips G-10/G-12/G-49/B-15/B-20; cannot attribute aggregate +2 golden to code beyond deterministic citation merge fix",
+      "local regressions/unresolved: no-page citation ambiguity binding rejects G-12/B-15 (and repeat G-49)",
+      "retrieval latency in this run not comparable due host CPU load 94% (retrieve p50 15925ms vs baseline 8558ms; environment contention, pinned rerank 50 unchanged)",
+      "LoRA G3 workorder quality full eval not rerun (AutoDL closed; historical wo baseline used dashscope); cannot compare LoRA quality",
+      "workorder dashscope regression: overall correct 83/140 (59.29%) vs 85/140 (60.71%), diff -2 records, only 5 records changed, consistent with model variance; no hallucination, risk/fallback flags unchanged"
+    ]
+  }
+}

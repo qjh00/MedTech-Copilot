@@ -1,0 +1,39 @@
+{
+  "dataset": "medical_rag_recall_addon_v3",
+  "base_dataset": "medical_device_rag_test_dataset_v2",
+  "new_logical_documents": 4,
+  "recovered_original_documents": 1,
+  "alternate_word_files": 4,
+  "new_word_rendered_pages": 8,
+  "new_rules": 80,
+  "original_B200_selected_chunks": 32,
+  "candidate_chunks_if_B200_missing": 112,
+  "candidate_chunks_if_B200_already_complete": 80,
+  "original_B200_pdf_pages": 29,
+  "original_B200_sha256_verified": true,
+  "original_regression_refs_verified": 8,
+  "new_clauses_verified_against_md_and_word": 80,
+  "unique_chunk_ids": 112,
+  "regression_questions": 8,
+  "paraphrase_probes": 16,
+  "keyword_coverage": [
+    "能不能",
+    "直接",
+    "证明",
+    "对不上",
+    "推断",
+    "唯一"
+  ],
+  "positive_prohibited_phrase_screen": "PASS: exact phrase screening; manual business compliance review remains pending",
+  "visual_review": "All eight rendered Word pages inspected; original B200 PDF unchanged byte-for-byte.",
+  "actual_retrieval_run": false,
+  "human_review_completed": false,
+  "confidence": "Heuristic pre-label quality score, not retrieval confidence, accuracy, or calibrated probability.",
+  "limitations": [
+    "Trae index state, candidate ranks and actual chunking schema were not provided; missing/index/ranking root causes remain hypotheses.",
+    "Original B200 32 chunks are selected verbatim rule/context excerpts, not a complete parse of every original page.",
+    "General manuals deliberately cover the eight reported questions; neither the eight regression questions nor their 16 derived paraphrases are independent blind tests.",
+    "Four short manuals use the latest 4 chapters/20 clauses requirement instead of the prior 20–40-page-per-file requirement.",
+    "All content is synthetic and limited to service-document and record management."
+  ]
+}

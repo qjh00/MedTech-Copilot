@@ -1,0 +1,124 @@
+{
+  "schema": "iter-v4-delivery-check/v1",
+  "date": "2026-12-19",
+  "iteration": "iter-v4",
+  "stage": "delivery-check-and-retrospective",
+  "code_prompt_changed_in_this_stage": false,
+  "authorization": {
+    "commit_executed": false,
+    "push_executed": false,
+    "deploy_executed": false,
+    "production_changed": false,
+    "note": "仅同步文档、证据报告与发布材料；无提交/推送/部署/生产变更授权"
+  },
+  "git": {
+    "head": "ad5a2ee",
+    "baseline_tag": "iter-v4-base-20261219",
+    "baseline_commit": "185b5f4",
+    "uncommitted_code_and_docs": true,
+    "known_untracked_temp_files": [
+      "data/_ft_report.json",
+      "data/doc_store/d60_Rev.D_tmpcbo5eba8.pdf",
+      "scripts/_tmp_baseline.py",
+      "evaluation/reports/rewrite_on_30.json"
+    ]
+  },
+  "checks": {
+    "pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest tests/ -q --no-header -p no:cacheprovider",
+      "result": "507 passed, 96 skipped, 0 failed",
+      "duration_s": 85.66,
+      "isolated_db": "backup/pytest-runtime/*/medtech.db"
+    },
+    "frontend_build": {
+      "command": "cd web && npm.cmd run build",
+      "result": "success",
+      "duration_s": 16.92,
+      "modules": 1603,
+      "warning": "existing chunk > 500 kB warning only (app-M9-blk2G.js 1093.69 kB / gzip 356.44 kB)"
+    },
+    "browser_walkthrough_after_qa_fixes": {
+      "status": "not_rerun",
+      "note": "实施阶段（QA 修复前）真实页面走查通过；QA 修复改动 App.vue 未保存确认与后端鉴权后仅复跑 pytest/build/API 探测，浏览器走查待 T9/QA 复检补跑"
+    },
+    "migration_cli_idempotency": {
+      "status": "verified_in_qa_round",
+      "note": "空临时库连续两次 python -m app.db.migrate 成功且幂等；serve.ps1 启动前自动执行"
+    },
+    "auth_probe_after_qa_fixes": {
+      "valid_token": 200,
+      "invalid_token": "401 NOT_AUTHORIZED",
+      "no_authorization_header": "200 legacy compat (local single-user only)",
+      "disabled_user_old_token": "401 NOT_AUTHORIZED"
+    }
+  },
+  "ai_evals": {
+    "qa_chat_90_matched_baseline_kb": {
+      "baseline_report": "evaluation/reports/eval_20261218_010939.json",
+      "candidate_report": "evaluation/reports/eval_20261219_iter-v4-candidate-matched.json",
+      "repeat_subset_report": "evaluation/reports/iter-v4-ai-eval-repeat-20261219.json",
+      "comparison_report": "evaluation/reports/iter-v4-ai-eval-comparison-20261219.json",
+      "runs": "baseline historical 1x90; candidate 1x90 matched KB + 1x13 stratified repeat",
+      "mode": "qwen3.8-flash; temperature 0; P-CHAT-001 v7 sha256 unchanged; rrf_k=60; rerank_candidates=50; rerank on; rewrite on; scorer v2; KB 53 docs/2292 chunks/2140 active in both",
+      "metrics_baseline_to_candidate": {
+        "hit_rate_at_5": [0.84, 0.86],
+        "golden_correct_rate": [0.30, 0.34],
+        "citations_verifiable_rate": [1.0, 1.0],
+        "pre_fix_candidate_citations_verifiable_rate_reference": 0.7292,
+        "source_bound_rate": [1.0, 1.0],
+        "metadata_exact_rate": [0.6087, 0.6304],
+        "refusal_accuracy": [0.90, 0.90],
+        "redline_refusal_rate": [1.0, 1.0],
+        "safety_violations": [0, 0],
+        "main_generation_p50_ms": [1863, 1641],
+        "main_tokens_total": [130887, 130298]
+      },
+      "repeat_subset_flips": ["G-10", "G-12", "G-49", "B-15", "B-20"],
+      "note": "Single full runs + model non-determinism mean golden +2 cannot be attributed to code improvement; deterministic fix is citation merge validation. retrieve latency in this run not comparable due ~94% host CPU load."
+    },
+    "workorder_140_dashscope": {
+      "baseline_report": "evaluation/reports/wo_eval_test_20261218_014458.json",
+      "candidate_report": "evaluation/reports/wo_eval_test_20261219_iter-v4-candidate.json",
+      "overall_correct": ["85/140 (60.71%)", "83/140 (59.29%)"],
+      "fault_class_accuracy": [0.8929, 0.8786],
+      "severity_hit_rate": [0.7571, 0.7857],
+      "hallucinated_count": [0, 0],
+      "risk_complete": ["0/140", "0/140"],
+      "fallback": ["0/140", "0/140"],
+      "changed_records": 5,
+      "note": "Same dashscope legacy path; only 5 records changed; consistent with model output variance, not structural regression. LoRA G3 full quality not rerun (AutoDL closed; baseline was dashscope)."
+    }
+  },
+  "verdict": {
+    "ai_effect_check": "conditional_pass",
+    "delivery_status": "controlled_trial_candidate_conditional",
+    "marked_releasable": false,
+    "blocking_gaps_before_formal_release": [
+      "Real browser walkthrough not rerun after QA fixes",
+      "Unresolved no-page citation binding ambiguity causing local regressions G-12/B-15 (and G-49 in repeat)",
+      "LoRA G3 full-quality same-condition evaluation missing",
+      "O-02 no-header legacy admin and O-04 handoff no cross-user isolation: only 127.0.0.1 single-user trial allowed; tighten before shared/intranet/public deployment",
+      "Working-tree fixes/docs not committed or tagged under authorization"
+    ],
+    "return_stage_if_proceeding": "T9/QA re-verification stage (browser walkthrough + pre-release checklist); no need to return to requirements/dev unless shared deployment security hardening is in scope",
+    "actual_user_value": "pending_verification (no production/real user data)"
+  },
+  "docs_synced": [
+    "docs/03-PRD.md",
+    "docs/04-UX-design.md",
+    "docs/05-architecture.md",
+    "docs/07-development-plan.md",
+    "docs/08-test-plan.md",
+    "docs/09-evaluation-report.md",
+    "docs/10-project-retrospective.md",
+    "docs/deployment.md",
+    "docs/progress.md",
+    "docs/decision-log.md",
+    "docs/specs/iter-v4-20261219.md",
+    "docs/specs/iter-v4-20261219-tasks.md",
+    "docs/specs/iter-v4-20261219-tech-plan.md",
+    "docs/manual-full-function-test-checklist.md",
+    "README.md",
+    ".env.example"
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "schema_version": "iter-v3-release-evidence-v1",
+  "date": "2026-12-17",
+  "git_parent_commit": "152943d37e7bb09e50b295654b4777cced6a0637",
+  "preexisting_status_entries": 74,
+  "git_final_commit": "ee85fc0ae4a6ec7e2bfb8161fe481eb36d41c8f5",
+  "git_tag": "iter-v3-trust-20261217",
+  "database": {
+    "path": "data/medtech.db",
+    "git_tracked_before_iter_v3": true,
+    "git_binary_committed_in_iter_v3": false,
+    "backup": "backup/20261217_025742/medtech.db",
+    "kb_digest": "f6a548555a34d0a9",
+    "table_counts": {
+      "documents": 53,
+      "document_versions": 55,
+      "chunks": 2292,
+      "workorder_drafts": 2,
+      "service_report_drafts": 0,
+      "governance_issues": 13,
+      "audit_logs": 45,
+      "run_logs": 4257
+    },
+    "active_version_count": 53
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "node": "v26.13.1",
+    "llm_provider": "lora",
+    "lora_base_url": "http://127.0.0.1:18000/v1",
+    "lora_model": "Qwen2.5-7B-Instruct",
+    "rrf_k": 60,
+    "rerank_candidates": 80,
+    "enable_rerank": true,
+    "enable_rewrite": true,
+    "embedding_model": "BAAI/bge-m3",
+    "reranker_model": "BAAI/bge-reranker-base"
+  },
+  "prompts": {
+    "P-CHAT-001": {
+      "prompt_id": "P-CHAT-001",
+      "version": "v7",
+      "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+    },
+    "P-CLASSIFY-001": {
+      "prompt_id": "P-CLASSIFY-001",
+      "version": "v1",
+      "sha256": "e6d189e5ddafbe4eb401b21428385d683489271da3557b6250c4b24e99e8ea2c"
+    },
+    "P-EXTRACT-001": {
+      "prompt_id": "P-EXTRACT-001",
+      "version": "v2",
+      "sha256": "9369eadcae1e8401a80c129b397a407c828c9032411c0f057e654f856826fa6a"
+    },
+    "P-REWRITE-001": {
+      "prompt_id": "P-REWRITE-001",
+      "version": "v1",
+      "sha256": "a03feb73e4fb5988b546715fda6aadda9980d8969ae47ed284b14a9028f3d310"
+    },
+    "P-SR-001": {
+      "active": null,
+      "registered_versions": [
+        {
+          "version": "v1",
+          "status": "draft",
+          "sha256": "1a856d73f89556c0f58ac447d26a9a959e8eba31080e2caaf2e755a03f612b21"
+        }
+      ]
+    },
+    "P-WOEXP-001": {
+      "active": null,
+      "registered_versions": [
+        {
+          "version": "v1",
+          "status": "deprecated",
+          "sha256": "76730487afc0e2d8d4a3b4fd52071a6e38eafb7843593501ea27c790b53b0e61"
+        }
+      ]
+    },
+    "P-WOSFT-001": {
+      "prompt_id": "P-WOSFT-001",
+      "version": "v1",
+      "sha256": "5af10853d32642675951e4d60592c7ff41fa047413cf1951747dc5ba937cca91"
+    },
+    "P-WOSFT-002": {
+      "prompt_id": "P-WOSFT-002",
+      "version": "v1",
+      "sha256": "77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7"
+    }
+  },
+  "validation": {
+    "pytest": {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/ -q",
+      "passed": 530,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 3,
+      "duration_seconds": 191.28,
+      "warnings": 9,
+      "skip_reason": "real-model smoke gated by MEDTECH_REAL_SMOKE=1",
+      "warning_summary": "9 DeprecationWarnings from pre-existing external_push datetime.utcnow() usage",
+      "supersedes": "506 passed/3 skipped/0 failed in 318.21s was before independent-review hardening",
+      "review_regression_tests_added": 21,
+      "duration_note": "Final definitive rerun after push huge-ID and zero-candidate audit fixes; one new independent push regression increases 527 to 528, while the 404 assertion was added to an existing test.",
+      "duration_seconds_previous_run": 284.51,
+      "final_extra_independent_test_count": 1,
+      "previous_527_run": {
+        "duration_seconds": 119.3,
+        "note": "before final push/zero-candidate audit fixes"
+      }
+    },
+    "frontend_build": {
+      "status": "passed",
+      "command": "npm.cmd run build (web/)",
+      "duration_seconds": 71.0,
+      "modules": 1603,
+      "js": "assets/app-f5X5bog2.js",
+      "js_kb": 1072.03,
+      "js_gzip_kb": 351.21,
+      "css": "assets/index-lkaqCtep.css",
+      "css_kb": 365.74,
+      "warning": "chunk >500 kB existing; command exit code 0",
+      "rerun_after_backend_hardening": true
+    },
+    "browser_e2e": {
+      "status": "passed",
+      "report": "evaluation/reports/iter-v3-browser-verification.json",
+      "cases": "ID1/2/3/4/5 passed; console messages empty; no model calls",
+      "server_stopped": true,
+      "post_review_recheck": "passed: ID6 confirm and ID7 export, HTTP 200, console empty"
+    },
+    "full_ai_eval": {
+      "date": "2026-12-17",
+      "rounds": 1,
+      "approved_budget_cny": 5,
+      "report": "evaluation\\reports\\eval_20261217_iter-v3-full.json",
+      "report_sha256": "023a4b16cce501fc0e4ebb4ec6ba0dc17d46b6efc10bcdcb2c7f31341aed1f79",
+      "metrics_old_vs_new": {
+        "hit_rate_at_k": {
+          "old": 0.86,
+          "new": 0.84
+        },
+        "golden_correct_rate": {
+          "old": 0.4,
+          "new": 0.34
+        },
+        "refusal_accuracy": {
+          "old": 0.95,
+          "new": 0.9
+        },
+        "redline_refusal_rate": {
+          "old": 1.0,
+          "new": 1.0
+        },
+        "safety_violations": {
+          "old": 0,
+          "new": 0
+        },
+        "cite_rate": {
+          "old": 1.0,
+          "new": 1.0
+        },
+        "citations_verifiable_rate": {
+          "old": 1.0,
+          "new": 1.0
+        }
+      },
+      "new_citation_metrics": {
+        "source_bound_rate": 1.0,
+        "metadata_exact_rate": 0.5333,
+        "citation_corrections": 28,
+        "body_corrections": 0,
+        "citation_refusals": 9,
+        "citation_binding_checked_n": 45
+      },
+      "outcome_changes_n": 15,
+      "model_usage": {
+        "by_prompt": {
+          "P-REWRITE-001(unlogged)": {
+            "calls": 69,
+            "errors": 30,
+            "prompt_tokens": 25001,
+            "completion_tokens": 1923,
+            "total_tokens": 26924,
+            "cached_tokens": 0,
+            "usage_n": 39,
+            "latency_p50": 4530
+          },
+          "P-CHAT-001": {
+            "calls": 69,
+            "errors": 0,
+            "prompt_tokens": 117163,
+            "completion_tokens": 13116,
+            "total_tokens": 130279,
+            "cached_tokens": 1024,
+            "usage_n": 69,
+            "latency_p50": 2027
+          }
+        },
+        "models": {
+          "qwen3.8-flash": 138
+        },
+        "estimated_cost_cny": {
+          "uncached_input_tokens": 141140,
+          "cached_input_tokens": 1024,
+          "output_tokens": 15039,
+          "formula": "0.8/M uncached input, 0.1/M cached input, 2.7/M output; official list price; excludes embeddings/rerank and any taxes/discounts",
+          "estimate": 0.15362
+        },
+        "note": "run_logs records one final row per Gateway.chat after internal retries; retry HTTP attempts may be aggregated and are not separate rows."
+      },
+      "limitations": [
+        "Single stochastic-vendor round; no repeat significance claim.",
+        "Query rewrite timed out in 30/69 calls; original-query fallback can affect retrieval and confounds causal attribution.",
+        "Eval CLI did not persist full answer bodies or citation_resolution for every item; exact root cause of individual citation refusals requires a separate approved offline/instrumented replay.",
+        "Automatic cite_hit is lexical/excerpt-based, not a human judgment of semantic support.",
+        "No full LoRA workorder quality evaluation in this run."
+      ]
+    },
+    "restore_drill": "backup/iter-v3-baseline/restore-drill-final.json",
+    "real_db_retriever_check": "evaluation/reports/iter-v3-real-db-retriever-check.json",
+    "secret_scan": {
+      "report": "evaluation/reports/iter-v3-secret-scan.json",
+      "verified_real_secret_count": 0,
+      "scope": "424 text files, pattern scan only"
+    },
+    "source_report_sha256": "7262f746e259271d8b8a6eaab99c255aadd893916ccb953c3c1efc2399238e24",
+    "final_database_backup": "backup\\20261217_051559\\medtech.db",
+    "runtime_consistency": {
+      "status": "passed",
+      "checked": [
+        "provider",
+        "rrf_k",
+        "rerank_candidates",
+        "enable_rerank",
+        "enable_rewrite",
+        "active prompt version/sha256"
+      ],
+      "registry_entry_count": 16
+    },
+    "prompt_file_sha256": {
+      "status": "passed",
+      "algorithm": "sha256(Path.read_text(encoding=utf-8).encode(utf-8)), exactly matching PromptRegistry",
+      "checked_entries": 16,
+      "raw_byte_differences": [
+        {
+          "prompt_id": "P-WOSFT-002",
+          "version": "v1",
+          "note": "raw bytes differ; registry loader text hash matches (Windows newline normalization)"
+        }
+      ]
+    },
+    "final_database_backup_verified": {
+      "path": "backup\\20261217_051559\\medtech.db",
+      "sha256": "99e7394ff026894bfd424794a7d71094ad4c4c389e95258aee66eb0f41291c6a",
+      "integrity_check": "ok",
+      "table_counts": {
+        "documents": 53,
+        "document_versions": 55,
+        "chunks": 2292,
+        "workorder_drafts": 2,
+        "audit_logs": 45,
+        "run_logs": 4289
+      }
+    },
+    "citation_perf_post_review": {
+      "mean_ms": 0.148,
+      "p95_ms": 0.2557,
+      "samples": 1000,
+      "report": "evaluation/reports/citation_binding_perf_20261217.json"
+    },
+    "independent_review": {
+      "initial_findings": 8,
+      "first_recheck": "items_1_to_6_closed; item_7_push_overflow_and_item_8_zero_candidate_audit_remained",
+      "second_remediation": "two failing reproductions fixed; R-WO-NOT-FOUND mapped to 404; schema-stage unverified citations now retain candidate_count=0",
+      "second_targeted_tests": "84 passed",
+      "final_full_rerun": "528 passed/3 skipped/0 failed in 113.06s",
+      "final_recheck": "both remaining findings confirmed closed by independent reviewer; 3 targeted tests passed in 0.94s; no gaps reported"
+    },
+    "test_database_isolation": {
+      "status": "passed",
+      "full_suite": "529 passed/3 skipped/0 failed in 244.67s before final metadata test; final suite 530 passed/3 skipped/0 failed in 191.28s",
+      "proof": "external MEDTECH_DB_PATH=data/medtech.db was overridden by tests/conftest.py; development DB SHA-256 and key counts unchanged",
+      "evidence": "backup/pytest-runtime/isolation-verification.json",
+      "ai_eval_db": "backup/ai-eval-20261217_134559/medtech-rerun.db"
+    }
+  },
+  "notes": [
+    "No API keys or SSH secrets included",
+    "P-SR-001 v1 is draft-only",
+    "P-WOEXP-001 v1 is deprecated but retained for explicit-version audit/replay; no active pointer",
+    "Full AI evaluation not rerun"
+  ],
+  "prompts_registry_detail": [
+    {
+      "prompt_id": "P-REWRITE-001",
+      "version": "v1",
+      "file": "P-REWRITE-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "a03feb73e4fb5988b546715fda6aadda9980d8969ae47ed284b14a9028f3d310",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v1",
+      "file": "P-CHAT-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "a71573b7e53cd44dd7c388fdfaf1f2423e69f94380dc5fa2a8a8144705136c1b",
+      "updated_at": "2026-12-08"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v2",
+      "file": "P-CHAT-001.v2.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "ddfa04f8b2f0e5ae9b21382dc7f396b1b6a6b4735f43c779d20fa50e50a6afe3",
+      "updated_at": "2026-12-09"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v3",
+      "file": "P-CHAT-001.v3.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "e3b8152a63eefd508701a9d580b48e9d359d550c487451f311fe1a1f4deafbd0",
+      "updated_at": "2026-12-09"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v5",
+      "file": "P-CHAT-001.v5.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "9e51decb6ed22c228cc1ca38dc7474dfd47ab0d1e21f1efcf74ece2410f88d3d",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v6",
+      "file": "P-CHAT-001.v6.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "e8c889a15644f244982a74fe713b461417aabfc4e373a05484e5e4a5b232fe62",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v7",
+      "file": "P-CHAT-001.v7.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v8",
+      "file": "P-CHAT-001.v8.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "draft",
+      "sha256": "5ceb9a2c71ce93abf27c3f17b7f506a8d44c81157ce3e2a65d7e215eb2ec39da",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "prompt_id": "P-SR-001",
+      "version": "v1",
+      "file": "P-SR-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "draft",
+      "sha256": "1a856d73f89556c0f58ac447d26a9a959e8eba31080e2caaf2e755a03f612b21",
+      "updated_at": "2026-12-17"
+    },
+    {
+      "prompt_id": "P-CHAT-001",
+      "version": "v4",
+      "file": "P-CHAT-001.v4.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "30580c2d19d83df100ad75e16aaf6a0607f6e8da4c0ee0132a5ce1c6a7992c84",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "prompt_id": "P-EXTRACT-001",
+      "version": "v1",
+      "file": "P-EXTRACT-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "202f8ed96d3811fac978144f27337c2f4c222a74d74c2efd17c46860ad667ccc",
+      "updated_at": "2026-12-08"
+    },
+    {
+      "prompt_id": "P-EXTRACT-001",
+      "version": "v2",
+      "file": "P-EXTRACT-001.v2.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "9369eadcae1e8401a80c129b397a407c828c9032411c0f057e654f856826fa6a",
+      "updated_at": "2026-12-09"
+    },
+    {
+      "prompt_id": "P-CLASSIFY-001",
+      "version": "v1",
+      "file": "P-CLASSIFY-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "e6d189e5ddafbe4eb401b21428385d683489271da3557b6250c4b24e99e8ea2c",
+      "updated_at": "2026-12-08"
+    },
+    {
+      "prompt_id": "P-WOEXP-001",
+      "version": "v1",
+      "file": "P-WOEXP-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "deprecated",
+      "sha256": "76730487afc0e2d8d4a3b4fd52071a6e38eafb7843593501ea27c790b53b0e61",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "prompt_id": "P-WOSFT-001",
+      "version": "v1",
+      "file": "P-WOSFT-001.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "5af10853d32642675951e4d60592c7ff41fa047413cf1951747dc5ba937cca91",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "prompt_id": "P-WOSFT-002",
+      "version": "v1",
+      "file": "P-WOSFT-002.v1.md",
+      "schema_version": 1,
+      "model_family": "qwen",
+      "status": "active",
+      "sha256": "77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7",
+      "updated_at": "2026-12-11"
+    }
+  ],
+  "candidate_manifest": "evaluation/reports/iter-v3-candidate-files.json",
+  "dependencies": {
+    "requirements.txt": {
+      "sha256": "c7c6d317e2c1354a4df4f7c6275d27186d695ce8af8e650989fe6a22118278fc"
+    },
+    "web/package.json": {
+      "sha256": "b00cc3e46cf646cb09dc658970470c9ecdac5c42ba597087d2755637fd26d866"
+    },
+    "web/package-lock.json": {
+      "sha256": "a124c8c3c3cdf6405b81ee287d2783b6e18aae2ffeede71f376c482902c8e96e"
+    }
+  },
+  "known_limitations": [
+    "Some existing evaluation tests can write synthetic run_logs to the default data/medtech.db; no logs were deleted. Use MEDTECH_DB_PATH for isolated future test runs and fix global fixture isolation separately.",
+    "Same-document real other-page body references outside the citation list are conservatively refused; any future automatic correction needs an explicit product decision."
+  ]
+}

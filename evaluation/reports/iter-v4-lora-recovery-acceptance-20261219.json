@@ -1,0 +1,208 @@
+{
+  "schema": "iter-v4-lora-recovery-acceptance/v1",
+  "recorded_at": "2026-12-19T04:44:22+08:00",
+  "scope": "端点恢复后的真实业务成功路径验收（仅 1 次真实 LoRA 推理调用；未重训、未改冻结测试集、未改代码/.env）",
+  "endpoint": {
+    "ssh_host": "connect.nmb1.seetacloud.com",
+    "ssh_port_this_session": 29307,
+    "remote_api_port": 8000,
+    "local_forward_port": 18000,
+    "adapter_path": "/root/autodl-tmp/my_ai_project/outputs/sft_full",
+    "api_config": "llafac_api_lora_run.yaml",
+    "inference_backend": "huggingface",
+    "local_listen_owner_pid": 15900,
+    "probe_url": "http://127.0.0.1:18000/v1/models",
+    "probe_authorization": "免鉴权",
+    "probe_http": 200,
+    "probe_elapsed_ms": 141.9,
+    "probe_model_ids": [
+      "Qwen2.5-7B-Instruct"
+    ]
+  },
+  "backend": {
+    "pid": 9604,
+    "command": "python -m uvicorn app.main:app --host 127.0.0.1 --port 8989",
+    "started_at_local": "2026-12-19 03:28:47",
+    "kept_existing_process": true,
+    "restart_method": "未重启（保留原进程 9604；进程内无本次启动后的历史 LoRA 失败记录，直接验证自然恢复）",
+    "breaker_live_counter_readable": false,
+    "breaker_note": "熔断器为进程内模块级变量且无外部读取接口；进程启动于 03:28:47，数据库最近一次工单草稿失败记录在本地 02:08:18（早于进程启动），故本次调用前该进程内失败计数为 0、未处于熔断期。本次调用成功走 _breaker_record_success() 清零路径，但无法从进程外直接读取内存计数。"
+  },
+  "config": {
+    "llm_provider": "lora",
+    "lora_base_url": "http://127.0.0.1:18000/v1",
+    "lora_model": "Qwen2.5-7B-Instruct",
+    "lora_timeout_s": 15.0,
+    "lora_api_key_set": false,
+    "lora_max_retries": 1,
+    "lora_breaker_threshold": 3,
+    "lora_breaker_cooldown_s": 300.0
+  },
+  "request": {
+    "endpoint": "POST http://127.0.0.1:8989/api/workorders/draft",
+    "source_text": "客户报修 A300 设备，今天上午发现开机后屏幕花屏，序列号 TEST-4-0002，联系测试员 000-0000",
+    "sensitive": false,
+    "local_start": "2026-12-19T04:44:16+08:00",
+    "http_status": 200,
+    "client_elapsed_ms": 1772.5,
+    "draft_id": 13,
+    "status": "draft",
+    "provider_observability": "run_logs 表无 provider 列；provider 由生效配置 LLM_PROVIDER=lora、trace.model=Qwen2.5-7B-Instruct、run_logs.model_name=Qwen2.5-7B-Instruct、无回退留痕共同核验。"
+  },
+  "run_log": {
+    "run_id": 5846,
+    "trace_id": null,
+    "user_id": null,
+    "prompt_id": null,
+    "prompt_version": null,
+    "prompt_sha256": null,
+    "kb_state": null,
+    "model_name": "Qwen2.5-7B-Instruct",
+    "params_json": "{\"temperature\": 0.0, \"max_tokens\": 512, \"use_batch\": false, \"request_id\": \"chatcmpl-abc05f6fa3d9423c922b7a1f7b6d0c27\"}",
+    "latency_ms": 1527,
+    "result_summary": "{\"finish_reason\": \"stop\", \"usage\": {\"prompt_tokens\": 569, \"completion_tokens\": 72, \"total_tokens\": 641}, \"cached_tokens\": null, \"attempts\": 1}",
+    "created_at": "2026-12-18 20:44:16"
+  },
+  "draft": {
+    "row": {
+      "draft_id": 13,
+      "source_text": "客户报修 A300 设备，今天上午发现开机后屏幕花屏，序列号 TEST-4-0002，联系测试员 000-0000",
+      "category_major": "显示异常",
+      "severity": null,
+      "final_json": null,
+      "wo_no": null,
+      "status": "draft",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "created_at": "2026-12-18 20:44:16",
+      "push_status": "not_pushed",
+      "external_ticket_id": null,
+      "push_attempts_json": null,
+      "push_adapter": null,
+      "created_by": "admin"
+    },
+    "category": {
+      "fault_class": "显示异常",
+      "severity": null,
+      "confidence": "high",
+      "candidates": []
+    },
+    "fields": {
+      "customer_contact": {
+        "value": null,
+        "confidence": "missing",
+        "note": "缺失"
+      },
+      "device_model": {
+        "value": "A300",
+        "confidence": "high",
+        "note": ""
+      },
+      "serial_udi": {
+        "value": "TEST-4-0002",
+        "confidence": "high",
+        "note": ""
+      },
+      "fault_symptom": {
+        "value": "开机后屏幕花屏",
+        "confidence": "high",
+        "note": ""
+      },
+      "occurred_at": {
+        "value": "今天上午",
+        "confidence": "high",
+        "note": ""
+      }
+    },
+    "missing": [
+      "customer_contact"
+    ],
+    "questions": [
+      {
+        "field": "customer_contact",
+        "suggestion": "请留下联系人与回电方式",
+        "internal_only": true
+      }
+    ],
+    "risk": {
+      "risk_signal": "未提及风险影响",
+      "risk_evidence": null,
+      "risk_review_required": false,
+      "assessment_status": "complete",
+      "ack_required": false,
+      "reasons": [],
+      "matched_keyword": null,
+      "generation_errors": []
+    },
+    "notices": [
+      "分类结果仅供人工参考，不自动派单（BR-007）"
+    ],
+    "errors": [],
+    "trace": {
+      "wosft_system": {
+        "prompt_id": "P-WOSFT-001",
+        "version": "v1",
+        "sha256": "5af10853d32642675951e4d60592c7ff41fa047413cf1951747dc5ba937cca91",
+        "model": "Qwen2.5-7B-Instruct",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 72,
+          "total_tokens": 641
+        }
+      },
+      "wosft_user": {
+        "prompt_id": "P-WOSFT-002",
+        "version": "v1",
+        "sha256": "77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7",
+        "model": "Qwen2.5-7B-Instruct",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 72,
+          "total_tokens": 641
+        }
+      },
+      "classify": {
+        "prompt_id": "P-WOSFT-002",
+        "version": "v1",
+        "sha256": "77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7",
+        "model": "Qwen2.5-7B-Instruct",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 72,
+          "total_tokens": 641
+        }
+      },
+      "extract": {
+        "prompt_id": "P-WOSFT-002",
+        "version": "v1",
+        "sha256": "77b9950c65b67f5a08730c3c4f24083cacff8698356a05a38f00256ff3c408a7",
+        "model": "Qwen2.5-7B-Instruct",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 72,
+          "total_tokens": 641
+        }
+      }
+    }
+  },
+  "checks": {
+    "local_18000_reachable": true,
+    "backend_8989_alive": true,
+    "kept_existing_backend_no_restart": true,
+    "http_200_draft_created": true,
+    "model_is_g3_lora_name": true,
+    "single_attempt_no_retry": true,
+    "no_dashscope_fallback": true,
+    "structured_output_fields_present": true,
+    "hard_grounding_values_match_source": true,
+    "risk_complete_on_lora_success": true,
+    "missing_customer_contact_not_hallucinated": true,
+    "no_extra_model_calls_after_5846": true
+  },
+  "remaining_limits": [
+    "run_logs 无 provider 字段，provider 通过配置+trace+模型名+无回退留痕交叉核验",
+    "熔断器为进程内状态且无只读查询接口，无法直接读取活进程当前 failures 计数；本次通过进程启动时间/历史失败时间推断调用前未熔断，并按成功路径代码清零规则核验",
+    "本次仅做 1 次正常成功路径冒烟，未做长稳/并发/中断恢复压测",
+    "未重复执行 T-43/B1，未修改冻结测试集、代码或 .env"
+  ]
+}

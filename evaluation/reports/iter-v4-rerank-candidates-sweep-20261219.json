@@ -1,0 +1,425 @@
+[
+  {
+    "candidates": 80,
+    "max_len": 512,
+    "hit_count": 7,
+    "hit_rate": 0.875,
+    "p50_rerank_ms": 15861.6,
+    "avg_rerank_ms": 21382.7,
+    "p50_embed_ms": 328.3,
+    "p50_total_ms": 16132.0,
+    "avg_total_ms": 21771.7,
+    "rows": [
+      {
+        "id": "G-01",
+        "hit": true,
+        "embed_ms": 251.45,
+        "vec_ms": 23.803,
+        "fts_ms": 3.061,
+        "rerank_ms": 9802.694,
+        "total_ms": 10092.4,
+        "top": [
+          836,
+          868,
+          438,
+          674,
+          198
+        ]
+      },
+      {
+        "id": "G-07",
+        "hit": true,
+        "embed_ms": 428.952,
+        "vec_ms": 22.537,
+        "fts_ms": 1.182,
+        "rerank_ms": 36547.854,
+        "total_ms": 37006.9,
+        "top": [
+          841,
+          725,
+          319,
+          176,
+          547
+        ]
+      },
+      {
+        "id": "G-15",
+        "hit": true,
+        "embed_ms": 394.612,
+        "vec_ms": 22.614,
+        "fts_ms": 1.263,
+        "rerank_ms": 24292.135,
+        "total_ms": 24727.2,
+        "top": [
+          903,
+          515,
+          174,
+          170,
+          545
+        ]
+      },
+      {
+        "id": "G-27",
+        "hit": true,
+        "embed_ms": 299.465,
+        "vec_ms": 23.094,
+        "fts_ms": 1.378,
+        "rerank_ms": 31153.705,
+        "total_ms": 31484.6,
+        "top": [
+          947,
+          946,
+          844,
+          677,
+          696
+        ]
+      },
+      {
+        "id": "G-36",
+        "hit": true,
+        "embed_ms": 535.68,
+        "vec_ms": 22.287,
+        "fts_ms": 2.784,
+        "rerank_ms": 33327.025,
+        "total_ms": 33894.6,
+        "top": [
+          850,
+          898,
+          852,
+          692,
+          456
+        ]
+      },
+      {
+        "id": "G-42",
+        "hit": true,
+        "embed_ms": 364.27,
+        "vec_ms": 27.308,
+        "fts_ms": 1.42,
+        "rerank_ms": 8195.444,
+        "total_ms": 8594.7,
+        "top": [
+          459,
+          907,
+          439,
+          484,
+          456
+        ]
+      },
+      {
+        "id": "B-15",
+        "hit": false,
+        "embed_ms": 328.261,
+        "vec_ms": 23.594,
+        "fts_ms": 1.262,
+        "rerank_ms": 11881.016,
+        "total_ms": 12241.0,
+        "top": [
+          688,
+          452,
+          1101,
+          699,
+          713
+        ]
+      },
+      {
+        "id": "B-18",
+        "hit": true,
+        "embed_ms": 239.66,
+        "vec_ms": 23.902,
+        "fts_ms": 1.391,
+        "rerank_ms": 15861.576,
+        "total_ms": 16132.0,
+        "top": [
+          714,
+          478,
+          709,
+          470,
+          706
+        ]
+      }
+    ]
+  },
+  {
+    "candidates": 30,
+    "max_len": 512,
+    "hit_count": 7,
+    "hit_rate": 0.875,
+    "p50_rerank_ms": 4181.3,
+    "avg_rerank_ms": 6091.0,
+    "p50_embed_ms": 294.8,
+    "p50_total_ms": 4444.2,
+    "avg_total_ms": 6430.9,
+    "rows": [
+      {
+        "id": "G-01",
+        "hit": true,
+        "embed_ms": 294.751,
+        "vec_ms": 25.041,
+        "fts_ms": 1.319,
+        "rerank_ms": 2547.509,
+        "total_ms": 2873.5,
+        "top": [
+          836,
+          868,
+          438,
+          198,
+          338
+        ]
+      },
+      {
+        "id": "G-07",
+        "hit": true,
+        "embed_ms": 281.76,
+        "vec_ms": 24.979,
+        "fts_ms": 1.194,
+        "rerank_ms": 13605.199,
+        "total_ms": 13919.8,
+        "top": [
+          841,
+          725,
+          319,
+          547,
+          672
+        ]
+      },
+      {
+        "id": "G-15",
+        "hit": true,
+        "embed_ms": 360.49,
+        "vec_ms": 26.082,
+        "fts_ms": 1.238,
+        "rerank_ms": 3419.549,
+        "total_ms": 3820.2,
+        "top": [
+          903,
+          515,
+          174,
+          545,
+          902
+        ]
+      },
+      {
+        "id": "G-27",
+        "hit": true,
+        "embed_ms": 358.202,
+        "vec_ms": 26.897,
+        "fts_ms": 1.174,
+        "rerank_ms": 6801.188,
+        "total_ms": 7192.5,
+        "top": [
+          947,
+          946,
+          844,
+          677,
+          696
+        ]
+      },
+      {
+        "id": "G-36",
+        "hit": true,
+        "embed_ms": 294.962,
+        "vec_ms": 28.571,
+        "fts_ms": 2.195,
+        "rerank_ms": 9732.169,
+        "total_ms": 10063.6,
+        "top": [
+          850,
+          898,
+          852,
+          251,
+          1243
+        ]
+      },
+      {
+        "id": "G-42",
+        "hit": true,
+        "embed_ms": 351.374,
+        "vec_ms": 30.252,
+        "fts_ms": 1.464,
+        "rerank_ms": 2660.594,
+        "total_ms": 3048.4,
+        "top": [
+          459,
+          907,
+          439,
+          484,
+          456
+        ]
+      },
+      {
+        "id": "B-15",
+        "hit": false,
+        "embed_ms": 270.32,
+        "vec_ms": 28.256,
+        "fts_ms": 1.186,
+        "rerank_ms": 5780.802,
+        "total_ms": 6085.1,
+        "top": [
+          688,
+          452,
+          1101,
+          1100,
+          734
+        ]
+      },
+      {
+        "id": "B-18",
+        "hit": true,
+        "embed_ms": 230.81,
+        "vec_ms": 25.379,
+        "fts_ms": 1.627,
+        "rerank_ms": 4181.286,
+        "total_ms": 4444.2,
+        "top": [
+          714,
+          478,
+          709,
+          470,
+          706
+        ]
+      }
+    ]
+  },
+  {
+    "candidates": 20,
+    "max_len": 512,
+    "hit_count": 7,
+    "hit_rate": 0.875,
+    "p50_rerank_ms": 2789.9,
+    "avg_rerank_ms": 3894.1,
+    "p50_embed_ms": 267.3,
+    "p50_total_ms": 3092.3,
+    "avg_total_ms": 4210.4,
+    "rows": [
+      {
+        "id": "G-01",
+        "hit": true,
+        "embed_ms": 285.37,
+        "vec_ms": 24.675,
+        "fts_ms": 1.38,
+        "rerank_ms": 2079.642,
+        "total_ms": 2395.6,
+        "top": [
+          836,
+          868,
+          438,
+          198,
+          338
+        ]
+      },
+      {
+        "id": "G-07",
+        "hit": true,
+        "embed_ms": 278.512,
+        "vec_ms": 22.394,
+        "fts_ms": 1.355,
+        "rerank_ms": 7819.296,
+        "total_ms": 8127.4,
+        "top": [
+          841,
+          725,
+          319,
+          482,
+          718
+        ]
+      },
+      {
+        "id": "G-15",
+        "hit": true,
+        "embed_ms": 262.803,
+        "vec_ms": 27.626,
+        "fts_ms": 1.132,
+        "rerank_ms": 2789.941,
+        "total_ms": 3092.3,
+        "top": [
+          903,
+          515,
+          174,
+          545,
+          902
+        ]
+      },
+      {
+        "id": "G-27",
+        "hit": true,
+        "embed_ms": 436.872,
+        "vec_ms": 44.601,
+        "fts_ms": 1.478,
+        "rerank_ms": 4610.232,
+        "total_ms": 5097.8,
+        "top": [
+          947,
+          946,
+          677,
+          696,
+          958
+        ]
+      },
+      {
+        "id": "G-36",
+        "hit": true,
+        "embed_ms": 285.889,
+        "vec_ms": 26.729,
+        "fts_ms": 1.636,
+        "rerank_ms": 4514.345,
+        "total_ms": 4833.3,
+        "top": [
+          850,
+          898,
+          852,
+          1138,
+          838
+        ]
+      },
+      {
+        "id": "G-42",
+        "hit": true,
+        "embed_ms": 267.342,
+        "vec_ms": 20.568,
+        "fts_ms": 1.153,
+        "rerank_ms": 2525.609,
+        "total_ms": 2820.8,
+        "top": [
+          459,
+          907,
+          439,
+          484,
+          456
+        ]
+      },
+      {
+        "id": "B-15",
+        "hit": false,
+        "embed_ms": 224.921,
+        "vec_ms": 22.423,
+        "fts_ms": 0.883,
+        "rerank_ms": 4313.259,
+        "total_ms": 4565.9,
+        "top": [
+          688,
+          452,
+          1101,
+          1100,
+          748
+        ]
+      },
+      {
+        "id": "B-18",
+        "hit": true,
+        "embed_ms": 221.136,
+        "vec_ms": 23.675,
+        "fts_ms": 1.041,
+        "rerank_ms": 2500.349,
+        "total_ms": 2750.1,
+        "top": [
+          714,
+          478,
+          709,
+          470,
+          706
+        ]
+      }
+    ]
+  }
+]

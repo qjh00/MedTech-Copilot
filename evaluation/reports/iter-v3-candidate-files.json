@@ -1,0 +1,439 @@
+{
+  "schema_version": "iter-v3-candidate-files-v1",
+  "note": "Scope selected by owner; independent review closed all 8 findings and final full regression passed 528/3/0. Owner explicitly confirmed local commit and iter-v3-trust-20261217 tag on 2026-12-17; no push. This manifest defines exact commit scope.",
+  "counts": {
+    "status_entries": 100,
+    "recommended_include": 64,
+    "default_exclude": 1,
+    "needs_separate_decision": 35
+  },
+  "recommended_include": [
+    {
+      "path": ".gitignore",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "README.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\ai\\prompt_registry.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\ai\\retriever.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\api\\chat.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\api\\wo.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\config.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\db\\migrate.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\db\\schema.sql",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\main.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\parsing\\chunker.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\parsing\\pdf_parser.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\rule\\schema.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\audit.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\chat.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\eval.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\wo.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\wo_lora.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\workers\\ingest.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\03-PRD.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\08-test-plan.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\09-evaluation-report.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\decision-log.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\progress.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "prompts\\registry.yaml",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "tests\\test_chat_chain.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_eval_runner.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_prompt_registry.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_quality_acceptance.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_retriever_device_boost.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_wo_confirm.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_wo_lora.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_wo_lora_integration.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "web\\src\\App.vue",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\api\\sr.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\rule\\citation_binding.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\external_push.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\handoff_summary.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "backend\\app\\svc\\service_report.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\specs\\iter-v3-20261217-tasks.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\specs\\iter-v3-20261217-tech-plan.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "docs\\specs\\iter-v3-20261217.md",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "evaluation\\reports\\citation_binding_perf_20261217.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_190043.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\failure_attribution_20261217.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-ac-evidence.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-browser-verification.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-candidate-files.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-real-db-retriever-check.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-release-evidence.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\iter-v3-secret-scan.json",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "evaluation\\reports\\user_validation_20261217.md",
+      "reason": "iter-v3 evidence or locked baseline report"
+    },
+    {
+      "path": "experiments\\attribute_eval_failures_v3.py",
+      "reason": "iter-v3 attribution reproducer"
+    },
+    {
+      "path": "prompts\\P-CHAT-001.v5.md",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "prompts\\P-CHAT-001.v6.md",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "prompts\\P-CHAT-001.v7.md",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "prompts\\P-CHAT-001.v8.md",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "prompts\\P-SR-001.v1.md",
+      "reason": "registry-referenced prompt; draft status unchanged"
+    },
+    {
+      "path": "tests\\test_citation_binding.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_clause_id.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_external_push.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_handoff_summary.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_service_report.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    },
+    {
+      "path": "tests\\test_wo_risk_ack.py",
+      "reason": "source/test/spec/documentation; full-suite candidate"
+    }
+  ],
+  "default_exclude": [
+    {
+      "path": "data\\medtech.db",
+      "action": "git rm --cached only; keep local file",
+      "reason": "D-V3-08; do not commit binary changes"
+    }
+  ],
+  "needs_separate_decision": [
+    {
+      "path": "evaluation\\qa_static_audit.json",
+      "reason": "pre-existing static audit artifact; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_031402.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_033522.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_124552.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_131933.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_132102.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "evaluation\\reports\\eval_20261216_161845.json",
+      "reason": "earlier iter-v2 evaluation report; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_content.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_final_check.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_probe.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_top5.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_top50_dist.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g16_top5_v2.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g42_citations.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g42_detail.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_g42_g48_top5.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\_quick_check.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\ai_evals_final_report.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\analyze_f01_eval.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\backfill_clause_id.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\compare_v5_f01.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\compare_v6_all.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\compare_v7_final.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\count_device_questions.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\diag_citations.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\diag_device_boost.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\diag_g16.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\diag_v5_lost.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\qa_static_audit.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_api_probe.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_boostfix_g16.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_eval_stage.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_v5_prompt_render.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_v7_g16.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    },
+    {
+      "path": "experiments\\test_v7boost_g16.py",
+      "reason": "pre-existing iter-v2 experiment/diagnostic; excluded by owner core scope"
+    }
+  ],
+  "pending_git_actions": [
+    "After final independent recheck and explicit execution confirmation: git rm --cached data/medtech.db (keeps local file)",
+    "Stage exactly recommended_include paths; manifest itself included",
+    "Review staged diff and ensure excluded old experiments/reports remain unstaged",
+    "One local commit and optional tag iter-v3-trust-20261217 after owner confirmation; no push"
+  ],
+  "owner_decision": {
+    "date": "2026-12-17",
+    "scope": "core runnable snapshot",
+    "includes": "source/tests/prompts/specs/this-round evidence and required iter-v2 runtime dependencies",
+    "excludes": "28 old experiment scripts and 7 earlier evaluation/static audit artifacts remain local untracked; data/medtech.db untracked after git rm --cached; mock logs/backups ignored",
+    "push": false,
+    "commit_tag": "only after final review and explicit execution confirmation"
+  },
+  "git_status_match": {
+    "status": "passed",
+    "checked_entries": 100,
+    "missing": [],
+    "stale": [],
+    "overlaps": [],
+    "checked_at": "2026-12-17"
+  }
+}

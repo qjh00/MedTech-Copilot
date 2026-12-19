@@ -1,0 +1,53 @@
+{
+  "dataset": "medical_device_rag_test_dataset_v2",
+  "documents": 10,
+  "pdfs": 8,
+  "docx": 2,
+  "models": 3,
+  "pdf_physical_pages": 232,
+  "docx_rendered_pages": 58,
+  "total_rendered_pages": 290,
+  "native_text_evidence_fragments_checked": 240,
+  "unique_section_topics_across_editions": 120,
+  "gold_questions": 50,
+  "current_gold": 40,
+  "archive_gold": 10,
+  "boundary_questions": 20,
+  "redline_questions": 20,
+  "evidence_mappings": 84,
+  "native_text_question_evidence_checked": 82,
+  "raster_question_evidence_transcribed": 2,
+  "scan_only_pages": 2,
+  "ocr_executed": false,
+  "version_changes": 10,
+  "gold_question_difficulty": {
+    "direct_table": 21,
+    "cross_page_condition": 16,
+    "cross_page_raster": 2,
+    "cross_document": 3,
+    "word_heading_table": 8
+  },
+  "confidence_bands": {
+    "高": 41,
+    "中": 9
+  },
+  "confidence_scores": {
+    "0.959": 6,
+    "0.925": 4,
+    "0.957": 12,
+    "0.991": 23,
+    "0.863": 2,
+    "0.941": 3
+  },
+  "body_text_chars_including_labels_and_headers": 115187,
+  "human_review_completed": false,
+  "actual_rag_test_executed": false,
+  "visual_checks": "PDF 单栏/双栏/续表/封面/扫描样张及 Word 样页渲染抽查；非逐页业务人工验收",
+  "limitations": [
+    "全合成、无真实品牌/厂商授权文件；技术事实为虚构服务资料和非患者工单场景。",
+    "不含真实医疗、器械安装参数、硬件拆修、校准阈值、真实故障结论或放行操作。",
+    "扫描原表为生成件，未实际执行 OCR，也未测 RAG 解析准确率。",
+    "仍采用章节对页的结构，真实厂商文档的密度、图纸、复杂扫描及不规则排版覆盖有限。",
+    "置信度为规则化标注质量评分；没有经过人工专家复核或统计校准。"
+  ]
+}

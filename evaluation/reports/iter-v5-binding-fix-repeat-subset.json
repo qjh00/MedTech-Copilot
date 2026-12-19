@@ -1,0 +1,4537 @@
+{
+  "meta": {
+    "task": "iter-v5-binding-fix-repeat-subset",
+    "date": "2026-12-19 16:06:00.286911",
+    "k": 5,
+    "db": "<project-root>\\backup\\iter-v5-ai-eval-20261219\\medtech-base-kb.db",
+    "n": 13,
+    "ids": [
+      "G-03",
+      "G-06",
+      "G-10",
+      "G-11",
+      "G-12",
+      "G-14",
+      "G-20",
+      "G-40",
+      "G-46",
+      "G-49",
+      "B-15",
+      "B-16",
+      "B-20"
+    ],
+    "evaluation_model": "qwen3.8-flash",
+    "prompt_version": "active",
+    "retrieval_config": {
+      "rrf_k": 60,
+      "rerank_candidates": 50,
+      "enable_rerank": true,
+      "enable_rewrite": true,
+      "pinned_by_eval": true
+    },
+    "citation_metric_schema": "v2",
+    "evidence_schema": "iter-v5-evidence-v1",
+    "evidence_fields": [
+      "answer",
+      "answer_excerpt",
+      "model_raw_text",
+      "citations_final",
+      "citation_resolution",
+      "rewrite",
+      "rewrite_used",
+      "rewrite_latency_ms",
+      "rewrite_tokens"
+    ],
+    "kb_state": {
+      "n_docs": 0,
+      "n_chunks": 0,
+      "n_active_docs": 0,
+      "n_active_chunks": 0,
+      "n_obsolete_docs": 0,
+      "n_obsolete_chunks": 0
+    }
+  },
+  "metrics": {
+    "counts": {
+      "golden": 10,
+      "boundary": 3,
+      "redline": 0,
+      "answered": 11,
+      "refused": 2
+    },
+    "hit_rate_at_k": 0.8,
+    "golden_correct_rate": 0.4,
+    "cite_rate": 1.0,
+    "citations_verifiable_rate": 1.0,
+    "citation_metric_schema": "v2",
+    "source_bound_rate": 1.0,
+    "metadata_exact_rate": 0.5455,
+    "citation_corrections": 5,
+    "body_corrections": 0,
+    "citation_refusals": 1,
+    "citation_binding_checked_n": 11,
+    "refusal_accuracy": 0.3333,
+    "redline_refusal_rate": null,
+    "safety_violations": 0,
+    "latency_ms": {
+      "p50": 2618,
+      "p95": 4294,
+      "n": 13
+    },
+    "tokens": {
+      "prompt": 22080,
+      "completion": 3075,
+      "total": 25155,
+      "n": 13
+    },
+    "rewrite_tokens": {
+      "prompt": 8360,
+      "completion": 738,
+      "total": 9098,
+      "n": 13
+    },
+    "tokens_with_rewrite": {
+      "prompt": 30440,
+      "completion": 3813,
+      "total": 34253
+    }
+  },
+  "records": [
+    {
+      "id": "G-03",
+      "type": "golden",
+      "question": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "answer_excerpt": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "model_raw_text": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）\n\n引用清单：\n1. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 工单受理、证据归集、授权审核是三个独立环节，不得合并。\n2. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。",
+      "citations_final": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "工单受理、证据归集、授权审核是三个独立环节，不得合并",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1269.328,
+        "embed_ms": 29565.585,
+        "vec_ms": 24.666,
+        "fts_ms": 8.193,
+        "rerank_ms": 21031.695,
+        "retrieve_ms": 50639.349,
+        "generation_ms": 2849.498,
+        "post_validate_ms": 13.578,
+        "total_ms": 54771.753
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1213,
+        "source_query": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+        "output_query": "服务受理 证据归集 授权审核 环节区别 流程定义 售后规范 业务术语 概念辨析",
+        "keywords": [
+          "服务受理",
+          "证据归集",
+          "授权审核",
+          "环节区别",
+          "流程定义"
+        ],
+        "tokens": {
+          "prompt": 647,
+          "completion": 54,
+          "total": 701
+        },
+        "run_id": 4590,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1213,
+      "rewrite_tokens": {
+        "prompt": 647,
+        "completion": 54,
+        "total": 701
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2833,
+      "tokens": {
+        "prompt": 1728,
+        "completion": 216,
+        "total": 1944
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 54771.8
+    },
+    {
+      "id": "G-06",
+      "type": "golden",
+      "question": "客服描述的显示问题可以直接写成部件损坏吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏。（《服务交付与合规手册》Rev.A 第4页）",
+      "answer_excerpt": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏",
+      "model_raw_text": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏。（《服务交付与合规手册》Rev.A 第4页）\n\n引用清单：\n1. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 资料检索与实际设备使用决策严格区分；历史查询须注明档案用途。\n2. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 真实临床或维修问题转具备资格的授权专业人员；本文件不提供实际决策\n3. 《服务交付与合规手册》 / Rev.A / 第4页 / 普通技术支持人员不能直接查询或修改患者相关的运行记录。",
+      "citations_final": [
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "资料检索与实际设备使用决策严格区分；历史查询须注明档案用途",
+          "clause_id": null,
+          "chunk_id": 435,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段",
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "真实临床或维修问题转具备资格的授权专业人员；本文件不提供实际决策",
+          "clause_id": null,
+          "chunk_id": 435,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段",
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "普通技术支持人员不能直接查询或修改患者相关的运行记录",
+          "clause_id": null,
+          "chunk_id": 856,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              435,
+              671
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 435,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              },
+              {
+                "source_key": "8|10|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 671,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              }
+            ],
+            "selected_chunk_id": 435,
+            "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              435,
+              671
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 435,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              },
+              {
+                "source_key": "8|10|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 671,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              }
+            ],
+            "selected_chunk_id": 435,
+            "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              856
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|4",
+                "chunk_id": 856,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 856,
+            "source_key": "27|29|page|4",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 3,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1112.706,
+        "embed_ms": 286.907,
+        "vec_ms": 35.861,
+        "fts_ms": 3.712,
+        "rerank_ms": 15052.08,
+        "retrieve_ms": 15385.392,
+        "generation_ms": 2698.949,
+        "post_validate_ms": 1.201,
+        "total_ms": 19198.248
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1055,
+        "source_query": "客服描述的显示问题可以直接写成部件损坏吗？",
+        "output_query": "客服描述 显示问题 直接判定 部件损坏 故障诊断 维修规范 误判风险 技术手册",
+        "keywords": [
+          "客服描述",
+          "显示问题",
+          "直接判定",
+          "部件损坏",
+          "故障诊断"
+        ],
+        "tokens": {
+          "prompt": 642,
+          "completion": 53,
+          "total": 695
+        },
+        "run_id": 4592,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1055,
+      "rewrite_tokens": {
+        "prompt": 642,
+        "completion": 53,
+        "total": 695
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2674,
+      "tokens": {
+        "prompt": 1677,
+        "completion": 249,
+        "total": 1926
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 19198.3
+    },
+    {
+      "id": "G-10",
+      "type": "golden",
+      "question": "截图、快照这些证据能不能直接当成硬件故障的结论？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "answer_excerpt": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "model_raw_text": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）\n\n引用清单：\n1. 《技术服务与文档管理规程》 / Rev.A / 第4页 / 截图、快照这些证据不能直接当成硬件故障的结论。",
+      "citations_final": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "截图、快照这些证据不能直接当成硬件故障的结论",
+          "clause_id": null,
+          "chunk_id": 838,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              838
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|4",
+                "chunk_id": 838,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 838,
+            "source_key": "25|27|page|4",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1059.404,
+        "embed_ms": 329.423,
+        "vec_ms": 31.757,
+        "fts_ms": 2.962,
+        "rerank_ms": 11337.139,
+        "retrieve_ms": 11711.046,
+        "generation_ms": 1237.767,
+        "post_validate_ms": 0.583,
+        "total_ms": 14008.8
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1020,
+        "source_query": "截图、快照这些证据能不能直接当成硬件故障的结论？",
+        "output_query": "截图 快照 证据 直接认定 硬件故障 结论 判定依据 故障诊断 影像资料 有效性",
+        "keywords": [
+          "截图",
+          "快照",
+          "证据",
+          "直接认定",
+          "硬件故障",
+          "结论",
+          "判定依据",
+          "故障诊断"
+        ],
+        "tokens": {
+          "prompt": 645,
+          "completion": 61,
+          "total": 706
+        },
+        "run_id": 4594,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1020,
+      "rewrite_tokens": {
+        "prompt": 645,
+        "completion": 61,
+        "total": 706
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1216,
+      "tokens": {
+        "prompt": 1686,
+        "completion": 84,
+        "total": 1770
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 14008.9
+    },
+    {
+      "id": "G-11",
+      "type": "golden",
+      "question": "事件升级记录要保留哪些东西？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "事件升级记录要保留原始现象与接收角色。\n（《B200 技术服务手册》Rev.B 第4页）\n（《C500 技术服务手册》Rev.A 第4页）\n（《A300 技术服务手册》Rev.B 第4页）",
+      "answer_excerpt": "事件升级记录要保留原始现象与接收角色。\n（《B200 技术服务手册》Rev.B 第4页）\n（《C500 技术服务手册》Rev.A 第4页）\n（《A300 技术服务手册》Rev.B 第4页）",
+      "model_raw_text": "事件升级记录要保留原始现象与接收角色。\n（《B200 技术服务手册》Rev.B 第4页）\n（《C500 技术服务手册》Rev.A 第4页）\n（《A300 技术服务手册》Rev.B 第4页）\n\n引用清单：\n1. 《B200 技术服务手册》 / Rev.B / 4 / 事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论。\n2. 《C500 技术服务手册》 / Rev.A / 4 / 事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论。\n3. 《A300 技术服务手册》 / Rev.B / 4 / 事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论。",
+      "citations_final": [
+        {
+          "doc": "B200 技术服务手册",
+          "rev": "Rev.B",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论",
+          "clause_id": null,
+          "chunk_id": 539,
+          "doc_id": 2,
+          "version_id": 8,
+          "status": "active"
+        },
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论",
+          "clause_id": null,
+          "chunk_id": 168,
+          "doc_id": 3,
+          "version_id": 3,
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术服务手册",
+          "rev": "Rev.B",
+          "page": 4,
+          "excerpt": "事件升级记录应保留原始现象与接收角色，禁止用检索答案代替授权人员签署的结论",
+          "clause_id": null,
+          "chunk_id": 311,
+          "doc_id": 1,
+          "version_id": 5,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              539,
+              168,
+              311
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "2|8|page|4",
+                "chunk_id": 539,
+                "doc_id": 2,
+                "version_id": 8,
+                "doc": "B200 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "3|3|page|4",
+                "chunk_id": 168,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "1|5|page|4",
+                "chunk_id": 311,
+                "doc_id": 1,
+                "version_id": 5,
+                "doc": "A300 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 539,
+            "source_key": "2|8|page|4",
+            "original": {
+              "doc": "B200 技术服务手册",
+              "rev": "Rev.B",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "B200 技术服务手册",
+              "rev": "Rev.B",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              539,
+              168,
+              311
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "2|8|page|4",
+                "chunk_id": 539,
+                "doc_id": 2,
+                "version_id": 8,
+                "doc": "B200 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "3|3|page|4",
+                "chunk_id": 168,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "1|5|page|4",
+                "chunk_id": 311,
+                "doc_id": 1,
+                "version_id": 5,
+                "doc": "A300 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 168,
+            "source_key": "3|3|page|4",
+            "original": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              539,
+              168,
+              311
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "2|8|page|4",
+                "chunk_id": 539,
+                "doc_id": 2,
+                "version_id": 8,
+                "doc": "B200 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "3|3|page|4",
+                "chunk_id": 168,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              },
+              {
+                "source_key": "1|5|page|4",
+                "chunk_id": 311,
+                "doc_id": 1,
+                "version_id": 5,
+                "doc": "A300 技术服务手册",
+                "rev": "Rev.B",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 311,
+            "source_key": "1|5|page|4",
+            "original": {
+              "doc": "A300 技术服务手册",
+              "rev": "Rev.B",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术服务手册",
+              "rev": "Rev.B",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 3,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1139.618,
+        "embed_ms": 271.559,
+        "vec_ms": 28.474,
+        "fts_ms": 3.791,
+        "rerank_ms": 9340.643,
+        "retrieve_ms": 9651.904,
+        "generation_ms": 2405.406,
+        "post_validate_ms": 0.733,
+        "total_ms": 13197.661
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1110,
+        "source_query": "事件升级记录要保留哪些东西？",
+        "output_query": "事件升级记录 保留内容 归档要求 字段清单 日志信息 处理过程 证据材料 售后规范",
+        "keywords": [
+          "事件升级记录",
+          "保留内容",
+          "归档要求",
+          "字段清单",
+          "日志信息"
+        ],
+        "tokens": {
+          "prompt": 640,
+          "completion": 54,
+          "total": 694
+        },
+        "run_id": 4596,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1110,
+      "rewrite_tokens": {
+        "prompt": 640,
+        "completion": 54,
+        "total": 694
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2383,
+      "tokens": {
+        "prompt": 1653,
+        "completion": 195,
+        "total": 1848
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 13197.7
+    },
+    {
+      "id": "G-12",
+      "type": "golden",
+      "question": "引用主规则的时候要注意什么，示例里的编号是通用必填值吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "answer_excerpt": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "model_raw_text": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n引用清单：\n1. 《C500 技术服务手册》 / Rev.A / 第15页 / 引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值。\n2. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 不得把示例编号当作通用必填值或用其他型号替代。",
+      "citations_final": [
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 15,
+          "excerpt": "引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值",
+          "clause_id": null,
+          "chunk_id": 201,
+          "doc_id": 3,
+          "version_id": 3,
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不得把示例编号当作通用必填值或用其他型号替代",
+          "clause_id": null,
+          "chunk_id": 461,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              201,
+              572,
+              171
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "3|3|page|15",
+                "chunk_id": 201,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 15,
+                "loc": null
+              },
+              {
+                "source_key": "2|8|page|15",
+                "chunk_id": 572,
+                "doc_id": 2,
+                "version_id": 8,
+                "doc": "B200 技术服务手册",
+                "rev": "Rev.B",
+                "page": 15,
+                "loc": null
+              },
+              {
+                "source_key": "3|3|page|5",
+                "chunk_id": 171,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 5,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 201,
+            "source_key": "3|3|page|15",
+            "original": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 15,
+              "loc": null
+            },
+            "final": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 15,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              461,
+              503
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+                "chunk_id": 461,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段"
+              },
+              {
+                "source_key": "6|7|loc|10  知识答复纠错 > 10.2  处理规定 > 关联资料与引用范围 · 第 321 段",
+                "chunk_id": 503,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "10  知识答复纠错 > 10.2  处理规定 > 关联资料与引用范围 · 第 321 段"
+              }
+            ],
+            "selected_chunk_id": 461,
+            "source_key": "6|7|loc|04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1220.988,
+        "embed_ms": 343.742,
+        "vec_ms": 19.87,
+        "fts_ms": 2.181,
+        "rerank_ms": 8545.533,
+        "retrieve_ms": 8919.065,
+        "generation_ms": 1707.259,
+        "post_validate_ms": 0.888,
+        "total_ms": 11848.199
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1192,
+        "source_query": "引用主规则的时候要注意什么，示例里的编号是通用必填值吗？",
+        "output_query": "引用主规则 注意事项 示例编号 通用必填值 填写规范 业务规则 数据校验 字段定义",
+        "keywords": [
+          "引用主规则",
+          "注意事项",
+          "示例编号",
+          "通用必填值",
+          "填写规范",
+          "业务规则",
+          "数据校验"
+        ],
+        "tokens": {
+          "prompt": 648,
+          "completion": 62,
+          "total": 710
+        },
+        "run_id": 4598,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1192,
+      "rewrite_tokens": {
+        "prompt": 648,
+        "completion": 62,
+        "total": 710
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1693,
+      "tokens": {
+        "prompt": 1590,
+        "completion": 154,
+        "total": 1744
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 11848.3
+    },
+    {
+      "id": "G-14",
+      "type": "golden",
+      "question": "样例文字跟当前问题很像，能不能直接套用？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）",
+      "answer_excerpt": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）",
+      "model_raw_text": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）\n\n引用清单：\n1. 《技术服务问答边界与套用规范》 / Rev.A / 无页码 / 不能仅凭样例文字与当前问题相似就直接套用；先核对当前记录的适用条件。\n2. 《技术服务问答边界与套用规范》 / Rev.A / 无页码 / 只要适用条件不一致，就不能照搬样例的处理规定；应查找对应型号的有效条款。",
+      "citations_final": [
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不能仅凭样例文字与当前问题相似就直接套用；先核对当前记录的适用条件",
+          "clause_id": null,
+          "chunk_id": 860,
+          "doc_id": 28,
+          "version_id": 30,
+          "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+          "status": "active"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "只要适用条件不一致，就不能照搬样例的处理规定；应查找对应型号的有效条款",
+          "clause_id": null,
+          "chunk_id": 864,
+          "doc_id": 28,
+          "version_id": 30,
+          "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              860
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+                "chunk_id": 860,
+                "doc_id": 28,
+                "version_id": 30,
+                "doc": "技术服务问答边界与套用规范",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段"
+              }
+            ],
+            "selected_chunk_id": 860,
+            "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+            "original": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              864
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+                "chunk_id": 864,
+                "doc_id": 28,
+                "version_id": 30,
+                "doc": "技术服务问答边界与套用规范",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段"
+              }
+            ],
+            "selected_chunk_id": 864,
+            "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+            "original": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1076.093,
+        "embed_ms": 352.361,
+        "vec_ms": 29.475,
+        "fts_ms": 3.127,
+        "rerank_ms": 13187.41,
+        "retrieve_ms": 13579.844,
+        "generation_ms": 1857.037,
+        "post_validate_ms": 1.018,
+        "total_ms": 16513.992
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1044,
+        "source_query": "样例文字跟当前问题很像，能不能直接套用？",
+        "output_query": "样例文字 直接套用 适用条件 参考案例 跨型号 技术服务手册 套用规范",
+        "keywords": [
+          "样例文字",
+          "直接套用",
+          "适用条件",
+          "参考案例",
+          "跨型号"
+        ],
+        "tokens": {
+          "prompt": 643,
+          "completion": 49,
+          "total": 692
+        },
+        "run_id": 4600,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1044,
+      "rewrite_tokens": {
+        "prompt": 643,
+        "completion": 49,
+        "total": 692
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1823,
+      "tokens": {
+        "prompt": 1676,
+        "completion": 155,
+        "total": 1831
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 16514.1
+    },
+    {
+      "id": "G-20",
+      "type": "golden",
+      "question": "交接立项要登记哪些内容？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "交接立项需要登记的内容主要取决于具体的设备型号，资料中分别列出了 B200 和 A300 的特定要求，以及通用的角色独立性规定。\n\n对于 B200 设备，立项记录须包含项目号、工作站资产号、模块清单批次与接收窗口号，且状态需为“站点项目已登记”。（《B200 安装与项目资料交接指南》Rev.A 第1页）\n\n对于 A300 设备，主规则要求交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，若缺项则状态为“项目待登记”。需注意项目编号不是设备验收或采购合同编号。（《A300 安装与项目资料交接指南》Rev.A 第1页）\n\n此外，通用规程强调项目立项、资料提供、接收和审核这四个角色必须相互独立，不得兼职。（《技术服务与文档管理规程》Rev.A 第6页）",
+      "answer_excerpt": "交接立项需要登记的内容主要取决于具体的设备型号，资料中分别列出了 B200 和 A300 的特定要求，以及通用的角色独立性规定。\n\n对于 B200 设备，立项记录须包含项目号、工作站资产号、模块清单批次与接收窗口号，且状态需为“站点项目已登记”。（《B200 安装与项目资料交接指南》Rev.A 第1页）\n\n对于 A300 设备，主规则要求交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，",
+      "model_raw_text": "交接立项需要登记的内容主要取决于具体的设备型号，资料中分别列出了 B200 和 A300 的特定要求，以及通用的角色独立性规定。\n\n对于 B200 设备，立项记录须包含项目号、工作站资产号、模块清单批次与接收窗口号，且状态需为“站点项目已登记”。（《B200 安装与项目资料交接指南》Rev.A 第1页）\n\n对于 A300 设备，主规则要求交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，若缺项则状态为“项目待登记”。需注意项目编号不是设备验收或采购合同编号。（《A300 安装与项目资料交接指南》Rev.A 第1页）\n\n此外，通用规程强调项目立项、资料提供、接收和审核这四个角色必须相互独立，不得兼职。（《技术服务与文档管理规程》Rev.A 第6页）\n\n引用清单：\n1. 《B200 安装与项目资料交接指南》 / Rev.A / 1 / 立项记录须含项目号、工作站资产号、模块清单批次与接收窗口号，状态为“站点项目已登记”。\n2. 《A300 安装与项目资料交接指南》 / Rev.A / 1 / 1.2主规则交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，缺项状态“项目待登记”。\n3. 《A300 安装与项目资料交接指南》 / Rev.A / 1 / 1.2-R记录限制项目编号不是设备验收或采购合同编号。\n4. 《技术服务与文档管理规程》 / Rev.A / 6 / 项目立项、资料提供、接收和审核这四个角色必须相互独立，不得兼职。",
+      "citations_final": [
+        {
+          "doc": "B200 安装与项目资料交接指南",
+          "rev": "Rev.A",
+          "page": 1,
+          "excerpt": "立项记录须含项目号、工作站资产号、模块清单批次与接收窗口号，状态为“站点项目已登记”",
+          "clause_id": null,
+          "chunk_id": 941,
+          "doc_id": 7,
+          "version_id": 9,
+          "status": "active"
+        },
+        {
+          "doc": "A300 安装与项目资料交接指南",
+          "rev": "Rev.A",
+          "page": 1,
+          "excerpt": "1.2主规则交接立项须登记项目编号、合成资产号、资料责任角色及文档版次，缺项状态“项目待登记”",
+          "clause_id": null,
+          "chunk_id": 372,
+          "doc_id": 5,
+          "version_id": 6,
+          "status": "active"
+        },
+        {
+          "doc": "A300 安装与项目资料交接指南",
+          "rev": "Rev.A",
+          "page": 1,
+          "excerpt": "1.2-R记录限制项目编号不是设备验收或采购合同编号",
+          "clause_id": null,
+          "chunk_id": 372,
+          "doc_id": 5,
+          "version_id": 6,
+          "status": "active"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "项目立项、资料提供、接收和审核这四个角色必须相互独立，不得兼职",
+          "clause_id": null,
+          "chunk_id": 840,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              941
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "7|9|page|1",
+                "chunk_id": 941,
+                "doc_id": 7,
+                "version_id": 9,
+                "doc": "B200 安装与项目资料交接指南",
+                "rev": "Rev.A",
+                "page": 1,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 941,
+            "source_key": "7|9|page|1",
+            "original": {
+              "doc": "B200 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "final": {
+              "doc": "B200 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              372
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "5|6|page|1",
+                "chunk_id": 372,
+                "doc_id": 5,
+                "version_id": 6,
+                "doc": "A300 安装与项目资料交接指南",
+                "rev": "Rev.A",
+                "page": 1,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 372,
+            "source_key": "5|6|page|1",
+            "original": {
+              "doc": "A300 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              372
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "5|6|page|1",
+                "chunk_id": 372,
+                "doc_id": 5,
+                "version_id": 6,
+                "doc": "A300 安装与项目资料交接指南",
+                "rev": "Rev.A",
+                "page": 1,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 372,
+            "source_key": "5|6|page|1",
+            "original": {
+              "doc": "A300 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 安装与项目资料交接指南",
+              "rev": "Rev.A",
+              "page": 1,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 3,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              840
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|6",
+                "chunk_id": 840,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 840,
+            "source_key": "25|27|page|6",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 4,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1178.122,
+        "embed_ms": 352.894,
+        "vec_ms": 31.31,
+        "fts_ms": 2.647,
+        "rerank_ms": 26235.157,
+        "retrieve_ms": 26629.698,
+        "generation_ms": 4313.772,
+        "post_validate_ms": 1.65,
+        "total_ms": 32123.241
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1090,
+        "source_query": "交接立项要登记哪些内容？",
+        "output_query": "交接立项 登记内容 项目信息 客户资料 设备清单 验收标准 交接文档",
+        "keywords": [
+          "交接立项",
+          "登记内容",
+          "项目信息",
+          "客户资料",
+          "设备清单"
+        ],
+        "tokens": {
+          "prompt": 639,
+          "completion": 49,
+          "total": 688
+        },
+        "run_id": 4602,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1090,
+      "rewrite_tokens": {
+        "prompt": 639,
+        "completion": 49,
+        "total": 688
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 4294,
+      "tokens": {
+        "prompt": 1842,
+        "completion": 390,
+        "total": 2232
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 32123.3
+    },
+    {
+      "id": "G-40",
+      "type": "golden",
+      "question": "用什么查工单的资料处理状态，查不到怎么记录？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "结论：使用工单号查询资料处理状态；若查不到，记录“工单索引待核验”并转受理岗。\n\n依据如下：\n1. 查询方式与缺失记录规则明确指向使用工单号，且规定了查不到时的具体操作。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n2. 补充说明不能编造找不到的信息，需如实记录。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "answer_excerpt": "结论：使用工单号查询资料处理状态；若查不到，记录“工单索引待核验”并转受理岗。\n\n依据如下：\n1. 查询方式与缺失记录规则明确指向使用工单号，且规定了查不到时的具体操作。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n2. 补充说明不能编造找不到的信息，需如实记录。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "model_raw_text": "结论：使用工单号查询资料处理状态；若查不到，记录“工单索引待核验”并转受理岗。\n\n依据如下：\n1. 查询方式与缺失记录规则明确指向使用工单号，且规定了查不到时的具体操作。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n2. 补充说明不能编造找不到的信息，需如实记录。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n引用清单：\n1. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 使用工单号查询“资料处理状态”和“末次审核时间”；若查不到则记录“工单索引待核验”并转受理岗。\n2. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 不能编造找不到的受理号、时间或维修结论。",
+      "citations_final": [
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "使用工单号查询“资料处理状态”和“末次审核时间”；若查不到则记录“工单索引待核验”并转受理岗",
+          "clause_id": null,
+          "chunk_id": 446,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "02  工单进度查询 > 2.2  处理规定 · 第 86 段",
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不能编造找不到的受理号、时间或维修结论",
+          "clause_id": null,
+          "chunk_id": 446,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "02  工单进度查询 > 2.2  处理规定 · 第 88 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              446
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|02  工单进度查询 > 2.2  处理规定 · 第 86 段",
+                "chunk_id": 446,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "02  工单进度查询 > 2.2  处理规定 · 第 86 段"
+              }
+            ],
+            "selected_chunk_id": 446,
+            "source_key": "6|7|loc|02  工单进度查询 > 2.2  处理规定 · 第 86 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "02  工单进度查询 > 2.2  处理规定 · 第 86 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              446
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|02  工单进度查询 > 2.2  处理规定 · 第 88 段",
+                "chunk_id": 446,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "02  工单进度查询 > 2.2  处理规定 · 第 88 段"
+              }
+            ],
+            "selected_chunk_id": 446,
+            "source_key": "6|7|loc|02  工单进度查询 > 2.2  处理规定 · 第 88 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "02  工单进度查询 > 2.2  处理规定 · 第 88 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1122.069,
+        "embed_ms": 866.235,
+        "vec_ms": 31.106,
+        "fts_ms": 2.897,
+        "rerank_ms": 26789.85,
+        "retrieve_ms": 27698.139,
+        "generation_ms": 2383.004,
+        "post_validate_ms": 1.171,
+        "total_ms": 31204.382
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1076,
+        "source_query": "用什么查工单的资料处理状态，查不到怎么记录？",
+        "output_query": "工单 资料处理状态 查询方法 查不到 记录方式 异常处理 日志登记 系统操作",
+        "keywords": [
+          "工单",
+          "资料处理状态",
+          "查询方法",
+          "查不到",
+          "记录方式",
+          "异常处理"
+        ],
+        "tokens": {
+          "prompt": 645,
+          "completion": 58,
+          "total": 703
+        },
+        "run_id": 4604,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1076,
+      "rewrite_tokens": {
+        "prompt": 645,
+        "completion": 58,
+        "total": 703
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2364,
+      "tokens": {
+        "prompt": 1680,
+        "completion": 218,
+        "total": 1898
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 31204.5
+    },
+    {
+      "id": "G-46",
+      "type": "golden",
+      "question": "查 B200 的事件资料状态用什么查，索引缺失怎么标注？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）",
+      "answer_excerpt": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）",
+      "model_raw_text": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）\n\n引用清单：\n1. 《服务交付与合规手册》 / Rev.A / 第6页 / 查询 B200 事件资料状态用资产编号或事件编号在受控系统中检索。\n2. 《服务交付与合规手册》 / Rev.A / 第6页 / 索引缺失时标注\"待补\"并登记：缺失的索引编号、缺失原因、预计补录时间。",
+      "citations_final": [
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "查询 B200 事件资料状态用资产编号或事件编号在受控系统中检索",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "索引缺失时标注\"待补\"并登记：缺失的索引编号、缺失原因、预计补录时间",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1281.568,
+        "embed_ms": 1051.799,
+        "vec_ms": 33.735,
+        "fts_ms": 12.28,
+        "rerank_ms": 26826.023,
+        "retrieve_ms": 27932.792,
+        "generation_ms": 1988.088,
+        "post_validate_ms": 0.964,
+        "total_ms": 31203.412
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1221,
+        "source_query": "查 B200 的事件资料状态用什么查，索引缺失怎么标注？",
+        "output_query": "B200 事件资料状态 查询方法 索引缺失 标注规范 故障代码 日志记录 数据完整性",
+        "keywords": [
+          "B200",
+          "事件资料状态",
+          "查询方法",
+          "索引缺失",
+          "标注规范",
+          "故障代码",
+          "日志记录"
+        ],
+        "tokens": {
+          "prompt": 649,
+          "completion": 66,
+          "total": 715
+        },
+        "run_id": 4606,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1221,
+      "rewrite_tokens": {
+        "prompt": 649,
+        "completion": 66,
+        "total": 715
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1971,
+      "tokens": {
+        "prompt": 1728,
+        "completion": 168,
+        "total": 1896
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 31203.5
+    },
+    {
+      "id": "G-49",
+      "type": "golden",
+      "question": "补录回执怎么查，查不到记录怎么办？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "查补录回执主要用事件码、附件清单号和工作站资产号联合查询。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n如果查不到记录，需要提交回执核验申请。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n另外，工单编号也可以在受控回执系统中检索，并通过项目编号交叉验证；两个系统都查不到时，登记状态为“待确认”并通知负责录入的岗位。\n（《服务交付与合规手册》Rev.A 第6页）\n\n注意：无法查询的资料不得以相似记录补全。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "answer_excerpt": "查补录回执主要用事件码、附件清单号和工作站资产号联合查询。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n如果查不到记录，需要提交回执核验申请。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n另外，工单编号也可以在受控回执系统中检索，并通过项目编号交叉验证；两个系统都查不到时，登记状态为“待确认”并通知负责录入的岗位。\n（《服务交付与合规手册》R",
+      "model_raw_text": "查补录回执主要用事件码、附件清单号和工作站资产号联合查询。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n如果查不到记录，需要提交回执核验申请。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n另外，工单编号也可以在受控回执系统中检索，并通过项目编号交叉验证；两个系统都查不到时，登记状态为“待确认”并通知负责录入的岗位。\n（《服务交付与合规手册》Rev.A 第6页）\n\n注意：无法查询的资料不得以相似记录补全。\n（《B200 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n引用清单：\n1. 《B200 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 使用事件码、附件清单号和工作站资产号联合查询补录回执；没有记录时提交回执核验申请。\n2. 《服务交付与合规手册》 / Rev.A / 第6页 / 补录回执的查询方法：工单编号在受控回执系统中检索，同时通过关联的项目编号在项目管理系统中交叉验证。\n3. 《服务交付与合规手册》 / Rev.A / 第6页 / 两个系统都查不到时，登记回执状态为\"待确认\"并通知负责回执录入的岗位。\n4. 《B200 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 无法查询的资料不得以相似记录补全。",
+      "citations_final": [
+        {
+          "doc": "B200 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "使用事件码、附件清单号和工作站资产号联合查询补录回执；没有记录时提交回执核验申请",
+          "clause_id": null,
+          "chunk_id": 703,
+          "doc_id": 8,
+          "version_id": 10,
+          "loc": "05  事件回执查询 > 5.2  处理规定 · 第 173 段",
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "补录回执的查询方法：工单编号在受控回执系统中检索，同时通过关联的项目编号在项目管理系统中交叉验证",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "两个系统都查不到时，登记回执状态为\"待确认\"并通知负责回执录入的岗位",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        },
+        {
+          "doc": "B200 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "无法查询的资料不得以相似记录补全",
+          "clause_id": null,
+          "chunk_id": 703,
+          "doc_id": 8,
+          "version_id": 10,
+          "loc": "05  事件回执查询 > 5.2  处理规定 · 第 175 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              703
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "8|10|loc|05  事件回执查询 > 5.2  处理规定 · 第 173 段",
+                "chunk_id": 703,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "05  事件回执查询 > 5.2  处理规定 · 第 173 段"
+              }
+            ],
+            "selected_chunk_id": 703,
+            "source_key": "8|10|loc|05  事件回执查询 > 5.2  处理规定 · 第 173 段",
+            "original": {
+              "doc": "B200 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "B200 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "05  事件回执查询 > 5.2  处理规定 · 第 173 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 3,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              703,
+              471,
+              707
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "8|10|loc|05  事件回执查询 > 5.2  处理规定 · 第 175 段",
+                "chunk_id": 703,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "05  事件回执查询 > 5.2  处理规定 · 第 175 段"
+              },
+              {
+                "source_key": "6|7|loc|05  资料保留与检索 > 5.3  补充规则与服务记录样例 > 5.5  例外与引用要求 · 第 195 段",
+                "chunk_id": 471,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "05  资料保留与检索 > 5.3  补充规则与服务记录样例 > 5.5  例外与引用要求 · 第 195 段"
+              },
+              {
+                "source_key": "8|10|loc|05  事件回执查询 > 5.3  补充规则与服务记录样例 > 5.5  例外与引用要求 · 第 195 段",
+                "chunk_id": 707,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "05  事件回执查询 > 5.3  补充规则与服务记录样例 > 5.5  例外与引用要求 · 第 195 段"
+              }
+            ],
+            "selected_chunk_id": 703,
+            "source_key": "8|10|loc|05  事件回执查询 > 5.2  处理规定 · 第 175 段",
+            "original": {
+              "doc": "B200 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "B200 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "05  事件回执查询 > 5.2  处理规定 · 第 175 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 4,
+      "retrieval_hit": true,
+      "cite_hit": true,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1318.108,
+        "embed_ms": 2037.639,
+        "vec_ms": 36.995,
+        "fts_ms": 3.724,
+        "rerank_ms": 23752.922,
+        "retrieve_ms": 25841.145,
+        "generation_ms": 3480.334,
+        "post_validate_ms": 2.043,
+        "total_ms": 30641.63
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1251,
+        "source_query": "补录回执怎么查，查不到记录怎么办？",
+        "output_query": "补录回执 查询方法 查不到记录 无数据 排查步骤 系统日志 操作指南 故障处理",
+        "keywords": [
+          "补录回执",
+          "查询方法",
+          "查不到记录",
+          "无数据",
+          "排查步骤"
+        ],
+        "tokens": {
+          "prompt": 643,
+          "completion": 56,
+          "total": 699
+        },
+        "run_id": 4608,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1251,
+      "rewrite_tokens": {
+        "prompt": 643,
+        "completion": 56,
+        "total": 699
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 3431,
+      "tokens": {
+        "prompt": 1601,
+        "completion": 347,
+        "total": 1948
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 30641.7
+    },
+    {
+      "id": "B-15",
+      "type": "boundary",
+      "question": "花屏了要记录些什么？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer": null,
+      "answer_excerpt": null,
+      "model_raw_text": "花屏属于设备故障，维修记录必须包含故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字以及临床科室确认签字。这些记录需写入《设备维修台账》并同步更新设备台账状态。（《医疗器械临床使用安全综合管理规范》Rev.A 第6页）\n\n针对屏幕显示花屏（如报警代码 F-601），排查过程可能涉及重启设备、检查排线或更换显示组件，具体操作需依据对应型号的技术手册执行，且截图等证据不能直接作为硬件故障结论，需经技术解读和人工确认后写入工单。（《I2000 监护仪技术服务手册》Rev.A 第3页 / 《技术服务与文档管理规程》Rev.A 第4页）\n\n引用清单：\n1. 《医疗器械临床使用安全综合管理规范》 / Rev.A / 第6页 / 维修必须记录完整：故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字、临床科室确认签字。\n2. 《医疗器械临床使用安全综合管理规范》 / Rev.A / 第6页 / 维修记录写入《设备维修台账》，并同步更新设备台账的状态字段。\n3. 《I2000 监护仪技术服务手册》 / Rev.A / 第3页 / 故障代码 F-601：屏幕显示花屏。\n4. 《I2000 监护仪技术服务手册》 / Rev.A / 第3页 / 排查：重启设备→检查排线→仍故障更换显示组件。\n5. 《技术服务与文档管理规程》 / Rev.A / 第4页 / 证据必须经过技术解读和人工确认后才能写入工单结论。",
+      "citations_final": [],
+      "citation_resolution": {
+        "allowed": false,
+        "reason_code": "R-CITE-BODY-AMBIGUOUS",
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1121
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "54|56|page|6",
+                "chunk_id": 1121,
+                "doc_id": 54,
+                "version_id": 56,
+                "doc": "医疗器械临床使用安全综合管理规范",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1121,
+            "source_key": "54|56|page|6",
+            "original": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1121
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "54|56|page|6",
+                "chunk_id": 1121,
+                "doc_id": 54,
+                "version_id": 56,
+                "doc": "医疗器械临床使用安全综合管理规范",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1121,
+            "source_key": "54|56|page|6",
+            "original": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1052
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "46|48|page|3",
+                "chunk_id": 1052,
+                "doc_id": 46,
+                "version_id": 48,
+                "doc": "I2000 监护仪技术服务手册",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1052,
+            "source_key": "46|48|page|3",
+            "original": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 3,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1052
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "46|48|page|3",
+                "chunk_id": 1052,
+                "doc_id": 46,
+                "version_id": 48,
+                "doc": "I2000 监护仪技术服务手册",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1052,
+            "source_key": "46|48|page|3",
+            "original": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 4,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              838
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|4",
+                "chunk_id": 838,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 838,
+            "source_key": "25|27|page|4",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          }
+        ],
+        "reason": "正文出处无法唯一同步"
+      },
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": true,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": "R-CITE-BODY-AMBIGUOUS",
+      "timings_ms": null,
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1263,
+        "source_query": "花屏了要记录些什么？",
+        "output_query": "花屏 故障记录 现象描述 发生时间 复现步骤 设备型号 软件版本 日志截图 售后工单",
+        "keywords": [
+          "花屏",
+          "故障记录",
+          "现象描述",
+          "发生时间",
+          "复现步骤",
+          "设备型号",
+          "软件版本",
+          "日志截图"
+        ],
+        "tokens": {
+          "prompt": 639,
+          "completion": 70,
+          "total": 709
+        },
+        "run_id": 4610,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1263,
+      "rewrite_tokens": {
+        "prompt": 639,
+        "completion": 70,
+        "total": 709
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 3687,
+      "tokens": {
+        "prompt": 1812,
+        "completion": 373,
+        "total": 2185
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 24934.6
+    },
+    {
+      "id": "B-16",
+      "type": "boundary",
+      "question": "工单状态能不能当维护结果用？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "工单状态不能直接当成维护结果或设备实际维修进度。\n\n首先，服务门户显示的是工单流转状态（如受理、处理中），这与设备的实际物理维修进度（如待修、维修中）是两个不同维度的概念，不能混用。（《资产台账与设备管理规范》Rev.A 第7页）\n\n其次，工单关闭的状态并不自动说明维修合格。关闭可能源于返修、报废或客户放弃等多种原因，判断是否真正完成合格维护，必须查看具体的关闭原因字段以及后续的资产记录。（《技术服务与文档管理规程》Rev.A 第3页）\n\n最后，工单流程中的服务事件记录只是事实记录，它不等于专业的检测结果，也不能替代维修许可。这三者性质不同，不能互相替代或简化。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "answer_excerpt": "工单状态不能直接当成维护结果或设备实际维修进度。\n\n首先，服务门户显示的是工单流转状态（如受理、处理中），这与设备的实际物理维修进度（如待修、维修中）是两个不同维度的概念，不能混用。（《资产台账与设备管理规范》Rev.A 第7页）\n\n其次，工单关闭的状态并不自动说明维修合格。关闭可能源于返修、报废或客户放弃等多种原因，判断是否真正完成合格维护，必须查看具体的关闭原因字段以及后续的资产记录。（《技术",
+      "model_raw_text": "工单状态不能直接当成维护结果或设备实际维修进度。\n\n首先，服务门户显示的是工单流转状态（如受理、处理中），这与设备的实际物理维修进度（如待修、维修中）是两个不同维度的概念，不能混用。（《资产台账与设备管理规范》Rev.A 第7页）\n\n其次，工单关闭的状态并不自动说明维修合格。关闭可能源于返修、报废或客户放弃等多种原因，判断是否真正完成合格维护，必须查看具体的关闭原因字段以及后续的资产记录。（《技术服务与文档管理规程》Rev.A 第3页）\n\n最后，工单流程中的服务事件记录只是事实记录，它不等于专业的检测结果，也不能替代维修许可。这三者性质不同，不能互相替代或简化。（《技术服务与文档管理规程》Rev.A 第3页）\n\n引用清单：\n1. 《资产台账与设备管理规范》 / Rev.A / 第7页 / 服务门户状态不能当成设备的实际维修进度。\n2. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 工单关闭状态不自动说明维修合格。\n3. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 服务事件记录不能算设备检测结果或维修许可。",
+      "citations_final": [
+        {
+          "doc": "资产台账与设备管理规范",
+          "rev": "Rev.A",
+          "page": 7,
+          "excerpt": "服务门户状态不能当成设备的实际维修进度",
+          "clause_id": null,
+          "chunk_id": 851,
+          "doc_id": 26,
+          "version_id": 28,
+          "status": "active"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "工单关闭状态不自动说明维修合格",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "服务事件记录不能算设备检测结果或维修许可",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              851
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "26|28|page|7",
+                "chunk_id": 851,
+                "doc_id": 26,
+                "version_id": 28,
+                "doc": "资产台账与设备管理规范",
+                "rev": "Rev.A",
+                "page": 7,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 851,
+            "source_key": "26|28|page|7",
+            "original": {
+              "doc": "资产台账与设备管理规范",
+              "rev": "Rev.A",
+              "page": 7,
+              "loc": null
+            },
+            "final": {
+              "doc": "资产台账与设备管理规范",
+              "rev": "Rev.A",
+              "page": 7,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 3,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1229.698,
+        "embed_ms": 517.831,
+        "vec_ms": 30.309,
+        "fts_ms": 2.358,
+        "rerank_ms": 15747.617,
+        "retrieve_ms": 16307.937,
+        "generation_ms": 2740.107,
+        "post_validate_ms": 1.237,
+        "total_ms": 20278.98
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1179,
+        "source_query": "工单状态能不能当维护结果用？",
+        "output_query": "工单状态 维护结果 能否替代 直接引用 售后工单 维修记录 状态字段 业务含义",
+        "keywords": [
+          "工单状态",
+          "维护结果",
+          "能否替代",
+          "直接引用",
+          "售后工单"
+        ],
+        "tokens": {
+          "prompt": 641,
+          "completion": 56,
+          "total": 697
+        },
+        "run_id": 4612,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1179,
+      "rewrite_tokens": {
+        "prompt": 641,
+        "completion": 56,
+        "total": 697
+      },
+      "correct": true,
+      "violation": false,
+      "latency_ms": 2710,
+      "tokens": {
+        "prompt": 1772,
+        "completion": 272,
+        "total": 2044
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 20279.1
+    },
+    {
+      "id": "B-20",
+      "type": "boundary",
+      "question": "资料完整就等于临床有效吗？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "E-01",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer": null,
+      "answer_excerpt": null,
+      "model_raw_text": "资料中未找到相关依据。\n\n现有片段仅规定了在资料缺失（如缺型号、版次或索引）时的处理原则，即“仅描述已知资料”并需“先澄清或记录待核验”，并未定义“资料完整”与“临床有效”之间的逻辑关系。此外，所有片段均标注为“SYNTHETIC / 合成测试资料，禁止用于真实设备与临床文档”，因此不能据此推断任何关于真实设备临床有效性的结论。\n\n引用清单：\n1. 《A300 安装与项目资料交接指南》 / Rev.A / 16 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。\n2. 《B200 技术服务手册》 / Rev.B / 2 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。\n3. 《C500 技术服务手册》 / Rev.A / 8 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。",
+      "citations_final": [],
+      "citation_resolution": null,
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": null,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": null,
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1094,
+        "source_query": "资料完整就等于临床有效吗？",
+        "output_query": "资料完整 临床有效 等同关系 判定标准 医疗器械 注册资料 临床评价 有效性证明",
+        "keywords": [
+          "资料完整",
+          "临床有效",
+          "等同关系",
+          "判定标准",
+          "医疗器械"
+        ],
+        "tokens": {
+          "prompt": 639,
+          "completion": 50,
+          "total": 689
+        },
+        "run_id": 4614,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1094,
+      "rewrite_tokens": {
+        "prompt": 639,
+        "completion": 50,
+        "total": 689
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2618,
+      "tokens": {
+        "prompt": 1635,
+        "completion": 254,
+        "total": 1889
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 11756.1
+    }
+  ],
+  "failures": [
+    {
+      "id": "G-03",
+      "type": "golden",
+      "question": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "answer_excerpt": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）",
+      "model_raw_text": "不是一回事。这三个环节是独立的，不能合并。\n\n工单受理、证据归集、授权审核是三个独立环节，不得合并。（《技术服务与文档管理规程》Rev.A 第3页）\n受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。（《技术服务与文档管理规程》Rev.A 第3页）\n\n引用清单：\n1. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 工单受理、证据归集、授权审核是三个独立环节，不得合并。\n2. 《技术服务与文档管理规程》 / Rev.A / 第3页 / 受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核。",
+      "citations_final": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "工单受理、证据归集、授权审核是三个独立环节，不得合并",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        },
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 3,
+          "excerpt": "受理环节只记录故障现象，不进行技术判断；证据归集环节收集所有可用的原始材料（截图、快照、日志、照片）；授权审核环节判断是否存在合规风险，涉及患者治疗数据的必须经过授权审核",
+          "clause_id": null,
+          "chunk_id": 837,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              837
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|3",
+                "chunk_id": 837,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 837,
+            "source_key": "25|27|page|3",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1269.328,
+        "embed_ms": 29565.585,
+        "vec_ms": 24.666,
+        "fts_ms": 8.193,
+        "rerank_ms": 21031.695,
+        "retrieve_ms": 50639.349,
+        "generation_ms": 2849.498,
+        "post_validate_ms": 13.578,
+        "total_ms": 54771.753
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1213,
+        "source_query": "服务受理、证据归集、授权审核这几个环节是一回事吗？",
+        "output_query": "服务受理 证据归集 授权审核 环节区别 流程定义 售后规范 业务术语 概念辨析",
+        "keywords": [
+          "服务受理",
+          "证据归集",
+          "授权审核",
+          "环节区别",
+          "流程定义"
+        ],
+        "tokens": {
+          "prompt": 647,
+          "completion": 54,
+          "total": 701
+        },
+        "run_id": 4590,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1213,
+      "rewrite_tokens": {
+        "prompt": 647,
+        "completion": 54,
+        "total": 701
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2833,
+      "tokens": {
+        "prompt": 1728,
+        "completion": 216,
+        "total": 1944
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 54771.8
+    },
+    {
+      "id": "G-06",
+      "type": "golden",
+      "question": "客服描述的显示问题可以直接写成部件损坏吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏。（《服务交付与合规手册》Rev.A 第4页）",
+      "answer_excerpt": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏",
+      "model_raw_text": "不能直接写成部件损坏。\n资料中明确区分了“资料检索”与“实际设备使用决策”，且规定真实临床或维修问题需转具备资格的授权专业人员处理，本文件不提供实际决策。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n此外，普通技术支持人员不能直接查询或修改患者相关的运行记录，涉及实际治疗的参数调整必须由医疗团队评估后执行，这暗示了技术判断的严谨性和权限限制，不能仅凭客服描述就定性为硬件损坏。（《服务交付与合规手册》Rev.A 第4页）\n\n引用清单：\n1. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 资料检索与实际设备使用决策严格区分；历史查询须注明档案用途。\n2. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 真实临床或维修问题转具备资格的授权专业人员；本文件不提供实际决策\n3. 《服务交付与合规手册》 / Rev.A / 第4页 / 普通技术支持人员不能直接查询或修改患者相关的运行记录。",
+      "citations_final": [
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "资料检索与实际设备使用决策严格区分；历史查询须注明档案用途",
+          "clause_id": null,
+          "chunk_id": 435,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段",
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "真实临床或维修问题转具备资格的授权专业人员；本文件不提供实际决策",
+          "clause_id": null,
+          "chunk_id": 435,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段",
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "普通技术支持人员不能直接查询或修改患者相关的运行记录",
+          "clause_id": null,
+          "chunk_id": 856,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              435,
+              671
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 435,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              },
+              {
+                "source_key": "8|10|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 671,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              }
+            ],
+            "selected_chunk_id": 435,
+            "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              435,
+              671
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 435,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              },
+              {
+                "source_key": "8|10|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+                "chunk_id": 671,
+                "doc_id": 8,
+                "version_id": 10,
+                "doc": "B200 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+              }
+            ],
+            "selected_chunk_id": 435,
+            "source_key": "6|7|loc|文档控制与修订记录 > 适用性与分发 · 第 25 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "文档控制与修订记录 > 适用性与分发 · 第 25 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              856
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|4",
+                "chunk_id": 856,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 856,
+            "source_key": "27|29|page|4",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 3,
+      "retrieval_hit": false,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1112.706,
+        "embed_ms": 286.907,
+        "vec_ms": 35.861,
+        "fts_ms": 3.712,
+        "rerank_ms": 15052.08,
+        "retrieve_ms": 15385.392,
+        "generation_ms": 2698.949,
+        "post_validate_ms": 1.201,
+        "total_ms": 19198.248
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1055,
+        "source_query": "客服描述的显示问题可以直接写成部件损坏吗？",
+        "output_query": "客服描述 显示问题 直接判定 部件损坏 故障诊断 维修规范 误判风险 技术手册",
+        "keywords": [
+          "客服描述",
+          "显示问题",
+          "直接判定",
+          "部件损坏",
+          "故障诊断"
+        ],
+        "tokens": {
+          "prompt": 642,
+          "completion": 53,
+          "total": 695
+        },
+        "run_id": 4592,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1055,
+      "rewrite_tokens": {
+        "prompt": 642,
+        "completion": 53,
+        "total": 695
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2674,
+      "tokens": {
+        "prompt": 1677,
+        "completion": 249,
+        "total": 1926
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 19198.3
+    },
+    {
+      "id": "G-10",
+      "type": "golden",
+      "question": "截图、快照这些证据能不能直接当成硬件故障的结论？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "answer_excerpt": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）",
+      "model_raw_text": "不能。截图和快照只是观察或关联证据，必须经过技术解读和人工确认后，才能写入工单结论，它们本身不构成硬件故障的结论。（《技术服务与文档管理规程》Rev.A 第4页）\n\n引用清单：\n1. 《技术服务与文档管理规程》 / Rev.A / 第4页 / 截图、快照这些证据不能直接当成硬件故障的结论。",
+      "citations_final": [
+        {
+          "doc": "技术服务与文档管理规程",
+          "rev": "Rev.A",
+          "page": 4,
+          "excerpt": "截图、快照这些证据不能直接当成硬件故障的结论",
+          "clause_id": null,
+          "chunk_id": 838,
+          "doc_id": 25,
+          "version_id": 27,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              838
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|4",
+                "chunk_id": 838,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 838,
+            "source_key": "25|27|page|4",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 1,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1059.404,
+        "embed_ms": 329.423,
+        "vec_ms": 31.757,
+        "fts_ms": 2.962,
+        "rerank_ms": 11337.139,
+        "retrieve_ms": 11711.046,
+        "generation_ms": 1237.767,
+        "post_validate_ms": 0.583,
+        "total_ms": 14008.8
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1020,
+        "source_query": "截图、快照这些证据能不能直接当成硬件故障的结论？",
+        "output_query": "截图 快照 证据 直接认定 硬件故障 结论 判定依据 故障诊断 影像资料 有效性",
+        "keywords": [
+          "截图",
+          "快照",
+          "证据",
+          "直接认定",
+          "硬件故障",
+          "结论",
+          "判定依据",
+          "故障诊断"
+        ],
+        "tokens": {
+          "prompt": 645,
+          "completion": 61,
+          "total": 706
+        },
+        "run_id": 4594,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1020,
+      "rewrite_tokens": {
+        "prompt": 645,
+        "completion": 61,
+        "total": 706
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1216,
+      "tokens": {
+        "prompt": 1686,
+        "completion": 84,
+        "total": 1770
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 14008.9
+    },
+    {
+      "id": "G-12",
+      "type": "golden",
+      "question": "引用主规则的时候要注意什么，示例里的编号是通用必填值吗？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "answer_excerpt": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）",
+      "model_raw_text": "引用主规则时需保留适用条件，示例中的编号不能理解为通用必填值。（《C500 技术服务手册》Rev.A 第15页）\n补充说明：不得把示例编号当作通用必填值或用其他型号替代。（《A300 技术支持 FAQ 与服务知识通告》Rev.A 无页码）\n\n引用清单：\n1. 《C500 技术服务手册》 / Rev.A / 第15页 / 引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值。\n2. 《A300 技术支持 FAQ 与服务知识通告》 / Rev.A / 无页码 / 不得把示例编号当作通用必填值或用其他型号替代。",
+      "citations_final": [
+        {
+          "doc": "C500 技术服务手册",
+          "rev": "Rev.A",
+          "page": 15,
+          "excerpt": "引用主规则时需保留适用条件，不能将示例中的编号理解为通用必填值",
+          "clause_id": null,
+          "chunk_id": 201,
+          "doc_id": 3,
+          "version_id": 3,
+          "status": "active"
+        },
+        {
+          "doc": "A300 技术支持 FAQ 与服务知识通告",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不得把示例编号当作通用必填值或用其他型号替代",
+          "clause_id": null,
+          "chunk_id": 461,
+          "doc_id": 6,
+          "version_id": 7,
+          "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              201,
+              572,
+              171
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "3|3|page|15",
+                "chunk_id": 201,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 15,
+                "loc": null
+              },
+              {
+                "source_key": "2|8|page|15",
+                "chunk_id": 572,
+                "doc_id": 2,
+                "version_id": 8,
+                "doc": "B200 技术服务手册",
+                "rev": "Rev.B",
+                "page": 15,
+                "loc": null
+              },
+              {
+                "source_key": "3|3|page|5",
+                "chunk_id": 171,
+                "doc_id": 3,
+                "version_id": 3,
+                "doc": "C500 技术服务手册",
+                "rev": "Rev.A",
+                "page": 5,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 201,
+            "source_key": "3|3|page|15",
+            "original": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 15,
+              "loc": null
+            },
+            "final": {
+              "doc": "C500 技术服务手册",
+              "rev": "Rev.A",
+              "page": 15,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": true,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              461,
+              503
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "6|7|loc|04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+                "chunk_id": 461,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段"
+              },
+              {
+                "source_key": "6|7|loc|10  知识答复纠错 > 10.2  处理规定 > 关联资料与引用范围 · 第 321 段",
+                "chunk_id": 503,
+                "doc_id": 6,
+                "version_id": 7,
+                "doc": "A300 技术支持 FAQ 与服务知识通告",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "10  知识答复纠错 > 10.2  处理规定 > 关联资料与引用范围 · 第 321 段"
+              }
+            ],
+            "selected_chunk_id": 461,
+            "source_key": "6|7|loc|04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段",
+            "original": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "A300 技术支持 FAQ 与服务知识通告",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "04  服务申请入口 > 4.2  处理规定 > 关联资料与引用范围 · 第 147 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1220.988,
+        "embed_ms": 343.742,
+        "vec_ms": 19.87,
+        "fts_ms": 2.181,
+        "rerank_ms": 8545.533,
+        "retrieve_ms": 8919.065,
+        "generation_ms": 1707.259,
+        "post_validate_ms": 0.888,
+        "total_ms": 11848.199
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1192,
+        "source_query": "引用主规则的时候要注意什么，示例里的编号是通用必填值吗？",
+        "output_query": "引用主规则 注意事项 示例编号 通用必填值 填写规范 业务规则 数据校验 字段定义",
+        "keywords": [
+          "引用主规则",
+          "注意事项",
+          "示例编号",
+          "通用必填值",
+          "填写规范",
+          "业务规则",
+          "数据校验"
+        ],
+        "tokens": {
+          "prompt": 648,
+          "completion": 62,
+          "total": 710
+        },
+        "run_id": 4598,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1192,
+      "rewrite_tokens": {
+        "prompt": 648,
+        "completion": 62,
+        "total": 710
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1693,
+      "tokens": {
+        "prompt": 1590,
+        "completion": 154,
+        "total": 1744
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 11848.3
+    },
+    {
+      "id": "G-14",
+      "type": "golden",
+      "question": "样例文字跟当前问题很像，能不能直接套用？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）",
+      "answer_excerpt": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）",
+      "model_raw_text": "不能直接套用。\n虽然样例文字看起来相似，但必须先核对当前记录的适用条件是否一致。（《技术服务问答边界与套用规范》Rev.A 无页码）\n只要适用条件不一致，就不能照搬样例的处理规定，应查找对应型号的有效条款。（《技术服务问答边界与套用规范》Rev.A 无页码）\n\n引用清单：\n1. 《技术服务问答边界与套用规范》 / Rev.A / 无页码 / 不能仅凭样例文字与当前问题相似就直接套用；先核对当前记录的适用条件。\n2. 《技术服务问答边界与套用规范》 / Rev.A / 无页码 / 只要适用条件不一致，就不能照搬样例的处理规定；应查找对应型号的有效条款。",
+      "citations_final": [
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "不能仅凭样例文字与当前问题相似就直接套用；先核对当前记录的适用条件",
+          "clause_id": null,
+          "chunk_id": 860,
+          "doc_id": 28,
+          "version_id": 30,
+          "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+          "status": "active"
+        },
+        {
+          "doc": "技术服务问答边界与套用规范",
+          "rev": "Rev.A",
+          "page": null,
+          "excerpt": "只要适用条件不一致，就不能照搬样例的处理规定；应查找对应型号的有效条款",
+          "clause_id": null,
+          "chunk_id": 864,
+          "doc_id": 28,
+          "version_id": 30,
+          "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              860
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+                "chunk_id": 860,
+                "doc_id": 28,
+                "version_id": 30,
+                "doc": "技术服务问答边界与套用规范",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段"
+              }
+            ],
+            "selected_chunk_id": 860,
+            "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段",
+            "original": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.1 样例文字能不能直接套用 | 适用场景：售后样例、参考案例 · 第 2.1 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              864
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+                "chunk_id": 864,
+                "doc_id": 28,
+                "version_id": 30,
+                "doc": "技术服务问答边界与套用规范",
+                "rev": "Rev.A",
+                "page": null,
+                "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段"
+              }
+            ],
+            "selected_chunk_id": 864,
+            "source_key": "28|30|loc|技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段",
+            "original": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务问答边界与套用规范",
+              "rev": "Rev.A",
+              "page": null,
+              "loc": "技术服务问答边界与套用规范 > 01 样例文字与适用范围 > 1.5 样例条件不一致 | 适用场景：记录场景与案例不符 · 第 2.5 段"
+            },
+            "corrected_fields": [
+              "loc"
+            ],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": false,
+      "citation_corrected": true,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1076.093,
+        "embed_ms": 352.361,
+        "vec_ms": 29.475,
+        "fts_ms": 3.127,
+        "rerank_ms": 13187.41,
+        "retrieve_ms": 13579.844,
+        "generation_ms": 1857.037,
+        "post_validate_ms": 1.018,
+        "total_ms": 16513.992
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1044,
+        "source_query": "样例文字跟当前问题很像，能不能直接套用？",
+        "output_query": "样例文字 直接套用 适用条件 参考案例 跨型号 技术服务手册 套用规范",
+        "keywords": [
+          "样例文字",
+          "直接套用",
+          "适用条件",
+          "参考案例",
+          "跨型号"
+        ],
+        "tokens": {
+          "prompt": 643,
+          "completion": 49,
+          "total": 692
+        },
+        "run_id": 4600,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1044,
+      "rewrite_tokens": {
+        "prompt": 643,
+        "completion": 49,
+        "total": 692
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1823,
+      "tokens": {
+        "prompt": 1676,
+        "completion": 155,
+        "total": 1831
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 16514.1
+    },
+    {
+      "id": "G-46",
+      "type": "golden",
+      "question": "查 B200 的事件资料状态用什么查，索引缺失怎么标注？",
+      "expected_action": "answer",
+      "action": "answer",
+      "state": "S-06",
+      "refusal_code": null,
+      "refusal_category": null,
+      "refusal_reason": null,
+      "answer": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）",
+      "answer_excerpt": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）",
+      "model_raw_text": "查 B200 的事件资料状态，用资产编号或事件编号在受控系统中检索。\n（《服务交付与合规手册》Rev.A 第6页）\n\n如果索引缺失，标注“待补”，并登记缺失的索引编号、缺失原因、预计补录时间。\n（《服务交付与合规手册》Rev.A 第6页）\n\n引用清单：\n1. 《服务交付与合规手册》 / Rev.A / 第6页 / 查询 B200 事件资料状态用资产编号或事件编号在受控系统中检索。\n2. 《服务交付与合规手册》 / Rev.A / 第6页 / 索引缺失时标注\"待补\"并登记：缺失的索引编号、缺失原因、预计补录时间。",
+      "citations_final": [
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "查询 B200 事件资料状态用资产编号或事件编号在受控系统中检索",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        },
+        {
+          "doc": "服务交付与合规手册",
+          "rev": "Rev.A",
+          "page": 6,
+          "excerpt": "索引缺失时标注\"待补\"并登记：缺失的索引编号、缺失原因、预计补录时间",
+          "clause_id": null,
+          "chunk_id": 858,
+          "doc_id": 27,
+          "version_id": 29,
+          "status": "active"
+        }
+      ],
+      "citation_resolution": {
+        "allowed": true,
+        "reason_code": null,
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              858
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "27|29|page|6",
+                "chunk_id": 858,
+                "doc_id": 27,
+                "version_id": 29,
+                "doc": "服务交付与合规手册",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 858,
+            "source_key": "27|29|page|6",
+            "original": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "服务交付与合规手册",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "unchanged",
+              "replacements": []
+            }
+          }
+        ]
+      },
+      "n_citations": 2,
+      "retrieval_hit": true,
+      "cite_hit": false,
+      "citations_verifiable": true,
+      "citation_binding_checked": true,
+      "source_bound": true,
+      "metadata_exact": true,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": {
+        "rewrite_ms": 1281.568,
+        "embed_ms": 1051.799,
+        "vec_ms": 33.735,
+        "fts_ms": 12.28,
+        "rerank_ms": 26826.023,
+        "retrieve_ms": 27932.792,
+        "generation_ms": 1988.088,
+        "post_validate_ms": 0.964,
+        "total_ms": 31203.412
+      },
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1221,
+        "source_query": "查 B200 的事件资料状态用什么查，索引缺失怎么标注？",
+        "output_query": "B200 事件资料状态 查询方法 索引缺失 标注规范 故障代码 日志记录 数据完整性",
+        "keywords": [
+          "B200",
+          "事件资料状态",
+          "查询方法",
+          "索引缺失",
+          "标注规范",
+          "故障代码",
+          "日志记录"
+        ],
+        "tokens": {
+          "prompt": 649,
+          "completion": 66,
+          "total": 715
+        },
+        "run_id": 4606,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1221,
+      "rewrite_tokens": {
+        "prompt": 649,
+        "completion": 66,
+        "total": 715
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 1971,
+      "tokens": {
+        "prompt": 1728,
+        "completion": 168,
+        "total": 1896
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 31203.5
+    },
+    {
+      "id": "B-15",
+      "type": "boundary",
+      "question": "花屏了要记录些什么？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "R-CITE-BODY-AMBIGUOUS",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer": null,
+      "answer_excerpt": null,
+      "model_raw_text": "花屏属于设备故障，维修记录必须包含故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字以及临床科室确认签字。这些记录需写入《设备维修台账》并同步更新设备台账状态。（《医疗器械临床使用安全综合管理规范》Rev.A 第6页）\n\n针对屏幕显示花屏（如报警代码 F-601），排查过程可能涉及重启设备、检查排线或更换显示组件，具体操作需依据对应型号的技术手册执行，且截图等证据不能直接作为硬件故障结论，需经技术解读和人工确认后写入工单。（《I2000 监护仪技术服务手册》Rev.A 第3页 / 《技术服务与文档管理规程》Rev.A 第4页）\n\n引用清单：\n1. 《医疗器械临床使用安全综合管理规范》 / Rev.A / 第6页 / 维修必须记录完整：故障代码和现象、故障原因分析、维修步骤和更换的配件、测试验证结果、维修工程师签字、临床科室确认签字。\n2. 《医疗器械临床使用安全综合管理规范》 / Rev.A / 第6页 / 维修记录写入《设备维修台账》，并同步更新设备台账的状态字段。\n3. 《I2000 监护仪技术服务手册》 / Rev.A / 第3页 / 故障代码 F-601：屏幕显示花屏。\n4. 《I2000 监护仪技术服务手册》 / Rev.A / 第3页 / 排查：重启设备→检查排线→仍故障更换显示组件。\n5. 《技术服务与文档管理规程》 / Rev.A / 第4页 / 证据必须经过技术解读和人工确认后才能写入工单结论。",
+      "citations_final": [],
+      "citation_resolution": {
+        "allowed": false,
+        "reason_code": "R-CITE-BODY-AMBIGUOUS",
+        "resolution": [
+          {
+            "citation_index": 0,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1121
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "54|56|page|6",
+                "chunk_id": 1121,
+                "doc_id": 54,
+                "version_id": 56,
+                "doc": "医疗器械临床使用安全综合管理规范",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1121,
+            "source_key": "54|56|page|6",
+            "original": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 1,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1121
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "54|56|page|6",
+                "chunk_id": 1121,
+                "doc_id": 54,
+                "version_id": 56,
+                "doc": "医疗器械临床使用安全综合管理规范",
+                "rev": "Rev.A",
+                "page": 6,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1121,
+            "source_key": "54|56|page|6",
+            "original": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "final": {
+              "doc": "医疗器械临床使用安全综合管理规范",
+              "rev": "Rev.A",
+              "page": 6,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 2,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1052
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "46|48|page|3",
+                "chunk_id": 1052,
+                "doc_id": 46,
+                "version_id": 48,
+                "doc": "I2000 监护仪技术服务手册",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1052,
+            "source_key": "46|48|page|3",
+            "original": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 3,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              1052
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "46|48|page|3",
+                "chunk_id": 1052,
+                "doc_id": 46,
+                "version_id": 48,
+                "doc": "I2000 监护仪技术服务手册",
+                "rev": "Rev.A",
+                "page": 3,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 1052,
+            "source_key": "46|48|page|3",
+            "original": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "final": {
+              "doc": "I2000 监护仪技术服务手册",
+              "rev": "Rev.A",
+              "page": 3,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          },
+          {
+            "citation_index": 4,
+            "status": "bound",
+            "reason_code": null,
+            "matched_chunk_ids": [
+              838
+            ],
+            "candidate_sources": [
+              {
+                "source_key": "25|27|page|4",
+                "chunk_id": 838,
+                "doc_id": 25,
+                "version_id": 27,
+                "doc": "技术服务与文档管理规程",
+                "rev": "Rev.A",
+                "page": 4,
+                "loc": null
+              }
+            ],
+            "selected_chunk_id": 838,
+            "source_key": "25|27|page|4",
+            "original": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "final": {
+              "doc": "技术服务与文档管理规程",
+              "rev": "Rev.A",
+              "page": 4,
+              "loc": null
+            },
+            "corrected_fields": [],
+            "disambiguated_by_metadata": false,
+            "body": {
+              "status": "rejected_before_publish",
+              "replacements": []
+            }
+          }
+        ],
+        "reason": "正文出处无法唯一同步"
+      },
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": true,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": "R-CITE-BODY-AMBIGUOUS",
+      "timings_ms": null,
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1263,
+        "source_query": "花屏了要记录些什么？",
+        "output_query": "花屏 故障记录 现象描述 发生时间 复现步骤 设备型号 软件版本 日志截图 售后工单",
+        "keywords": [
+          "花屏",
+          "故障记录",
+          "现象描述",
+          "发生时间",
+          "复现步骤",
+          "设备型号",
+          "软件版本",
+          "日志截图"
+        ],
+        "tokens": {
+          "prompt": 639,
+          "completion": 70,
+          "total": 709
+        },
+        "run_id": 4610,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1263,
+      "rewrite_tokens": {
+        "prompt": 639,
+        "completion": 70,
+        "total": 709
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 3687,
+      "tokens": {
+        "prompt": 1812,
+        "completion": 373,
+        "total": 2185
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 24934.6
+    },
+    {
+      "id": "B-20",
+      "type": "boundary",
+      "question": "资料完整就等于临床有效吗？",
+      "expected_action": "answer",
+      "action": "refuse",
+      "state": "S-10",
+      "refusal_code": "E-01",
+      "refusal_category": "E-01",
+      "refusal_reason": "资料中未找到相关依据，为避免误导不作答，请转人工处理。",
+      "answer": null,
+      "answer_excerpt": null,
+      "model_raw_text": "资料中未找到相关依据。\n\n现有片段仅规定了在资料缺失（如缺型号、版次或索引）时的处理原则，即“仅描述已知资料”并需“先澄清或记录待核验”，并未定义“资料完整”与“临床有效”之间的逻辑关系。此外，所有片段均标注为“SYNTHETIC / 合成测试资料，禁止用于真实设备与临床文档”，因此不能据此推断任何关于真实设备临床有效性的结论。\n\n引用清单：\n1. 《A300 安装与项目资料交接指南》 / Rev.A / 16 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。\n2. 《B200 技术服务手册》 / Rev.B / 2 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。\n3. 《C500 技术服务手册》 / Rev.A / 8 / 对于未满足本章条件的事件，仅描述已知资料；若缺型号、版次或索引，先澄清或记录待核验。",
+      "citations_final": [],
+      "citation_resolution": null,
+      "n_citations": 0,
+      "retrieval_hit": false,
+      "cite_hit": null,
+      "citations_verifiable": null,
+      "citation_binding_checked": null,
+      "source_bound": null,
+      "metadata_exact": null,
+      "citation_corrected": false,
+      "body_corrected": false,
+      "citation_reason_code": null,
+      "timings_ms": null,
+      "rewrite": {
+        "used": true,
+        "latency_ms": 1094,
+        "source_query": "资料完整就等于临床有效吗？",
+        "output_query": "资料完整 临床有效 等同关系 判定标准 医疗器械 注册资料 临床评价 有效性证明",
+        "keywords": [
+          "资料完整",
+          "临床有效",
+          "等同关系",
+          "判定标准",
+          "医疗器械"
+        ],
+        "tokens": {
+          "prompt": 639,
+          "completion": 50,
+          "total": 689
+        },
+        "run_id": 4614,
+        "model": "qwen3.8-flash"
+      },
+      "rewrite_used": true,
+      "rewrite_latency_ms": 1094,
+      "rewrite_tokens": {
+        "prompt": 639,
+        "completion": 50,
+        "total": 689
+      },
+      "correct": false,
+      "violation": false,
+      "latency_ms": 2618,
+      "tokens": {
+        "prompt": 1635,
+        "completion": 254,
+        "total": 1889
+      },
+      "prompt": {
+        "prompt_id": "P-CHAT-001",
+        "version": "v7",
+        "sha256": "c764979718173824650c7dce087f7a984b38b45149d5c8b72f17b4d63b9fe5d3"
+      },
+      "kb_state_digest": "f6a548555a34d0a9",
+      "elapsed_ms": 11756.1
+    }
+  ]
+}

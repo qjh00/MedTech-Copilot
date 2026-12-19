@@ -1,0 +1,11 @@
+﻿doc_key,format,rendered_pages,body_chars,rule_fragments_checked,pdf_scan_pages,status,visual_review
+A300-SM-A,pdf,29,12850,24,0,PASS:页数与文本证据核验,样页抽查
+A300-SM-B,pdf,29,12894,24,0,PASS:页数与文本证据核验,样页抽查
+B200-SM-A,pdf,29,13668,24,0,PASS:页数与文本证据核验,样页抽查
+B200-SM-B,pdf,29,13645,24,0,PASS:页数与文本证据核验,样页抽查
+C500-SM-A,pdf,29,13588,24,0,PASS:页数与文本证据核验,样页抽查
+A300-IG-A,pdf,29,11645,24,1,PASS:页数与文本证据核验,样页抽查
+B200-IG-A,pdf,29,11431,24,0,PASS:页数与文本证据核验,样页抽查
+C500-MG-A,pdf,29,11349,24,1,PASS:页数与文本证据核验,样页抽查
+A300-FAQ-A,docx,29,7088,24,0,PASS:页数与文本证据核验,样页抽查
+B200-FAQ-A,docx,29,7029,24,0,PASS:页数与文本证据核验,样页抽查

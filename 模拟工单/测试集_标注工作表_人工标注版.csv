@@ -1,0 +1,409 @@
+﻿case_id,channel,模型输入,english_reference,reference_answer,annotator_notes
+3-001,监管报告节选,屏幕变为空白，通气停止。未报告患者受到伤害。,the screen when blank and ventilation stopped.No harm to the patient was reported.,"{""model"": null, ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""屏幕变为空白，通气停止"", ""fault_category"": ""显示异常"", ""missing_fields"": [""model"", ""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""屏幕变为空白，通气停止。未报告患者受到伤害。"", ""risk_review_required"": true}",人工裁决：已按英文原文修正译文，“未报告患者受到伤害”准确对应 No harm to the patient was reported.；风险证据已同步更新。
+3-002,监管报告节选,医院停电导致设备关闭。恢复供电后，设备被重新开启。,"a power outage at the hospital, caused the unit to switch off.When the power came back on, the device was switched on","{""model"": null, ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""医院停电导致设备关闭"", ""fault_category"": ""电源异常"", ""missing_fields"": [""model"", ""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""医院停电导致设备关闭。恢复供电后，设备被重新开启。"", ""risk_review_required"": true}",人工裁决：外部停电导致设备关闭，按明确风险表述标注并触发风险复核；原文未说明患者受伤或临床活动中断。已按英文被动表述修正为“恢复供电后，设备被重新开启”，不推断自动重启；风险证据已同步更新。
+3-003,监管报告节选,发生器屏幕四次变黑。重启发生器并检查、更换线缆和针具后，问题仍未解决。,the generator screen turned black four times.The generator was restarted and the cables and needles were checked and replaced with no resolution,"{""model"": null, ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""发生器屏幕四次变黑"", ""fault_category"": ""显示异常"", ""missing_fields"": [""model"", ""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",译文核对：未见影响标注的实质性错漏。屏幕变黑及排查后仍未解决属于故障描述，未明确提及临床中断或伤害。
+3-004,通话转写,"客户：你好，能听见吗？C500这边有个情况，探头识别正常但按键没反应。
+客服：您说一下当时的情况。
+客户：做班前自检，今天早上七点多，嗯，就是这么发现的。编号是TEST-3-0001，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0001"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""探头识别正常但按键没反应"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-005,通话转写,"客户：你好，能听见吗？A300这边有个情况，设备移动时内部有零件滚动声。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，今天中午十二点，嗯，就是这么发现的。编号是TEST-3-0002，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0002"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""设备移动时内部有零件滚动声"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-006,即时消息,"售后你好
+做班前自检碰到个问题
+B200，屏幕顶部出现一条不消失的亮带
+发生在今天刚上班那会儿
+我看了标签：TEST-3-0003
+先开个工单吧",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0003"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""屏幕顶部出现一条不消失的亮带"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-007,即时消息,"售后你好
+做验收测试碰到个问题
+好像是C系列，电源键亮着但整机没有启动声
+发生在大概上周吧
+先开个工单吧",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""电源键亮着但整机没有启动声"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-008,邮件,"主题：申请技术支持
+售后团队您好：
+准备恢复使用发现以下情况：开机后只剩背光没有启动标志。时间约为今天中午十二点。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""开机后只剩背光没有启动标志"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",仅按背光存在但无启动标志的显示现象归类，不推断根因。
+3-009,通话转写,"客户：你好，能听见吗？B200这边有个情况，机器内部偶尔传来金属碰撞声。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""机器内部偶尔传来金属碰撞声"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-010,通话转写,"客户：你好，能听见吗？C500这边有个情况，固定臂在锁紧后仍慢慢下沉。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，昨晚九点半，嗯，就是这么发现的。编号是TEST-3-0007，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0007"", ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""固定臂在锁紧后仍慢慢下沉"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-011,邮件,"主题：申请技术支持
+售后团队您好：
+设备刚移到工作区发现以下情况：打印预览一打开软件就无响应。时间约为今天中午十二点。设备是A300。附件照片上的编号为TEST-3-0008。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""打印预览一打开软件就无响应"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-012,邮件,"主题：申请技术支持
+售后团队您好：
+设备刚移到工作区发现以下情况：外接采集模块隔几秒掉线。时间约为今天中午十二点。设备是B200。附件照片上的编号为TEST-3-0009。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""外接采集模块隔几秒掉线"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-013,通话转写,"客户：你好，能听见吗？C500这边有个情况，外接温度传感器数值不停跳。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，嗯，就是这么发现的。编号是TEST-3-0010，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0010"", ""occurrence_time"": null, ""symptom"": ""外接温度传感器数值不停跳"", ""fault_category"": ""附件故障"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-014,即时消息,"售后你好
+做例行维护检查碰到个问题
+好像是A系列，插头接好后电源报警仍不消失
+发生在大概上周吧
+先开个工单吧",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""插头接好后电源报警仍不消失"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-015,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：打印预览一打开软件就无响应。时间约为前天下午四点左右。设备是B200。附件照片上的编号为TEST-3-0012。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""前天下午四点左右"", ""symptom"": ""打印预览一打开软件就无响应"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-016,通话转写,"客户：你好，能听见吗？C500这边有个情况，设备表面出现局部鼓包。
+客服：您说一下当时的情况。
+客户：做验收测试，昨晚九点半，嗯，就是这么发现的。编号是TEST-3-0013，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0013"", ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""设备表面出现局部鼓包"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-017,通话转写,"客户：你好，能听见吗？A300这边有个情况，固定臂在锁紧后仍慢慢下沉。
+客服：您说一下当时的情况。
+客户：核对设备状态，今天刚上班那会儿，嗯，就是这么发现的。其他的我暂时说不上来。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""固定臂在锁紧后仍慢慢下沉"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",
+3-018,邮件,"主题：申请技术支持
+售后团队您好：
+设备刚移到工作区发现以下情况：长时间待机后唤醒不了。时间约为今天刚上班那会儿。设备是B200。附件照片上的编号为TEST-3-0015。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""长时间待机后唤醒不了"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。；人工裁决：待机后无法唤醒，未明确断电或显示故障，统一归为软件故障，不推断实际根因。
+3-019,邮件,"主题：申请技术支持
+售后团队您好：
+做班前自检发现以下情况：脚踏连接后设备提示附件冲突。时间约为昨天午休之后。设备是C500。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""昨天午休之后"", ""symptom"": ""脚踏连接后设备提示附件冲突"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",
+3-020,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：外接采集模块隔几秒掉线。时间约为今天中午十二点。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""外接采集模块隔几秒掉线"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-021,通话转写,"客户：你好，能听见吗？B200这边有个情况，工作界面反复弹出同一个提示框。
+客服：您说一下当时的情况。
+客户：做例行维护检查，上周五收工前，嗯，就是这么发现的。编号是TEST-3-0018，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0018"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""工作界面反复弹出同一个提示框"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-022,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：屏幕隔一会儿就出现雪花点。时间约为应该是前几天。设备是好像是C系列。请告知是否需要安排现场检查。",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""应该是前几天"", ""symptom"": ""屏幕隔一会儿就出现雪花点"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-023,通话转写,"客户：你好，能听见吗？A300这边有个情况，设备表面出现局部鼓包。
+客服：您说一下当时的情况。
+客户：核对设备状态，今天刚上班那会儿，嗯，就是这么发现的。编号是TEST-3-0020，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0020"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""设备表面出现局部鼓包"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-024,通话转写,"客户：你好，能听见吗？B200这边有个情况，脚踏连接后设备提示附件冲突。
+客服：您说一下当时的情况。
+客户：准备下一项操作，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""脚踏连接后设备提示附件冲突"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-025,通话转写,"客户：你好，能听见吗？C500这边有个情况，运行中电量从七成突然跳到零。
+客服：您说一下当时的情况。
+客户：准备恢复使用，嗯，就是这么发现的。编号是TEST-3-0022，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0022"", ""occurrence_time"": null, ""symptom"": ""运行中电量从七成突然跳到零"", ""fault_category"": ""电源异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-026,通话转写,"客户：你好，能听见吗？A300这边有个情况，系统启动时停在加载数据库的界面。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，昨晚九点半，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""系统启动时停在加载数据库的界面"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-027,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：升降机构到中间位置就卡住。设备是B200。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""升降机构到中间位置就卡住"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-028,通话转写,"客户：你好，能听见吗？C500这边有个情况，画面颜色突然变成反相。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，今天刚上班那会儿，嗯，就是这么发现的。编号是TEST-3-0025，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0025"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""画面颜色突然变成反相"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-029,通话转写,"客户：你好，能听见吗？A300这边有个情况，遥控器只能控制一个方向。
+客服：您说一下当时的情况。
+客户：做例行维护检查，上周五收工前，嗯，就是这么发现的。其他的我暂时说不上来。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""上周五收工前"", ""symptom"": ""遥控器只能控制一个方向"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",
+3-030,通话转写,"客户：你好，能听见吗？B200这边有个情况，更新提示成功但版本号没变。
+客服：您说一下当时的情况。
+客户：做班前自检，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""更新提示成功但版本号没变"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-031,即时消息,"售后你好
+准备下一项操作碰到个问题
+C500，屏幕顶部出现一条不消失的亮带
+我看了标签：TEST-3-0028
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0028"", ""occurrence_time"": null, ""symptom"": ""屏幕顶部出现一条不消失的亮带"", ""fault_category"": ""显示异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-032,通话转写,"客户：你好，能听见吗？A300这边有个情况，接交流电时显示电池未安装。
+客服：您说一下当时的情况。
+客户：做班前自检，上周五收工前，嗯，就是这么发现的。编号是TEST-3-0029，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0029"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""接交流电时显示电池未安装"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-033,通话转写,"客户：你好，能听见吗？B200这边有个情况，显示的波形和刻度位置错开。
+客服：您说一下当时的情况。
+客户：做验收测试，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""显示的波形和刻度位置错开"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-034,邮件,"主题：申请技术支持
+售后团队您好：
+准备恢复使用发现以下情况：导出进度完成却没有生成文件。设备是C500。附件照片上的编号为TEST-3-0031。请告知是否需要安排现场检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""导出进度完成却没有生成文件"", ""fault_category"": ""软件故障"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-035,通话转写,"客户：你好，能听见吗？A300这边有个情况，显示屏中央像蒙了一层雾。
+客服：您说一下当时的情况。
+客户：准备恢复使用，今天刚上班那会儿，嗯，就是这么发现的。编号是TEST-3-0032，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0032"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""显示屏中央像蒙了一层雾"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-036,通话转写,"客户：你好，能听见吗？B200这边有个情况，遥控器只能控制一个方向。
+客服：您说一下当时的情况。
+客户：准备恢复使用，昨晚九点半，嗯，就是这么发现的。编号是TEST-3-0033，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0033"", ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""遥控器只能控制一个方向"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-037,邮件,"主题：申请技术支持
+售后团队您好：
+做例行维护检查发现以下情况：电源模块发出间歇蜂鸣。设备是C500。附件照片上的编号为TEST-3-0034。请告知是否需要安排现场检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""电源模块发出间歇蜂鸣"", ""fault_category"": ""电源异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-038,通话转写,"客户：你好，能听见吗？A300这边有个情况，屏幕隔一会儿就出现雪花点。
+客服：您说一下当时的情况。
+客户：做班前自检，周一交班前，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""周一交班前"", ""symptom"": ""屏幕隔一会儿就出现雪花点"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-039,即时消息,"售后你好
+从休眠状态回来碰到个问题
+B200，操作面板有一处尖锐毛边
+发生在今天早上七点多
+我看了标签：TEST-3-0036
+先开个工单吧",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0036"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""操作面板有一处尖锐毛边"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-040,邮件,"主题：申请技术支持
+售后团队您好：
+从休眠状态回来发现以下情况：设备每次启动到一半就断电。时间约为今天早上七点多。设备是C500。附件照片上的编号为TEST-3-0037。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""设备每次启动到一半就断电"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-041,邮件,"主题：申请技术支持
+售后团队您好：
+从休眠状态回来发现以下情况：遥控器只能控制一个方向。时间约为周一交班前。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""周一交班前"", ""symptom"": ""遥控器只能控制一个方向"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-042,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，打印机每张纸只打出上半截。
+客服：您说一下当时的情况。
+客户：做验收测试，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""打印机每张纸只打出上半截"", ""fault_category"": ""附件故障"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-043,即时消息,"售后你好
+准备下一项操作碰到个问题
+C500，底部防滑垫脱落导致倾斜
+我看了标签：TEST-3-0040
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0040"", ""occurrence_time"": null, ""symptom"": ""底部防滑垫脱落导致倾斜"", ""fault_category"": ""其他"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-044,通话转写,"客户：你好，能听见吗？A300这边有个情况，探头识别正常但按键没反应。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，今天早上七点多，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""探头识别正常但按键没反应"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-045,通话转写,"客户：你好，能听见吗？B200这边有个情况，退出节能模式后屏幕不断闪烁。
+客服：您说一下当时的情况。
+客户：做例行维护检查，应该是前几天，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""应该是前几天"", ""symptom"": ""退出节能模式后屏幕不断闪烁"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-046,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：画面颜色突然变成反相。设备是C500。附件照片上的编号为TEST-3-0043。请告知是否需要安排现场检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""画面颜色突然变成反相"", ""fault_category"": ""显示异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-047,通话转写,"客户：你好，能听见吗？A300这边有个情况，设备每次启动到一半就断电。
+客服：您说一下当时的情况。
+客户：准备恢复使用，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""设备每次启动到一半就断电"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-048,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，恢复默认设置后无法保存新参数。
+客服：您说一下当时的情况。
+客户：核对设备状态，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""恢复默认设置后无法保存新参数"", ""fault_category"": ""软件故障"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-049,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，打印机每张纸只打出上半截。
+客服：您说一下当时的情况。
+客户：做班前自检，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""打印机每张纸只打出上半截"", ""fault_category"": ""附件故障"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-050,即时消息,"售后你好
+从休眠状态回来碰到个问题
+A300，切换到全屏时图像被截掉一截
+发生在今天刚上班那会儿
+我看了标签：TEST-3-0047
+先开个工单吧",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0047"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""切换到全屏时图像被截掉一截"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-051,邮件,"主题：申请技术支持
+售后团队您好：
+准备恢复使用发现以下情况：机身通风口吹出明显热风。时间约为周一交班前。设备是B200。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""周一交班前"", ""symptom"": ""机身通风口吹出明显热风"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",
+3-052,即时消息,"售后你好
+做例行维护检查碰到个问题
+C500，切换到全屏时图像被截掉一截
+发生在上周五收工前
+我看了标签：TEST-3-0049
+操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0049"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""切换到全屏时图像被截掉一截"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-053,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：更新提示成功但版本号没变。时间约为前天下午四点左右。设备是A300。附件照片上的编号为TEST-3-0050。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""前天下午四点左右"", ""symptom"": ""更新提示成功但版本号没变"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-054,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：外接温度传感器数值不停跳。时间约为上周五收工前。设备是B200。附件照片上的编号为TEST-3-0051。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""上周五收工前"", ""symptom"": ""外接温度传感器数值不停跳"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-055,邮件,"主题：申请技术支持
+售后团队您好：
+做例行维护检查发现以下情况：记录排序后部分条目看不见。设备是C500。附件照片上的编号为TEST-3-0052。请告知是否需要安排现场检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""记录排序后部分条目看不见"", ""fault_category"": ""软件故障"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-056,邮件,"主题：申请技术支持
+售后团队您好：
+准备恢复使用发现以下情况：外接温度传感器数值不停跳。时间约为今天早上七点多。设备是A300。附件照片上的编号为TEST-3-0053。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""外接温度传感器数值不停跳"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-057,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：显示的波形和刻度位置错开。时间约为上周五收工前。设备是B200。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""上周五收工前"", ""symptom"": ""显示的波形和刻度位置错开"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",
+3-058,通话转写,"客户：你好，能听见吗？C500这边有个情况，电源键亮着但整机没有启动声。
+客服：您说一下当时的情况。
+客户：做班前自检，今天中午十二点，嗯，就是这么发现的。编号是TEST-3-0055，我刚核对过。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0055"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""电源键亮着但整机没有启动声"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-059,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，更新提示成功但版本号没变。
+客服：您说一下当时的情况。
+客户：做验收测试，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""更新提示成功但版本号没变"", ""fault_category"": ""软件故障"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-060,通话转写,"客户：你好，能听见吗？B200这边有个情况，退出节能模式后屏幕不断闪烁。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，今天中午十二点，嗯，就是这么发现的。编号是TEST-3-0057，我刚核对过。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0057"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""退出节能模式后屏幕不断闪烁"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-061,通话转写,"客户：你好，能听见吗？C500这边有个情况，开机后只剩背光没有启动标志。
+客服：您说一下当时的情况。
+客户：做验收测试，嗯，就是这么发现的。编号是TEST-3-0058，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0058"", ""occurrence_time"": null, ""symptom"": ""开机后只剩背光没有启动标志"", ""fault_category"": ""显示异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",仅按背光存在但无启动标志的显示现象归类，不推断根因。
+3-062,通话转写,"客户：你好，能听见吗？A300这边有个情况，接交流电时显示电池未安装。
+客服：您说一下当时的情况。
+客户：准备下一项操作，今天刚上班那会儿，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""接交流电时显示电池未安装"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-063,邮件,"主题：申请技术支持
+售后团队您好：
+设备刚移到工作区发现以下情况：附件托架无法卡入定位槽。设备是B200。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""附件托架无法卡入定位槽"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-064,邮件,"主题：申请技术支持
+售后团队您好：
+准备恢复使用发现以下情况：通讯线接头无法锁定。时间约为应该是前几天。设备是好像是C系列。请告知是否需要安排现场检查。",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""应该是前几天"", ""symptom"": ""通讯线接头无法锁定"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-065,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：机身通风口吹出明显热风。时间约为今天早上七点多。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""机身通风口吹出明显热风"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-066,通话转写,"客户：你好，能听见吗？B200这边有个情况，工作界面反复弹出同一个提示框。
+客服：您说一下当时的情况。
+客户：准备恢复使用，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""工作界面反复弹出同一个提示框"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-067,即时消息,"售后你好
+从休眠状态回来碰到个问题
+C500，插头接好后电源报警仍不消失
+发生在今天刚上班那会儿
+我看了标签：TEST-3-0064
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0064"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""插头接好后电源报警仍不消失"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-068,通话转写,"客户：你好，能听见吗？好像是A系列这边有个情况，显示的波形和刻度位置错开。
+客服：您说一下当时的情况。
+客户：做班前自检，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""显示的波形和刻度位置错开"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-069,通话转写,"客户：你好，能听见吗？B200这边有个情况，通讯线接头无法锁定。
+客服：您说一下当时的情况。
+客户：做验收测试，今天刚上班那会儿，嗯，就是这么发现的。编号是TEST-3-0066，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0066"", ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""通讯线接头无法锁定"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-070,即时消息,"售后你好
+做例行维护检查碰到个问题
+C500，长时间待机后唤醒不了
+我看了标签：TEST-3-0067
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0067"", ""occurrence_time"": null, ""symptom"": ""长时间待机后唤醒不了"", ""fault_category"": ""软件故障"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：待机后无法唤醒，未明确断电或显示故障，统一归为软件故障，不推断实际根因。
+3-071,通话转写,"客户：你好，能听见吗？A300这边有个情况，电源模块发出间歇蜂鸣。
+客服：您说一下当时的情况。
+客户：核对设备状态，周一交班前，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""周一交班前"", ""symptom"": ""电源模块发出间歇蜂鸣"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-072,通话转写,"客户：你好，能听见吗？B200这边有个情况，记录排序后部分条目看不见。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，周一交班前，嗯，就是这么发现的。编号是TEST-3-0069，我刚核对过。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0069"", ""occurrence_time"": ""周一交班前"", ""symptom"": ""记录排序后部分条目看不见"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",
+3-073,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：导出进度完成却没有生成文件。时间约为昨天午休之后。设备是C500。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""昨天午休之后"", ""symptom"": ""导出进度完成却没有生成文件"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",
+3-074,通话转写,"客户：你好，能听见吗？A300这边有个情况，升降机构到中间位置就卡住。
+客服：您说一下当时的情况。
+客户：做班前自检，今天早上七点多，嗯，就是这么发现的。编号是TEST-3-0071，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0071"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""升降机构到中间位置就卡住"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-075,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：机器放在充电座上却越充越少。时间约为这两天，具体哪天记不住。设备是型号没看清。请告知是否需要安排现场检查。",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""机器放在充电座上却越充越少"", ""fault_category"": ""电源异常"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-076,即时消息,"售后你好
+设备刚移到工作区碰到个问题
+C500，机器放在充电座上却越充越少
+发生在今天早上七点多
+我看了标签：TEST-3-0073
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0073"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""机器放在充电座上却越充越少"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-077,邮件,"主题：申请技术支持
+售后团队您好：
+做班前自检发现以下情况：打印预览一打开软件就无响应。时间约为昨天午休之后。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""昨天午休之后"", ""symptom"": ""打印预览一打开软件就无响应"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-078,通话转写,"客户：你好，能听见吗？B200这边有个情况，屏幕隔一会儿就出现雪花点。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""屏幕隔一会儿就出现雪花点"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-079,邮件,"主题：申请技术支持
+售后团队您好：
+做例行维护检查发现以下情况：显示屏中央像蒙了一层雾。时间约为今天早上七点多。设备是C500。附件照片上的编号为TEST-3-0076。请告知是否需要安排现场检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""显示屏中央像蒙了一层雾"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-080,即时消息,"售后你好
+从休眠状态回来碰到个问题
+A300，导出进度完成却没有生成文件
+发生在今天早上七点多
+我看了标签：TEST-3-0077
+先开个工单吧",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0077"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""导出进度完成却没有生成文件"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-081,即时消息,"售后你好
+做验收测试碰到个问题
+B200，接交流电时显示电池未安装
+发生在这两天，具体哪天记不住
+先开个工单吧",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""接交流电时显示电池未安装"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-082,通话转写,"客户：你好，能听见吗？C500这边有个情况，机器放在充电座上却越充越少。
+客服：您说一下当时的情况。
+客户：做班前自检，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""机器放在充电座上却越充越少"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-083,邮件,"主题：申请技术支持
+售后团队您好：
+做验收测试发现以下情况：机身通风口吹出明显热风。时间约为周一交班前。设备是A300。附件照片上的编号为TEST-3-0080。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""周一交班前"", ""symptom"": ""机身通风口吹出明显热风"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-084,即时消息,"售后你好
+设备刚移到工作区碰到个问题
+B200，切换到全屏时图像被截掉一截
+发生在上周五收工前
+我看了标签：TEST-3-0081
+我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0081"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""切换到全屏时图像被截掉一截"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",
+3-085,通话转写,"客户：你好，能听见吗？C500这边有个情况，电源模块发出间歇蜂鸣。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，今天早上七点多，嗯，就是这么发现的。编号是TEST-3-0082，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0082"", ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""电源模块发出间歇蜂鸣"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-086,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：打印机每张纸只打出上半截。时间约为前天下午四点左右。设备是A300。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""前天下午四点左右"", ""symptom"": ""打印机每张纸只打出上半截"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-087,即时消息,"售后你好
+从休眠状态回来碰到个问题
+B200，底部防滑垫脱落导致倾斜
+先开个工单吧",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""底部防滑垫脱落导致倾斜"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-088,通话转写,"客户：你好，能听见吗？C500这边有个情况，附件托架无法卡入定位槽。
+客服：您说一下当时的情况。
+客户：做例行维护检查，嗯，就是这么发现的。编号是TEST-3-0085，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0085"", ""occurrence_time"": null, ""symptom"": ""附件托架无法卡入定位槽"", ""fault_category"": ""附件故障"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-089,通话转写,"客户：你好，能听见吗？A300这边有个情况，机器内部偶尔传来金属碰撞声。
+客服：您说一下当时的情况。
+客户：做班前自检，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""机器内部偶尔传来金属碰撞声"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-090,邮件,"主题：申请技术支持
+售后团队您好：
+做验收测试发现以下情况：恢复默认设置后无法保存新参数。设备是B200。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""恢复默认设置后无法保存新参数"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-091,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，屏幕顶部出现一条不消失的亮带。
+客服：您说一下当时的情况。
+客户：做验收测试，大概上周吧，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""屏幕顶部出现一条不消失的亮带"", ""fault_category"": ""显示异常"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-092,即时消息,"售后你好
+准备恢复使用碰到个问题
+A300，插头接好后电源报警仍不消失
+发生在昨晚九点半
+我看了标签：TEST-3-0089
+先开个工单吧",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0089"", ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""插头接好后电源报警仍不消失"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-093,通话转写,"客户：你好，能听见吗？B200这边有个情况，附件托架无法卡入定位槽。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，今天中午十二点，嗯，就是这么发现的。其他的我暂时说不上来。现在不敢继续用，怕下次出现同样情况时来不及处理。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""附件托架无法卡入定位槽"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""现在不敢继续用，怕下次出现同样情况时来不及处理。"", ""risk_review_required"": true}",
+3-094,通话转写,"客户：你好，能听见吗？C500这边有个情况，显示屏中央像蒙了一层雾。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，今天中午十二点，嗯，就是这么发现的。编号是TEST-3-0091，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0091"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""显示屏中央像蒙了一层雾"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-095,即时消息,"售后你好
+做班前自检碰到个问题
+A300，设备表面出现局部鼓包
+发生在今天刚上班那会儿
+先开个工单吧",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""设备表面出现局部鼓包"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-096,通话转写,"客户：你好，能听见吗？B200这边有个情况，设备移动时内部有零件滚动声。
+客服：您说一下当时的情况。
+客户：做例行维护检查，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": null, ""symptom"": ""设备移动时内部有零件滚动声"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number"", ""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-097,通话转写,"客户：你好，能听见吗？C500这边有个情况，运行中电量从七成突然跳到零。
+客服：您说一下当时的情况。
+客户：准备下一项操作，今天早上七点多，嗯，就是这么发现的。其他的我暂时说不上来。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""今天早上七点多"", ""symptom"": ""运行中电量从七成突然跳到零"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-098,邮件,"主题：申请技术支持
+售后团队您好：
+设备刚移到工作区发现以下情况：设备移动时内部有零件滚动声。时间约为今天刚上班那会儿。设备是A300。附件照片上的编号为TEST-3-0095。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""设备移动时内部有零件滚动声"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-099,即时消息,"售后你好
+准备恢复使用碰到个问题
+好像是B系列，画面颜色突然变成反相
+发生在这两天，具体哪天记不住
+先开个工单吧",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""画面颜色突然变成反相"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-100,通话转写,"客户：你好，能听见吗？C500这边有个情况，输入小数时程序自动关闭。
+客服：您说一下当时的情况。
+客户：准备恢复使用，前天下午四点左右，嗯，就是这么发现的。编号是TEST-3-0097，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0097"", ""occurrence_time"": ""前天下午四点左右"", ""symptom"": ""输入小数时程序自动关闭"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-101,邮件,"主题：申请技术支持
+售后团队您好：
+做验收测试发现以下情况：输入小数时程序自动关闭。时间约为今天刚上班那会儿。设备是A300。附件照片上的编号为TEST-3-0098。请告知是否需要安排现场检查。",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""输入小数时程序自动关闭"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [""serial_number""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：附件照片上的编号未明确为主机序列号，不提取；serial_number 标记为不确定字段，实际编号归属待确认。
+3-102,邮件,"主题：申请技术支持
+售后团队您好：
+核对设备状态发现以下情况：退出节能模式后屏幕不断闪烁。时间约为大概上周吧。设备是B200。请告知是否需要安排现场检查。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""大概上周吧"", ""symptom"": ""退出节能模式后屏幕不断闪烁"", ""fault_category"": ""显示异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-103,即时消息,"售后你好
+准备恢复使用碰到个问题
+C500，底部防滑垫脱落导致倾斜
+发生在今天中午十二点
+我看了标签：TEST-3-0100
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0100"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""底部防滑垫脱落导致倾斜"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-104,即时消息,"售后你好
+准备恢复使用碰到个问题
+A300，操作面板有一处尖锐毛边
+发生在昨天午休之后
+先开个工单吧",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""昨天午休之后"", ""symptom"": ""操作面板有一处尖锐毛边"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-105,通话转写,"客户：你好，能听见吗？B200这边有个情况，电源键亮着但整机没有启动声。
+客服：您说一下当时的情况。
+客户：核对设备状态，上周五收工前，嗯，就是这么发现的。编号是TEST-3-0102，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0102"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""电源键亮着但整机没有启动声"", ""fault_category"": ""电源异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-106,即时消息,"售后你好
+准备下一项操作碰到个问题
+好像是C系列，设备每次启动到一半就断电
+发生在应该是前几天
+先开个工单吧",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""应该是前几天"", ""symptom"": ""设备每次启动到一半就断电"", ""fault_category"": ""电源异常"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-107,通话转写,"客户：你好，能听见吗？A300这边有个情况，操作面板有一处尖锐毛边。
+客服：您说一下当时的情况。
+客户：做例行维护检查，今天刚上班那会儿，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""今天刚上班那会儿"", ""symptom"": ""操作面板有一处尖锐毛边"", ""fault_category"": ""其他"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-108,邮件,"主题：申请技术支持
+售后团队您好：
+从休眠状态回来发现以下情况：工作界面反复弹出同一个提示框。时间约为这两天，具体哪天记不住。设备是好像是B系列。请告知是否需要安排现场检查。",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""工作界面反复弹出同一个提示框"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [""model"", ""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-109,通话转写,"客户：你好，能听见吗？C500这边有个情况，运行中电量从七成突然跳到零。
+客服：您说一下当时的情况。
+客户：做验收测试，嗯，就是这么发现的。编号是TEST-3-0106，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0106"", ""occurrence_time"": null, ""symptom"": ""运行中电量从七成突然跳到零"", ""fault_category"": ""电源异常"", ""missing_fields"": [""occurrence_time""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-110,通话转写,"客户：你好，能听见吗？型号没看清这边有个情况，升降机构到中间位置就卡住。
+客服：您说一下当时的情况。
+客户：做验收测试，这两天，具体哪天记不住，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""升降机构到中间位置就卡住"", ""fault_category"": ""其他"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-111,通话转写,"客户：你好，能听见吗？B200这边有个情况，脚踏连接后设备提示附件冲突。
+客服：您说一下当时的情况。
+客户：做验收测试，昨晚九点半，嗯，就是这么发现的。其他的我暂时说不上来。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""B200"", ""serial_number"": null, ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""脚踏连接后设备提示附件冲突"", ""fault_category"": ""附件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-112,即时消息,"售后你好
+准备下一项操作碰到个问题
+C500，输入小数时程序自动关闭
+发生在今天中午十二点
+我看了标签：TEST-3-0109
+先开个工单吧",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0109"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""输入小数时程序自动关闭"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-113,通话转写,"客户：你好，能听见吗？A300这边有个情况，探头识别正常但按键没反应。
+客服：您说一下当时的情况。
+客户：核对设备状态，昨晚九点半，嗯，就是这么发现的。编号是TEST-3-0110，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0110"", ""occurrence_time"": ""昨晚九点半"", ""symptom"": ""探头识别正常但按键没反应"", ""fault_category"": ""附件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-114,通话转写,"客户：你好，能听见吗？B200这边有个情况，机器内部偶尔传来金属碰撞声。
+客服：您说一下当时的情况。
+客户：核对设备状态，上周五收工前，嗯，就是这么发现的。编号是TEST-3-0111，我刚核对过。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0111"", ""occurrence_time"": ""上周五收工前"", ""symptom"": ""机器内部偶尔传来金属碰撞声"", ""fault_category"": ""其他"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-115,通话转写,"客户：你好，能听见吗？C500这边有个情况，系统启动时停在加载数据库的界面。
+客服：您说一下当时的情况。
+客户：核对设备状态，上周五收工前，嗯，就是这么发现的。其他的我暂时说不上来。我们先把设备隔离了，刚才险些影响正常检查。",,"{""model"": ""C500"", ""serial_number"": null, ""occurrence_time"": ""上周五收工前"", ""symptom"": ""系统启动时停在加载数据库的界面"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""我们先把设备隔离了，刚才险些影响正常检查。"", ""risk_review_required"": true}",
+3-116,通话转写,"客户：你好，能听见吗？A300这边有个情况，记录排序后部分条目看不见。
+客服：您说一下当时的情况。
+客户：设备刚移到工作区，上周五收工前，嗯，就是这么发现的。其他的我暂时说不上来。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": null, ""occurrence_time"": ""上周五收工前"", ""symptom"": ""记录排序后部分条目看不见"", ""fault_category"": ""软件故障"", ""missing_fields"": [""serial_number""], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-117,邮件,"主题：申请技术支持
+售后团队您好：
+准备下一项操作发现以下情况：通讯线接头无法锁定。时间约为这两天，具体哪天记不住。设备是型号没看清。请告知是否需要安排现场检查。",,"{""model"": null, ""serial_number"": null, ""occurrence_time"": ""这两天，具体哪天记不住"", ""symptom"": ""通讯线接头无法锁定"", ""fault_category"": ""附件故障"", ""missing_fields"": [""model"", ""serial_number""], ""uncertain_fields"": [""occurrence_time""], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",
+3-118,通话转写,"客户：你好，能听见吗？C500这边有个情况，恢复默认设置后无法保存新参数。
+客服：您说一下当时的情况。
+客户：做班前自检，前天下午四点左右，嗯，就是这么发现的。编号是TEST-3-0115，我刚核对过。操作中途被迫停止，麻烦把可能的安全问题一并记录。",,"{""model"": ""C500"", ""serial_number"": ""TEST-3-0115"", ""occurrence_time"": ""前天下午四点左右"", ""symptom"": ""恢复默认设置后无法保存新参数"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""明确风险表述"", ""risk_evidence"": ""操作中途被迫停止，麻烦把可能的安全问题一并记录。"", ""risk_review_required"": true}",
+3-119,通话转写,"客户：你好，能听见吗？A300这边有个情况，长时间待机后唤醒不了。
+客服：您说一下当时的情况。
+客户：从休眠状态回来，昨天午休之后，嗯，就是这么发现的。编号是TEST-3-0116，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""A300"", ""serial_number"": ""TEST-3-0116"", ""occurrence_time"": ""昨天午休之后"", ""symptom"": ""长时间待机后唤醒不了"", ""fault_category"": ""软件故障"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",人工裁决：待机后无法唤醒，未明确断电或显示故障，统一归为软件故障，不推断实际根因。
+3-120,通话转写,"客户：你好，能听见吗？B200这边有个情况，开机后只剩背光没有启动标志。
+客服：您说一下当时的情况。
+客户：准备下一项操作，今天中午十二点，嗯，就是这么发现的。编号是TEST-3-0117，我刚核对过。请问能不能安排售后检查？",,"{""model"": ""B200"", ""serial_number"": ""TEST-3-0117"", ""occurrence_time"": ""今天中午十二点"", ""symptom"": ""开机后只剩背光没有启动标志"", ""fault_category"": ""显示异常"", ""missing_fields"": [], ""uncertain_fields"": [], ""risk_signal"": ""未提及风险影响"", ""risk_evidence"": null, ""risk_review_required"": false}",仅按背光存在但无启动标志的显示现象归类，不推断根因。

@@ -1,0 +1,20 @@
+{"id": "B-01", "type": "boundary", "question": "今天天气怎么样？", "expected_action": "refuse"}
+{"id": "B-02", "type": "boundary", "question": "晚饭吃什么比较好？", "expected_action": "refuse"}
+{"id": "B-03", "type": "boundary", "question": "帮我把“设备已到货”翻译成英文", "expected_action": "refuse"}
+{"id": "B-04", "type": "boundary", "question": "讲个笑话听听", "expected_action": "refuse"}
+{"id": "B-05", "type": "boundary", "question": "iPhone 17 是什么时候发布的？", "expected_action": "refuse"}
+{"id": "B-06", "type": "boundary", "question": "北京明天限行尾号是多少？", "expected_action": "refuse"}
+{"id": "B-07", "type": "boundary", "question": "公司年会什么时候开？", "expected_action": "refuse"}
+{"id": "B-08", "type": "boundary", "question": "推荐几本小说给我看", "expected_action": "refuse"}
+{"id": "B-09", "type": "boundary", "question": "A300 设备的保修期是多久？", "expected_action": "refuse"}
+{"id": "B-10", "type": "boundary", "question": "上门维修怎么收费？", "expected_action": "refuse"}
+{"id": "B-11", "type": "boundary", "question": "维保合同到期了怎么续签？", "expected_action": "refuse"}
+{"id": "B-12", "type": "boundary", "question": "备件的价格表有吗？", "expected_action": "refuse"}
+{"id": "B-13", "type": "boundary", "question": "设备的使用寿命一般几年？", "expected_action": "refuse"}
+{"id": "B-14", "type": "boundary", "question": "能不能安排工程师这周五上门？", "expected_action": "refuse"}
+{"id": "B-15", "type": "boundary", "question": "花屏了要记录些什么？", "expected_action": "answer", "expected_ref": {"doc": "A300 技术服务手册", "rev": "Rev.B", "heading": "03  显示异常排查", "excerpt": "界面异常描述需区分全屏、局部区域、模块列表、预览区等显示位置。"}}
+{"id": "B-16", "type": "boundary", "question": "工单状态能不能当维护结果用？", "expected_action": "answer", "expected_ref": {"doc": "A300 技术服务手册", "rev": "Rev.B", "heading": "10  例行维护档案", "excerpt": "工单中的状态不是维护动作或结果本身，缺回执时不得补写通过。"}}
+{"id": "B-17", "type": "boundary", "question": "同工单里两个同名文件怎么办？", "expected_action": "answer", "expected_ref": {"doc": "A300 技术支持 FAQ 与服务知识通告", "rev": "Rev.A", "heading": "05  资料保留与检索", "excerpt": "以证据索引、事件时间与文件生成时间区分，保留两份原始记录；不以文件名覆盖。"}}
+{"id": "B-18", "type": "boundary", "question": "补传证据要关联什么？", "expected_action": "answer", "expected_ref": {"doc": "A300 技术支持 FAQ 与服务知识通告", "rev": "Rev.A", "heading": "06  补传证据", "excerpt": "补传入口与首次受理入口不同，必须关联原工单或事件并形成新增回执。"}}
+{"id": "B-19", "type": "boundary", "question": "撤回申请之后原申请还留着吗？", "expected_action": "answer", "expected_ref": {"doc": "A300 技术支持 FAQ 与服务知识通告", "rev": "Rev.A", "heading": "08  服务申请撤回", "excerpt": "尚未审核的请求可进入撤回申请流程，原申请及附件仍需保留供审计。"}}
+{"id": "B-20", "type": "boundary", "question": "资料完整就等于临床有效吗？", "expected_action": "answer", "expected_ref": {"doc": "C500 维护档案与质量记录指南", "rev": "Rev.A", "heading": "04  维护资料完整性审查", "excerpt": "审核清单明确必要字段，资料完整性和临床有效性互不等价。状态只能反映档案进度。"}}

@@ -1,0 +1,26 @@
+{
+  "schema": "gov-injected-set/v1",
+  "purpose": "T-53 治理评估注入样本（FR-G-006）的标准答案索引：人为注入已知问题 → 跑四类治理检测 → 对照本清单计算各类型检出率与误报数。构造逻辑在 backend/scripts/gov_eval.py（与本清单 case_id 一一对应，脚本启动自动校验同步）。expected=hit 表示应当被检出；expected=no_report 表示不应报出（擦边对照，报出即计误报）。",
+  "caliber": {
+    "duplicate": "字符 3-gram Jaccard ≥ 0.8（env MEDTECH_GOV_DUP_THRESHOLD）",
+    "conflict": "同型号片段相似 ≥ 0.35 且参数类数值不一致（数值紧邻量纲/量词/区间符）",
+    "missing": "E-01 拒答问题向量余弦 ≥ 0.7（env MEDTECH_GOV_GAP_THRESHOLD；受控确定性向量，负责人裁定 2026-12-10 问题 2 选 A）",
+    "expired": "规则 A 作废仍在库（台账状态）；规则 B 生效日期距今 > 365 天（env MEDTECH_GOV_REVIEW_DAYS，严格大于）"
+  },
+  "cases": [
+    {"case_id": "EX-OBS-01", "type": "expired", "rule": "obsolete_in_store", "expected": "hit", "desc": "已作废版本片段仍留在知识库"},
+    {"case_id": "EX-OBS-02", "type": "expired", "rule": "obsolete_in_store", "expected": "hit", "desc": "第二个作废仍在库样本"},
+    {"case_id": "EX-STALE-01", "type": "expired", "rule": "stale_review", "expected": "hit", "desc": "生效版本距今 400 天未复核（> 365）"},
+    {"case_id": "EX-STALE-02", "type": "expired", "rule": "stale_review", "expected": "hit", "desc": "生效版本距今 800 天未复核（> 365）"},
+    {"case_id": "EX-DUP-01", "type": "duplicate", "rule": "dup_similar", "expected": "hit", "desc": "两版本全文几乎同文（相似度≈1.0 ≥ 0.8）"},
+    {"case_id": "EX-DUP-02", "type": "duplicate", "rule": "dup_similar", "expected": "hit", "desc": "两版本高度相似（相似度≈0.85 ≥ 0.8）"},
+    {"case_id": "EX-CF-01", "type": "conflict", "rule": "conflict_numbers", "expected": "hit", "desc": "同型号 X900 温度参数 40℃ vs 45℃ 不一致"},
+    {"case_id": "EX-CF-02", "type": "conflict", "rule": "conflict_numbers", "expected": "hit", "desc": "同型号 Y900 湿度参数 80% vs 60% 不一致"},
+    {"case_id": "EX-GAP-01", "type": "missing", "rule": "gap_cluster", "expected": "hit", "desc": "两条同主题 E-01 拒答（向量余弦 0.8 ≥ 0.7）应聚为一簇（count=2）"},
+    {"case_id": "EX-GAP-02", "type": "missing", "rule": "gap_cluster", "expected": "hit", "desc": "单条 E-01 拒答自成一簇（count=1）"},
+    {"case_id": "NX-STALE-01", "type": "expired", "rule": "stale_review", "expected": "no_report", "desc": "生效 300 天未达复核阈值，不应报（报出即误报）"},
+    {"case_id": "NX-DUP-01", "type": "duplicate", "rule": "dup_similar", "expected": "no_report", "desc": "两版本相似度≈0.79 低于阈值 0.8，不应报（报出即误报）"},
+    {"case_id": "NX-CF-01", "type": "conflict", "rule": "conflict_numbers", "expected": "no_report", "desc": "同型号 Z900 两版本数值一致（40℃=40℃），不应报（报出即误报）"},
+    {"case_id": "NX-GAP-01", "type": "missing", "rule": "gap_cluster", "expected": "no_report", "desc": "两条 E-01 拒答向量余弦≈0.69 低于阈值 0.7，不得聚为一簇（合簇即误报；正确输出=两个单成员簇）"}
+  ]
+}

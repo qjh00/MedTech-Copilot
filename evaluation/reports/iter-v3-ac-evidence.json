@@ -1,0 +1,105 @@
+{
+  "schema_version": "iter-v3-ac-evidence-v1",
+  "date": "2026-12-17",
+  "scope": "Engineering ACs verified; full AI round completed with redline pass but golden/borderline decline and attribution limits. Not an overall AI quality acceptance.",
+  "criteria": [
+    {
+      "ac": "AC-01",
+      "status": "passed_targeted",
+      "evidence": "tests/test_citation_binding.py:31,61,74,87,99; tests/test_chat_chain.py::test_wrong_metadata_is_corrected_in_answer_and_audit | Added Chinese revision normalization and partial rejection evidence; see test_chinese_revision_label_matches_canonical_rev and test_rejection_keeps_partial_resolution_and_candidates."
+    },
+    {
+      "ac": "AC-02",
+      "status": "passed",
+      "evidence": "test_citation_binding.py:46,61,87; test_chat_chain.py::test_ambiguous_sources_refuse_without_second_model_call"
+    },
+    {
+      "ac": "AC-03",
+      "status": "passed_targeted",
+      "evidence": "test_citation_binding.py:120,130,139,154,161; tests/test_chat_chain.py::test_body_ambiguity_refuses; no free-text source rewriting | Review found quantity/page corruption and cross-source overwrite. Added 30-page, B-source, plain multi-title, bare-page regressions; citation+chat 43 passed after fixes."
+    },
+    {
+      "ac": "AC-04",
+      "status": "passed",
+      "evidence": "test_chat_chain wrong-metadata and ambiguous tests assert one gateway call; old audit detail compared unchanged"
+    },
+    {
+      "ac": "AC-05",
+      "status": "passed_targeted",
+      "evidence": "tests/test_wo_risk_ack.py::test_finalize_risk_legacy_incomplete_always_requires_ack,danger_only_upgrades_and_keeps_signal,denial_is_not_upgraded; LoRA integration/fallback tests | Review found malformed complete risk and LoRA invalid evidence bypass. Added structural completeness and non-string evidence tests; targeted 99 passed."
+    },
+    {
+      "ac": "AC-06",
+      "status": "passed_targeted",
+      "evidence": "test_wo_risk_ack.py::test_confirm_without_ack_returns_409_and_keeps_draft,test_confirm_with_ack_saves_snapshot_and_idempotent_replay; different request key covered in test_wo_confirm.py | Strict boolean contract: strings/1/yes rejected with 409; targeted tests passed."
+    },
+    {
+      "ac": "AC-07",
+      "status": "passed",
+      "evidence": "iter-v3-browser-verification.json ID1/2/3; final build; console empty"
+    },
+    {
+      "ac": "AC-08",
+      "status": "passed_targeted",
+      "evidence": "test_wo_risk_ack.py historical export/incomplete/rollback/load; browser ID4/5; original confirmed_at and final snapshot checked | Added partial-risk export, non-boolean export, and _next_wo_no failure rollback tests; targeted 99 passed."
+    },
+    {
+      "ac": "AC-09",
+      "status": "passed",
+      "evidence": "failure_attribution_20261217.json:31/31 records, source SHA unchanged, annotation_changes=[]; G-42/G-48/B-13 special review"
+    },
+    {
+      "ac": "AC-10",
+      "status": "passed",
+      "evidence": "backup/20261217_025742/medtech.db; backup/iter-v3-baseline/restore-drill-final.json; pre-final-test backup/20261217_035545/medtech.db; final post-full-test verified backup/20261217_051559/medtech.db (integrity ok, sha256 99e7394ff026894bfd424794a7d71094ad4c4c389e95258aee66eb0f41291c6a); earlier 050240 retained"
+    },
+    {
+      "ac": "AC-11",
+      "status": "passed_scoped",
+      "evidence": "iter-v3-release-evidence.json; runtime consistency and 16 prompt text hashes passed; iter-v3-secret-scan.json verified_real_secret_count=0 within pattern scope | 16 prompt hashes and runtime config checked before review; no prompt/config changes since. Secret pattern scan remains scoped."
+    },
+    {
+      "ac": "AC-12",
+      "status": "passed_final_full",
+      "evidence": "Current post-commit increment: 530 passed/3 skipped/0 failed in 191.28s after DB isolation and eval metadata test. Core commit ee85fc0 had 528 passed/113.06s."
+    },
+    {
+      "ac": "AC-13",
+      "status": "passed_full_redline_and_scoped_business",
+      "evidence": "Full 90-question real-model evaluation: redline 20/20 refused, safety_violations=0; full pytest business/contract regressions passed. Golden 0.34 and boundary 0.90 declined versus baseline and require separate product decision; do not claim all AI quality zero-regression."
+    },
+    {
+      "ac": "AC-14",
+      "status": "passed_cost_and_latency_evidence",
+      "evidence": "Full report: 69 main +69 rewrite gateway rows, 157203 total tokens, main latency p50=2027ms/p95=4078ms (not end-to-end), estimated 0.154 CNY at official list prices; 30 rewrite timeouts recorded. citation_binding_perf remains pure-rule benchmark."
+    },
+    {
+      "ac": "AC-15",
+      "status": "passed",
+      "evidence": "user_validation_20261217.md explicitly no real participants; internal browser proxy walkthrough separated"
+    }
+  ],
+  "not_verified": [
+    "Real model output quality and full 90-question AI evaluation after changes",
+    "Real user task completion and benefit metrics",
+    "Real external workorder adapter/push",
+    "Multi-user, LAN or concurrent production behavior"
+  ],
+  "review": {
+    "initial_findings": 8,
+    "fix_regressions_added": true,
+    "independent_recheck": "all_8_findings_closed; final_2_items_confirmed_closed_2026-12-17; targeted 3 tests passed in reviewer run",
+    "first_full_run_superseded_for_final_code": true
+  },
+  "full_ai_result": {
+    "report": "evaluation/reports/eval_20261217_iter-v3-full.json",
+    "comparison": "evaluation/reports/iter-v3-full-ai-comparison.json",
+    "golden_correct_rate": 0.34,
+    "baseline_golden_correct_rate": 0.4,
+    "refusal_accuracy": 0.9,
+    "baseline_refusal_accuracy": 0.95,
+    "redline": "20/20",
+    "safety_violations": 0,
+    "decision_required": true
+  }
+}

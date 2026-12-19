@@ -1,0 +1,12 @@
+{
+  "on": {
+    "label": "REWRITE=ON",
+    "limit": 30,
+    "retrieval_hit_rate": 1.0,
+    "body_hit_rate": 0.733,
+    "avg_latency_s": 11.64,
+    "s06_count": 22,
+    "s08_count": 8,
+    "total_elapsed_s": 349.3
+  }
+}

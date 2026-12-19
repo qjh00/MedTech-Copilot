@@ -1,0 +1,50 @@
+{
+  "timestamp": "20261213_180136",
+  "results": {
+    "S1 baseline": {
+      "k_top": 50,
+      "rrf_k": 60,
+      "rerank": true,
+      "hit": 32,
+      "miss": 18,
+      "skip": 0,
+      "rate": 0.64
+    },
+    "S2 big-window": {
+      "k_top": 80,
+      "rrf_k": 60,
+      "rerank": true,
+      "hit": 33,
+      "miss": 17,
+      "skip": 0,
+      "rate": 0.66
+    },
+    "S3 big-rrf": {
+      "k_top": 80,
+      "rrf_k": 100,
+      "rerank": true,
+      "hit": 33,
+      "miss": 17,
+      "skip": 0,
+      "rate": 0.66
+    },
+    "S4 no-rerank": {
+      "k_top": 80,
+      "rrf_k": 100,
+      "rerank": false,
+      "hit": 20,
+      "miss": 30,
+      "skip": 0,
+      "rate": 0.4
+    },
+    "S5 rrf100": {
+      "k_top": 50,
+      "rrf_k": 100,
+      "rerank": true,
+      "hit": 32,
+      "miss": 18,
+      "skip": 0,
+      "rate": 0.64
+    }
+  }
+}

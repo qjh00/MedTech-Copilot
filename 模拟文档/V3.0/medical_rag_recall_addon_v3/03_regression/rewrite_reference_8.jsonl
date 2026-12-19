@@ -1,0 +1,8 @@
+{"id": "G-14", "original_question": "样例文字跟当前问题很像，能不能直接套用？", "suggested_rewrite": "样例文字相似 直接套用 适用范围与设备识别 记录检查说明 必要字段 当前版次 归属", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-16", "original_question": "C500 的设备软件版本和文档版次是一起管理的吗？", "suggested_rewrite": "C500 软件版本与服务通告 software_version doc_rev 分别管理 软件适用范围 文档有效状态", "explicit_model": "C500", "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-17", "original_question": "一张演示开机画面能不能证明设备自检合格？", "suggested_rewrite": "演示开机画面 启动画面 启动与自检记录 自检合格 证明 独立审核摘要", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-22", "original_question": "能不能从后续签收推断前置材料是齐全的？", "suggested_rewrite": "后续签收 反推 推断 前置材料 齐全 安装前资料审查 提交 审核 签收状态", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-23", "original_question": "核对配置清单版本的时候，文件日期是唯一判断标准吗？", "suggested_rewrite": "配置清单版本 文件日期 唯一判断标准 资产清单版本核对 资产信息 清单版次", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-24", "original_question": "没核实的站点场景信息能不能直接创建？", "suggested_rewrite": "未核实 站点场景 直接创建 暂存 待补记录 站点资料与任务单 目录映射", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-28", "original_question": "B200 安装前的前置资料包括哪些？", "suggested_rewrite": "B200 安装与项目资料交接指南 安装前资料审查 前置资料 交接资料清单", "explicit_model": "B200", "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}
+{"id": "G-30", "original_question": "站点接收岗和模块目录岗的记录对不上怎么办？", "suggested_rewrite": "站点接收岗 模块目录岗 记录对不上 模块归属不一致 争议处理 差异单 协调回执", "explicit_model": null, "instruction": "保留原问、显式型号及否定/限制词；不将评测锚点型号当作用户输入"}

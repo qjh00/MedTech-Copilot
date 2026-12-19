@@ -1,0 +1,39 @@
+{
+  "field": "confidence",
+  "type": "合成黄金题标注质量启发式评分，不是模型预测概率，不是实测正确率，也不是人工专家签字",
+  "formula": "ROUND_HALF_UP(0.30*evidence_location + 0.25*answer_coverage + 0.20*scope_version + 0.15*question_clarity + 0.10*reasoning_directness, 3)",
+  "components": [
+    {
+      "field": "evidence_location",
+      "weight": 0.3,
+      "rubric": "文本规则已核对为 1.00；扫描页仅原表转录与视觉抽查、未运行独立 OCR 为 0.72。"
+    },
+    {
+      "field": "answer_coverage",
+      "weight": 0.25,
+      "rubric": "直接证据 0.99；组合证据 0.96；含扫描表单组合 0.95。"
+    },
+    {
+      "field": "scope_version",
+      "weight": 0.2,
+      "rubric": "现行单文档 1.00；现行跨文档 0.98；需要历史权限及时间过滤 0.84。"
+    },
+    {
+      "field": "question_clarity",
+      "weight": 0.15,
+      "rubric": "直接问法 0.97；多条件、多证据问法 0.90。"
+    },
+    {
+      "field": "reasoning_directness",
+      "weight": 0.1,
+      "rubric": "直接规则 0.98；跨页条件 0.82；扫描组合 0.74；跨文档组合 0.70。"
+    }
+  ],
+  "bands": {
+    "high": "[0.950, 1.000]",
+    "medium": "[0.850, 0.950)",
+    "low": "[0, 0.850)"
+  },
+  "usage": "按 ID 留存独立人工复核结果。先复核扫描和跨文档题；不要直接以置信度替代标准答案正确性、检索得分、生成置信度或验收阈值。",
+  "human_review_status": "50 道均待业务专家人工复核"
+}
